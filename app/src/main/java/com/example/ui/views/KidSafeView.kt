@@ -57,6 +57,8 @@ import com.example.data.ChoreItem
 import com.example.kid.KidSafeModeManager
 import com.example.ui.KinshipViewModel
 import com.example.util.HapticFeedbackUtility
+import com.example.util.dpadFocusHighlight
+import com.example.util.dpadListItemFocus
 
 @Composable
 fun KidSafeView(
@@ -154,7 +156,8 @@ fun KidSafeView(
                         Surface(
                             onClick = { kidSafeManager.setSelectedChild(childName) },
                             shape = RoundedCornerShape(16.dp),
-                            color = if (isSelected) MaterialTheme.colorScheme.primary else Color(0xFFE2E8F0)
+                            color = if (isSelected) MaterialTheme.colorScheme.primary else Color(0xFFE2E8F0),
+                            modifier = Modifier.dpadFocusHighlight()
                         ) {
                             Text(
                                 text = childName,
@@ -190,7 +193,8 @@ fun KidSafeView(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(56.dp),
+                        .height(56.dp)
+                        .dpadFocusHighlight(),
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color(0xFFEA580C)
@@ -336,7 +340,9 @@ private fun KidChoreCard(
     val isDone = chore.isCompleted
 
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .dpadListItemFocus(onItemClick = { onToggleComplete(chore.copy(isCompleted = !isDone)) }),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (isDone) Color(0xFFF0FDF4) else Color.White

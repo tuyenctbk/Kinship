@@ -1,10 +1,12 @@
 package com.example.ui.components
 
+import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -24,7 +26,9 @@ import com.example.ui.theme.HearthWarmBronze
 import com.example.ui.theme.HearthWarmGold
 import com.example.ui.theme.KinshipSage
 import com.example.util.AppLanguage
+import com.example.util.LocalIsTvDevice
 import com.example.util.TranslationManager
+import com.example.util.dpadFocusHighlight
 import com.example.util.translate
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -40,7 +44,8 @@ fun TopExperienceBar(
     onToggleKidSafe: () -> Unit,
     onTriggerDinnerBell: () -> Unit,
     selectedLanguage: AppLanguage,
-    onLanguageSelect: (AppLanguage) -> Unit
+    onLanguageSelect: (AppLanguage) -> Unit,
+    onQuickVoiceNote: () -> Unit = {}
 ) {
     var showLanguageDialog by remember { mutableStateOf(false) }
 
@@ -65,7 +70,7 @@ fun TopExperienceBar(
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 8.dp)
         ) {
-            // Header Row: Logo, Mode indicator, Dinner Bell & Kid-Safe button
+            // Header Row: Logo, Voice Status Indicator, Controls
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -101,11 +106,11 @@ fun TopExperienceBar(
                             Box(
                                 modifier = Modifier
                                     .size(8.dp)
-                                    .background(KinshipSage, RoundedCornerShape(4.dp))
+                                    .background(KinshipSage, CircleShape)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "Kin-Sync Active • Zero Ads • Private",
+                                text = if (LocalIsTvDevice.current) "Android TV Mode • Zero Ads • Private" else "Kin-Sync Active • Zero Ads • Private",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -114,10 +119,60 @@ fun TopExperienceBar(
                 }
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
+                    // Subtle 'Voice Enabled' Status Indicator
+                    Surface(
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f),
+                        shape = RoundedCornerShape(16.dp),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, HearthWarmGold.copy(alpha = 0.8f)),
+                        modifier = Modifier
+                            .testTag("voice_enabled_indicator")
+                            .dpadFocusHighlight()
+                            .clickable { onQuickVoiceNote() }
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            val infiniteTransition = rememberInfiniteTransition(label = "micPulse")
+                            val alpha by infiniteTransition.animateFloat(
+                                initialValue = 0.4f,
+                                targetValue = 1.0f,
+                                animationSpec = infiniteRepeatable(
+                                    animation = tween(1000, easing = LinearEasing),
+                                    repeatMode = RepeatMode.Reverse
+                                ),
+                                label = "micAlpha"
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(8.dp)
+                                    .background(Color(0xFF22C55E).copy(alpha = alpha), CircleShape)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Icon(
+                                imageVector = Icons.Default.Mic,
+                                contentDescription = "Voice Enabled",
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = "Voice Ready",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.width(8.dp))
+
                     // Language Selection Button
                     IconButton(
                         onClick = { showLanguageDialog = true },
-                        modifier = Modifier.testTag("language_selector_button")
+                        modifier = Modifier
+                            .testTag("language_selector_button")
+                            .dpadFocusHighlight()
                     ) {
                         Icon(
                             imageVector = Icons.Default.Language,
@@ -138,7 +193,9 @@ fun TopExperienceBar(
                             }
                             onSetThemeMode(nextMode)
                         },
-                        modifier = Modifier.testTag("theme_switch_button")
+                        modifier = Modifier
+                            .testTag("theme_switch_button")
+                            .dpadFocusHighlight()
                     ) {
                         val icon = when (appThemeMode) {
                             AppThemeMode.LIGHT -> Icons.Default.LightMode
@@ -176,7 +233,9 @@ fun TopExperienceBar(
                             selectedContainerColor = KinshipSage,
                             selectedLabelColor = Color.White
                         ),
-                        modifier = Modifier.testTag("kid_safe_chip")
+                        modifier = Modifier
+                            .testTag("kid_safe_chip")
+                            .dpadFocusHighlight()
                     )
 
                     Spacer(modifier = Modifier.width(8.dp))
@@ -190,7 +249,9 @@ fun TopExperienceBar(
                         ),
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.testTag("dinner_bell_button")
+                        modifier = Modifier
+                            .testTag("dinner_bell_button")
+                            .dpadFocusHighlight()
                     ) {
                         Icon(
                             imageVector = Icons.Default.Restaurant,
@@ -226,7 +287,9 @@ fun TopExperienceBar(
                             Text("📱 " + translate("pocket_pulse"))
                         }
                     },
-                    modifier = Modifier.testTag("tab_pocket_pulse")
+                    modifier = Modifier
+                        .testTag("tab_pocket_pulse")
+                        .dpadFocusHighlight()
                 )
                 Tab(
                     selected = currentMode == ExperienceMode.KITCHEN_COMMAND,
@@ -238,7 +301,9 @@ fun TopExperienceBar(
                             Text("📟 " + translate("kitchen_command"))
                         }
                     },
-                    modifier = Modifier.testTag("tab_kitchen_command")
+                    modifier = Modifier
+                        .testTag("tab_kitchen_command")
+                        .dpadFocusHighlight()
                 )
                 Tab(
                     selected = currentMode == ExperienceMode.AMBIENT_MURAL,
@@ -250,7 +315,9 @@ fun TopExperienceBar(
                             Text("📺 " + translate("ambient_mural"))
                         }
                     },
-                    modifier = Modifier.testTag("tab_ambient_mural")
+                    modifier = Modifier
+                        .testTag("tab_ambient_mural")
+                        .dpadFocusHighlight()
                 )
                 Tab(
                     selected = currentMode == ExperienceMode.PRIVACY_SYNC,
@@ -262,7 +329,9 @@ fun TopExperienceBar(
                             Text("🔒 " + translate("kid_safe"))
                         }
                     },
-                    modifier = Modifier.testTag("tab_privacy_sync")
+                    modifier = Modifier
+                        .testTag("tab_privacy_sync")
+                        .dpadFocusHighlight()
                 )
             }
 
@@ -388,6 +457,7 @@ fun LanguageSelectionDialog(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
+                                    .dpadFocusHighlight()
                                     .clickable { onLanguageSelect(lang) }
                                     .background(
                                         if (isSelected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,

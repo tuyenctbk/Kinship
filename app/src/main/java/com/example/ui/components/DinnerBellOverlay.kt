@@ -24,6 +24,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.theme.HearthWarmBronze
 import com.example.ui.theme.HearthWarmGold
+import com.example.util.dpadFocusHighlight
+import androidx.compose.ui.input.key.*
 
 @Composable
 fun DinnerBellOverlay(
@@ -44,6 +46,12 @@ fun DinnerBellOverlay(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Black.copy(alpha = 0.88f))
+            .onKeyEvent { keyEvent ->
+                if (keyEvent.type == KeyEventType.KeyUp && (keyEvent.key == Key.Back || keyEvent.key == Key.Escape)) {
+                    onDismiss()
+                    true
+                } else false
+            }
             .testTag("dinner_bell_overlay"),
         contentAlignment = Alignment.Center
     ) {
@@ -120,6 +128,7 @@ fun DinnerBellOverlay(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp)
+                        .dpadFocusHighlight()
                         .testTag("dismiss_dinner_bell_button")
                 ) {
                     Icon(imageVector = Icons.Default.NotificationsActive, contentDescription = null)

@@ -18,6 +18,9 @@ import com.example.ui.theme.KinshipTheme
 import com.example.ui.views.*
 import com.example.util.AppLanguage
 import com.example.util.LocalAppLanguage
+import com.example.util.LocalIsTvDevice
+import com.example.util.LocalTvScaleFactor
+import com.example.util.isTvDevice
 
 class MainActivity : ComponentActivity() {
     private val viewModel: KinshipViewModel by viewModels()
@@ -43,6 +46,10 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun KinshipAppScreen(viewModel: KinshipViewModel) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val isTvDevice = remember(context) { context.isTvDevice() }
+    val tvScaleFactor = if (isTvDevice) 1.25f else 1.0f
+
     val selectedLanguage by viewModel.selectedLanguage.collectAsStateWithLifecycle()
     val appThemeMode by viewModel.appThemeMode.collectAsStateWithLifecycle()
     val choreSortByPriority by viewModel.choreSortByPriority.collectAsStateWithLifecycle()
@@ -59,6 +66,7 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
     val recipes by viewModel.recipes.collectAsStateWithLifecycle()
     val members by viewModel.members.collectAsStateWithLifecycle()
 
+    var showTvVoiceDialog by remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(activeToastNotification) {
@@ -75,7 +83,11 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
         }
     }
 
-    CompositionLocalProvider(LocalAppLanguage provides selectedLanguage) {
+    CompositionLocalProvider(
+        LocalAppLanguage provides selectedLanguage,
+        LocalIsTvDevice provides isTvDevice,
+        LocalTvScaleFactor provides tvScaleFactor
+    ) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             topBar = {
@@ -90,7 +102,8 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
                     onToggleKidSafe = { viewModel.toggleKidSafeMode() },
                     onTriggerDinnerBell = { viewModel.triggerDinnerBell() },
                     selectedLanguage = selectedLanguage,
-                    onLanguageSelect = { viewModel.setSelectedLanguage(it) }
+                    onLanguageSelect = { viewModel.setSelectedLanguage(it) },
+                    onQuickVoiceNote = { showTvVoiceDialog = true }
                 )
             },
             snackbarHost = { SnackbarHost(snackbarHostState) }
@@ -188,6 +201,18 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
                 if (isDinnerBellActive) {
                     DinnerBellOverlay(
                         onDismiss = { viewModel.dismissDinnerBell() }
+                    )
+                }
+
+                // Quick Voice Note Broadcast Dialog (Triggered via Android TV / Voice Ready Indicator)
+                if (showTvVoiceDialog) {
+                    QuickVoiceNoteDialog(
+                        members = members,
+                        onDismiss = { showTvVoiceDialog = false },
+                        onBroadcastVoiceNote = { author, text, duration ->
+                            viewModel.broadcastVoiceNote(author, text, duration)
+                            showTvVoiceDialog = false
+                        }
                     )
                 }
             }

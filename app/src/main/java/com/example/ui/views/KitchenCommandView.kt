@@ -29,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.*
 import com.example.ui.theme.*
+import com.example.util.dpadFocusHighlight
+import com.example.util.dpadListItemFocus
 import com.example.util.translate
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -320,6 +322,7 @@ fun MasterCommandSplitLedger(
                         modifier = Modifier
                             .background(KinshipSageDark, CircleShape)
                             .testTag("add_grocery_submit")
+                            .dpadFocusHighlight(shape = CircleShape)
                     ) {
                         Icon(imageVector = Icons.Default.Add, contentDescription = "Add", tint = Color.White)
                     }
@@ -363,7 +366,9 @@ fun MasterCommandSplitLedger(
                             Surface(
                                 color = if (item.isCompleted) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
                                 shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .dpadListItemFocus(onItemClick = { onToggleGrocery(item) })
                             ) {
                                 Row(
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
@@ -502,6 +507,7 @@ fun MasterCommandSplitLedger(
                         modifier = Modifier
                             .background(HearthWarmBronze, CircleShape)
                             .testTag("add_chore_submit")
+                            .dpadFocusHighlight(shape = CircleShape)
                     ) {
                         Icon(imageVector = Icons.Default.Add, contentDescription = "Add", tint = Color.White)
                     }
@@ -562,7 +568,9 @@ fun MasterCommandSplitLedger(
                             Surface(
                                 color = if (item.isCompleted) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
                                 shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .dpadListItemFocus(onItemClick = { onToggleChore(item) })
                             ) {
                                 Row(
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),

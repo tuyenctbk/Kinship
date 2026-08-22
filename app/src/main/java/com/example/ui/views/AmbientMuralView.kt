@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.sp
 import com.example.data.FamilyEvent
 import com.example.data.Recipe
 import com.example.ui.theme.*
+import com.example.util.dpadFocusHighlight
 
 @Composable
 fun AmbientMuralView(
@@ -123,7 +124,8 @@ fun AmbientMuralView(
 
             Button(
                 onClick = { photoIndex++ },
-                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.2f))
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.2f)),
+                modifier = Modifier.dpadFocusHighlight()
             ) {
                 Icon(imageVector = Icons.Default.PhotoLibrary, contentDescription = null, tint = Color.White)
                 Spacer(modifier = Modifier.width(8.dp))
@@ -141,6 +143,7 @@ fun AmbientMuralView(
                 .align(Alignment.TopEnd)
                 .padding(24.dp)
                 .width(280.dp)
+                .dpadFocusHighlight(focusable = true)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(
@@ -181,6 +184,7 @@ fun AmbientMuralView(
                 .align(Alignment.TopStart)
                 .padding(24.dp)
                 .width(300.dp)
+                .dpadFocusHighlight(focusable = true)
         ) {
             Row(
                 modifier = Modifier.padding(16.dp),
@@ -260,7 +264,8 @@ fun AmbientMuralView(
                 Button(
                     onClick = onTriggerDinnerBell,
                     colors = ButtonDefaults.buttonColors(containerColor = HearthWarmGold, contentColor = Color.Black),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.dpadFocusHighlight()
                 ) {
                     Icon(imageVector = Icons.Default.Restaurant, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))

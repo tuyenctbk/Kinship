@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.sp
 import com.example.data.*
 import com.example.ui.TimeOfDay
 import com.example.ui.theme.*
+import com.example.util.dpadFocusHighlight
+import com.example.util.dpadListItemFocus
 import com.example.util.translate
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -226,7 +228,9 @@ fun PocketPulseView(
                                     Surface(
                                         color = if (item.isCompleted) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
                                         shape = RoundedCornerShape(10.dp),
-                                        modifier = Modifier.fillMaxWidth()
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .dpadListItemFocus(onItemClick = { onToggleGrocery(item) })
                                     ) {
                                         Row(
                                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -692,6 +696,7 @@ fun QuickActionsWidget(
                         .weight(1f)
                         .height(56.dp)
                         .testTag("blast_note_button")
+                        .dpadFocusHighlight()
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(imageVector = Icons.Default.Send, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -711,6 +716,7 @@ fun QuickActionsWidget(
                         .weight(1f)
                         .height(56.dp)
                         .testTag("quick_add_grocery_button")
+                        .dpadFocusHighlight()
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(imageVector = Icons.Default.AddShoppingCart, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -730,6 +736,7 @@ fun QuickActionsWidget(
                         .weight(1f)
                         .height(56.dp)
                         .testTag("ping_dinner_button")
+                        .dpadFocusHighlight()
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(imageVector = Icons.Default.Restaurant, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -828,13 +835,17 @@ fun BlastNoteDialog(
         confirmButton = {
             Button(
                 onClick = { onSend(selectedAuthor, noteText, isEmergency) },
-                colors = ButtonDefaults.buttonColors(containerColor = HearthWarmBronze)
+                colors = ButtonDefaults.buttonColors(containerColor = HearthWarmBronze),
+                modifier = Modifier.dpadFocusHighlight()
             ) {
                 Text("Blast Note")
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.dpadFocusHighlight()
+            ) {
                 Text("Cancel")
             }
         }
@@ -864,13 +875,17 @@ fun QuickAddGroceryDialog(
         confirmButton = {
             Button(
                 onClick = { onAdd(groceryName) },
-                colors = ButtonDefaults.buttonColors(containerColor = KinshipSageDark)
+                colors = ButtonDefaults.buttonColors(containerColor = KinshipSageDark),
+                modifier = Modifier.dpadFocusHighlight()
             ) {
                 Text("Add to List")
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.dpadFocusHighlight()
+            ) {
                 Text("Cancel")
             }
         }
@@ -902,6 +917,7 @@ fun UpdateHomingDialog(
                             color = if (selectedEmoji == e) HearthWarmGold else MaterialTheme.colorScheme.surfaceVariant,
                             modifier = Modifier
                                 .size(36.dp)
+                                .dpadFocusHighlight(shape = CircleShape)
                                 .clickable { selectedEmoji = e }
                         ) {
                             Box(contentAlignment = Alignment.Center) {
@@ -923,13 +939,17 @@ fun UpdateHomingDialog(
         confirmButton = {
             Button(
                 onClick = { onSave(selectedEmoji, locationText) },
-                colors = ButtonDefaults.buttonColors(containerColor = HearthWarmBronze)
+                colors = ButtonDefaults.buttonColors(containerColor = HearthWarmBronze),
+                modifier = Modifier.dpadFocusHighlight()
             ) {
                 Text("Save Status")
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.dpadFocusHighlight()
+            ) { Text("Cancel") }
         }
     )
 }
@@ -1024,6 +1044,7 @@ fun QuickVoiceNoteWidget(
                         .fillMaxWidth()
                         .height(48.dp)
                         .testTag("record_voice_note_button")
+                        .dpadFocusHighlight()
                 ) {
                     Icon(imageVector = Icons.Default.Mic, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
@@ -1088,7 +1109,9 @@ fun QuickVoiceNoteWidget(
                             isRecording = false
                             recordTimeSeconds = 0
                         },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier
+                            .weight(1f)
+                            .dpadFocusHighlight()
                     ) {
                         Text("Cancel")
                     }
@@ -1107,6 +1130,7 @@ fun QuickVoiceNoteWidget(
                         modifier = Modifier
                             .weight(1.5f)
                             .testTag("broadcast_voice_note_button")
+                            .dpadFocusHighlight()
                     ) {
                         Icon(imageVector = Icons.Default.Send, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
@@ -1116,4 +1140,43 @@ fun QuickVoiceNoteWidget(
             }
         }
     }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun QuickVoiceNoteDialog(
+    members: List<FamilyMember>,
+    onDismiss: () -> Unit,
+    onBroadcastVoiceNote: (author: String, noteText: String, durationSeconds: Int) -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(imageVector = Icons.Default.Mic, contentDescription = null, tint = HearthWarmBronze)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Quick Voice Note Input", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+            }
+        },
+        text = {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                QuickVoiceNoteWidget(
+                    members = members,
+                    onBroadcastVoiceNote = { author, text, duration ->
+                        onBroadcastVoiceNote(author, text, duration)
+                        onDismiss()
+                    }
+                )
+            }
+        },
+        confirmButton = {},
+        dismissButton = {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.dpadFocusHighlight()
+            ) {
+                Text("Close")
+            }
+        }
+    )
 }

@@ -52,6 +52,7 @@ import com.example.ui.theme.HearthWarmGold
 import com.example.ui.theme.KinshipSage
 import com.example.ui.theme.KinshipSageDark
 import com.example.util.HapticFeedbackUtility
+import com.example.util.dpadFocusHighlight
 
 @Composable
 fun HomeKeyAndSyncView(
@@ -197,7 +198,9 @@ fun HomeKeyAndSyncView(
                             p2pService?.triggerManualSync()
                             haptic.playSyncPulseHaptic()
                         },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .dpadFocusHighlight(),
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = KinshipSageDark)
                     ) {
