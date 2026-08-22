@@ -1,0 +1,6 @@
+{
+  "name": "Kinship",
+  "description": "Zero-cost, privacy-first digital living infrastructure for household coordination.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

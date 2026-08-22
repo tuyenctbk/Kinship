@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Kinship</string>
+    <string name="app_title">KINSHIP</string>
+    <string name="kitchen_command">Kitchen Command Center</string>
+    <string name="pocket_pulse">Pocket Pulse</string>
+    <string name="ambient_mural">Ambient Mural</string>
+    <string name="scribble_board">Scribble Board</string>
+    <string name="grocery_radar">Grocery Radar</string>
+    <string name="chore_ledger">Chore Master Ledger</string>
+    <string name="kid_safe">Kid-Safe Mode</string>
+    <string name="dinner_bell">Dinner Bell</string>
+    <string name="search">Search</string>
+    <string name="undo">Undo</string>
+    <string name="record">Record</string>
+    <string name="broadcast">Broadcast to Kitchen</string>
+    <string name="clear_done">Clear Done</string>
+    <string name="add">Add</string>
+    <string name="delete">Delete</string>
+    <string name="high">High</string>
+    <string name="medium">Medium</string>
+    <string name="low">Low</string>
+    <string name="priority">Priority</string>
+    <string name="needed">Needed</string>
+    <string name="pending">Pending</string>
+    <string name="clear_completed">Clear Completed</string>
+    <string name="sort_priority">Sort by Priority</string>
+    <string name="assigned_to">Assigned to</string>
+    <string name="added_by">Added by</string>
+    <string name="quick_voice">Quick Voice Note</string>
+    <string name="language">Language</string>
+    <string name="select_language">Select Language</string>
+</resources>

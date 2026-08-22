@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_title">FAMILIENBANDE</string>
+    <string name="kitchen_command">Küchen-Kommandozentrale</string>
+    <string name="pocket_pulse">Taschenpuls</string>
+    <string name="ambient_mural">Wandbild</string>
+    <string name="scribble_board">Notizbrett</string>
+    <string name="grocery_radar">Einkaufsliste</string>
+    <string name="chore_ledger">Haushaltsplan</string>
+    <string name="kid_safe">Kinderschutz</string>
+    <string name="dinner_bell">Essensglocke</string>
+    <string name="search">Suchen</string>
+    <string name="undo">Rückgängig</string>
+    <string name="record">Aufnehmen</string>
+    <string name="broadcast">An Küche senden</string>
+    <string name="clear_done">Erledigte löschen</string>
+    <string name="add">Hinzufügen</string>
+    <string name="delete">Löschen</string>
+    <string name="high">Hoch</string>
+    <string name="medium">Mittel</string>
+    <string name="low">Niedrig</string>
+    <string name="priority">Priorität</string>
+    <string name="needed">Nötig</string>
+    <string name="pending">Ausstehend</string>
+    <string name="clear_completed">Erledigte leeren</string>
+    <string name="sort_priority">Nach Priorität sortieren</string>
+    <string name="assigned_to">Zugewiesen an</string>
+    <string name="added_by">Hinzugefügt von</string>
+    <string name="quick_voice">Schnelle Sprachnachricht</string>
+    <string name="language">Sprache</string>
+    <string name="select_language">Sprache auswählen</string>
+</resources>

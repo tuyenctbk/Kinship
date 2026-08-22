@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_title">PARENTESCO</string>
+    <string name="kitchen_command">Centro de Control de Cocina</string>
+    <string name="pocket_pulse">Pulso de Bolsillo</string>
+    <string name="ambient_mural">Mural Ambiental</string>
+    <string name="scribble_board">Tablero de Notas</string>
+    <string name="grocery_radar">Radar de Alimentos</string>
+    <string name="chore_ledger">Libro de Tareas Master</string>
+    <string name="kid_safe">Modo Seguro Niños</string>
+    <string name="dinner_bell">Campana de Cena</string>
+    <string name="search">Buscar</string>
+    <string name="undo">Deshacer</string>
+    <string name="record">Grabar</string>
+    <string name="broadcast">Transmitir a Cocina</string>
+    <string name="clear_done">Limpiar Hechos</string>
+    <string name="add">Añadir</string>
+    <string name="delete">Eliminar</string>
+    <string name="high">Alto</string>
+    <string name="medium">Medio</string>
+    <string name="low">Bajo</string>
+    <string name="priority">Prioridad</string>
+    <string name="needed">Necesario</string>
+    <string name="pending">Pendiente</string>
+    <string name="clear_completed">Limpiar Completados</string>
+    <string name="sort_priority">Ordenar por Prioridad</string>
+    <string name="assigned_to">Asignado a</string>
+    <string name="added_by">Añadido por</string>
+    <string name="quick_voice">Nota de Voz Rápida</string>
+    <string name="language">Idioma</string>
+    <string name="select_language">Seleccionar Idioma</string>
+</resources>

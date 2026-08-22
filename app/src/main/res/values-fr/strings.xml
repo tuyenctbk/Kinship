@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_title">CONNEXION FAMILIALE</string>
+    <string name="kitchen_command">Centre de Contrôle de Cuisine</string>
+    <string name="pocket_pulse">Impulsion de Poche</string>
+    <string name="ambient_mural">Murale Ambiante</string>
+    <string name="scribble_board">Tableau de Gribouillis</string>
+    <string name="grocery_radar">Radar d\'Épicerie</string>
+    <string name="chore_ledger">Registre des Tâches</string>
+    <string name="kid_safe">Mode Sécurisé Enfant</string>
+    <string name="dinner_bell">Cloche du Dîner</string>
+    <string name="search">Rechercher</string>
+    <string name="undo">Annuler</string>
+    <string name="record">Enregistrer</string>
+    <string name="broadcast">Diffuser en Cuisine</string>
+    <string name="clear_done">Effacer Fait</string>
+    <string name="add">Ajouter</string>
+    <string name="delete">Supprimer</string>
+    <string name="high">Élevé</string>
+    <string name="medium">Moyen</string>
+    <string name="low">Faible</string>
+    <string name="priority">Priorité</string>
+    <string name="needed">Requis</string>
+    <string name="pending">En Attente</string>
+    <string name="clear_completed">Effacer Terminé</string>
+    <string name="sort_priority">Trier par Priorité</string>
+    <string name="assigned_to">Assigné à</string>
+    <string name="added_by">Ajouté par</string>
+    <string name="quick_voice">Note Vocale Rapide</string>
+    <string name="language">Langue</string>
+    <string name="select_language">Sélectionner la Langue</string>
+</resources>
