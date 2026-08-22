@@ -4,23 +4,158 @@
     android:height="180dp"
     android:viewportWidth="320"
     android:viewportHeight="180">
-    <!-- Background Canvas -->
+
+    <!-- 1. Rich Deep Dark Canvas Background -->
     <path
-        android:fillColor="#2D1F18"
-        android:pathData="M0,0h320v180h-320z" />
-    
-    <!-- Warm Accent Glow -->
+        android:pathData="M0,0 h320 v180 h-320 z"
+        android:fillColor="#151210" />
+
+    <!-- 2. Warm Hearth Ambient Light Glows (Dynamic Visual Layering) -->
+    <!-- Deep Warm Orange Glow from center -->
     <path
-        android:fillColor="#B86230"
-        android:pathData="M0,0h320v8h-320z" />
-    
-    <!-- Hearth Icon Shape -->
+        android:pathData="M 160,180 A 110,110 0 0,0 270,180 Z"
+        android:fillColor="#1AEA580C" />
+    <!-- Bright Gold Core Glow -->
     <path
-        android:fillColor="#E3A857"
-        android:pathData="M160,45 L115,80 L125,80 L125,125 L195,125 L195,80 L205,80 Z M145,125 L145,95 L175,95 L175,125 Z" />
+        android:pathData="M 160,180 A 70,70 0 0,0 230,180 Z"
+        android:fillColor="#2AEAB308" />
+
+    <!-- Decorative Top Accent Line (Kinship Orange/Bronze) -->
+    <path
+        android:pathData="M0,0 h320 v4 h-320 z"
+        android:fillColor="#EA580C" />
+
+    <!-- 3. Official App Launcher Icon Integration (Centered on the TV home screen) -->
+    <group
+        android:name="official_ic_launcher"
+        android:translateX="106"
+        android:translateY="8">
         
-    <!-- TV Banner Text / Title Accent -->
+        <!-- Outer Home Infrastructure Roof Outline -->
+        <path
+            android:pathData="M 28,52 L 54,28 L 80,52"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        
+        <path
+            android:pathData="M 34,52 L 34,80 L 74,80 L 74,52"
+            android:strokeColor="#94A3B8"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+
+        <!-- Living Infrastructure Node Connections -->
+        <path
+            android:pathData="M 54,28 L 54,60 M 34,56 L 54,60 M 74,56 L 54,60"
+            android:strokeColor="#38BDF8"
+            android:strokeWidth="2.2"
+            android:strokeLineCap="round" />
+
+        <!-- Pulse Radiating Ring around Central Hearth -->
+        <path
+            android:pathData="M 54,48 A 12,12 0 1 0 54,72 A 12,12 0 1 0 54,48"
+            android:strokeColor="#EAB308"
+            android:strokeWidth="1.2"
+            android:strokeAlpha="0.8" />
+
+        <!-- Central Hearth Node (Glow Amber) -->
+        <path
+            android:fillColor="#EAB308"
+            android:pathData="M 54,54 A 6,6 0 1 0 54,66 A 6,6 0 1 0 54,54" />
+
+        <!-- Family Member Satellite Nodes -->
+        <path
+            android:fillColor="#34D399"
+            android:pathData="M 54,25 A 3.5,3.5 0 1 0 54,32 A 3.5,3.5 0 1 0 54,25" />
+
+        <path
+            android:fillColor="#60A5FA"
+            android:pathData="M 31,53 A 3.5,3.5 0 1 0 31,60 A 3.5,3.5 0 1 0 31,53" />
+
+        <path
+            android:fillColor="#F472B6"
+            android:pathData="M 71,53 A 3.5,3.5 0 1 0 71,60 A 3.5,3.5 0 1 0 71,53" />
+            
+    </group>
+
+    <!-- 4. Fully Drawn Geometric Letters for "K I N S H I P" -->
+    <group
+        android:name="brand_wordmark"
+        android:translateY="8">
+        
+        <!-- Letter K -->
+        <path
+            android:pathData="M 108,125 L 108,141"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M 118,125 L 109,133 L 118,141"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+
+        <!-- Letter I -->
+        <path
+            android:pathData="M 126,125 L 126,141"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round" />
+
+        <!-- Letter N -->
+        <path
+            android:pathData="M 134,141 L 134,125 L 145,141 L 145,125"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+
+        <!-- Letter S (Rendered in Hearth Gold for Brand Highlight) -->
+        <path
+            android:pathData="M 162,125 H 153 V 133 H 162 V 141 H 153"
+            android:strokeColor="#EAB308"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+
+        <!-- Letter H -->
+        <path
+            android:pathData="M 170,125 L 170,141 M 181,125 L 181,141 M 170,133 H 181"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round" />
+
+        <!-- Letter I -->
+        <path
+            android:pathData="M 189,125 L 189,141"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round" />
+
+        <!-- Letter P -->
+        <path
+            android:pathData="M 197,141 L 197,125 H 207 C 210,125 210,133 207,133 H 197"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+
+    </group>
+
+    <!-- Delicate horizontal mesh connection accent -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M160,142 L160,142 Z" />
+        android:pathData="M 90,162 L 230,162"
+        android:strokeColor="#1FEA580C"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round" />
+        
+    <path
+        android:pathData="M 115,162 H 205"
+        android:strokeColor="#3AEAB308"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round" />
+
 </vector>
