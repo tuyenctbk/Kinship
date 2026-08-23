@@ -29,4 +29,14 @@
     <string name="quick_voice">Quick Voice Note</string>
     <string name="language">Language</string>
     <string name="select_language">Select Language</string>
+    <string name="share_app">Share App</string>
+    <string name="rate_app">Rate App</string>
+    <string name="rate_prompt_title">Enjoying Kinship?</string>
+    <string name="rate_prompt_desc">You\'ve accomplished great things with your family! Could you take a moment to rate us on Google Play?</string>
+    <string name="rate_prompt_positive">Rate 5 Stars ⭐</string>
+    <string name="rate_prompt_negative">Maybe Later</string>
+    <string name="share_prompt_title">Share the Harmony</string>
+    <string name="share_prompt_desc">Invite friends and family to experience zero-cloud, privacy-first living coordination.</string>
+    <string name="share_prompt_positive">Share with Family 🚀</string>
+    <string name="share_prompt_negative">Not Now</string>
 </resources>

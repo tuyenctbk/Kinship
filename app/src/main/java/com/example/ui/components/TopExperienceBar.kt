@@ -25,9 +25,7 @@ import com.example.ui.TimeOfDay
 import com.example.ui.theme.HearthWarmBronze
 import com.example.ui.theme.HearthWarmGold
 import com.example.ui.theme.KinshipSage
-import com.example.util.AppLanguage
 import com.example.util.LocalIsTvDevice
-import com.example.util.TranslationManager
 import com.example.util.dpadFocusHighlight
 import com.example.util.translate
 
@@ -43,23 +41,8 @@ fun TopExperienceBar(
     isKidSafeMode: Boolean,
     onToggleKidSafe: () -> Unit,
     onTriggerDinnerBell: () -> Unit,
-    selectedLanguage: AppLanguage,
-    onLanguageSelect: (AppLanguage) -> Unit,
     onQuickVoiceNote: () -> Unit = {}
 ) {
-    var showLanguageDialog by remember { mutableStateOf(false) }
-
-    if (showLanguageDialog) {
-        LanguageSelectionDialog(
-            currentLanguage = selectedLanguage,
-            onLanguageSelect = {
-                onLanguageSelect(it)
-                showLanguageDialog = false
-            },
-            onDismissRequest = { showLanguageDialog = false }
-        )
-    }
-
     Surface(
         color = MaterialTheme.colorScheme.surface,
         tonalElevation = 4.dp,
@@ -168,24 +151,6 @@ fun TopExperienceBar(
                                     color = MaterialTheme.colorScheme.onPrimaryContainer
                                 )
                             }
-                        }
-
-                        Spacer(modifier = Modifier.width(4.dp))
-
-                        // Language Selection Button
-                        IconButton(
-                            onClick = { showLanguageDialog = true },
-                            modifier = Modifier
-                                .size(36.dp)
-                                .testTag("language_selector_button")
-                                .dpadFocusHighlight()
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Language,
-                                contentDescription = "Select Language",
-                                tint = HearthWarmBronze,
-                                modifier = Modifier.size(20.dp)
-                            )
                         }
                     }
                 }
@@ -377,22 +342,6 @@ fun TopExperienceBar(
                         }
 
                         Spacer(modifier = Modifier.width(8.dp))
-
-                        // Language Selection Button
-                        IconButton(
-                            onClick = { showLanguageDialog = true },
-                            modifier = Modifier
-                                .testTag("language_selector_button")
-                                .dpadFocusHighlight()
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Language,
-                                contentDescription = "Select Language",
-                                tint = HearthWarmBronze
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.width(4.dp))
 
                         // Theme Switcher Button
                         IconButton(
@@ -682,101 +631,3 @@ private fun TimeOfDaySegmentButton(
         )
     }
 }
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun LanguageSelectionDialog(
-    currentLanguage: AppLanguage,
-    onLanguageSelect: (AppLanguage) -> Unit,
-    onDismissRequest: () -> Unit
-) {
-    var searchQuery by remember { mutableStateOf("") }
-    val filteredLanguages = remember(searchQuery) {
-        AppLanguage.values().filter {
-            it.displayName.contains(searchQuery, ignoreCase = true) ||
-            it.code.contains(searchQuery, ignoreCase = true)
-        }
-    }
-
-    AlertDialog(
-        onDismissRequest = onDismissRequest,
-        title = {
-            Text(
-                text = "Select Language (60 supported)",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
-        },
-        text = {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                OutlinedTextField(
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    placeholder = { Text("Search 60 languages...", fontSize = 13.sp) },
-                    leadingIcon = { Icon(imageVector = Icons.Default.Search, contentDescription = null, modifier = Modifier.size(18.dp)) },
-                    singleLine = true,
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
-                )
-
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(320.dp),
-                    shape = RoundedCornerShape(12.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-                ) {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(8.dp)
-                    ) {
-                        items(filteredLanguages) { lang ->
-                            val isSelected = lang == currentLanguage
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .dpadFocusHighlight()
-                                    .clickable { onLanguageSelect(lang) }
-                                    .background(
-                                        if (isSelected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
-                                        RoundedCornerShape(8.dp)
-                                    )
-                                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column {
-                                    Text(
-                                        text = lang.displayName,
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                        color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
-                                    )
-                                    Text(
-                                        text = "Locale: ${lang.code}",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                                if (isSelected) {
-                                    Icon(
-                                        imageVector = Icons.Default.Check,
-                                        contentDescription = "Selected",
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismissRequest) {
-                Text("Close")
-            }
-        }
-    )
-}
-

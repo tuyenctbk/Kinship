@@ -11,8 +11,8 @@ import com.example.util.HapticFeedbackUtility
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
-import com.example.util.AppLanguage
-import com.example.util.TranslationManager
+import com.example.util.SmartEngagementManager
+import com.example.util.SmartEngagementPrompt
 
 enum class ExperienceMode {
     POCKET_PULSE,     // Mobile experience
@@ -46,6 +46,7 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
     val kidSafeManager: KidSafeModeManager
     val p2pSyncService: KinP2PSyncService
     val dinnerBellService: DinnerBellService
+    val smartEngagementManager: SmartEngagementManager
 
     val groceries: StateFlow<List<GroceryItem>>
     val chores: StateFlow<List<ChoreItem>>
@@ -53,6 +54,7 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
     val notes: StateFlow<List<ScribbleNote>>
     val recipes: StateFlow<List<Recipe>>
     val members: StateFlow<List<FamilyMember>>
+    val smartPrompt: StateFlow<SmartEngagementPrompt?>
 
     private var lastUndoableAction: UndoableAction? = null
     private val _snackbarEvent = MutableStateFlow<Pair<String, Boolean>?>(null) // Message, canUndo
@@ -75,20 +77,6 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
     private val _isKidSafeMode = MutableStateFlow(false)
     val isKidSafeMode: StateFlow<Boolean> = _isKidSafeMode.asStateFlow()
 
-    private val _selectedLanguage: MutableStateFlow<AppLanguage> = MutableStateFlow(run {
-        val systemLocale = java.util.Locale.getDefault()
-        val tag = systemLocale.toLanguageTag()
-        AppLanguage.values().find {
-            it.code.equals(tag, ignoreCase = true) ||
-            it.code.startsWith(systemLocale.language, ignoreCase = true)
-        } ?: AppLanguage.EN
-    })
-    val selectedLanguage: StateFlow<AppLanguage> = _selectedLanguage.asStateFlow()
-
-    fun setSelectedLanguage(lang: AppLanguage) {
-        _selectedLanguage.value = lang
-    }
-
     private val _activeToastNotification = MutableStateFlow<String?>(null)
     val activeToastNotification: StateFlow<String?> = _activeToastNotification.asStateFlow()
 
@@ -99,8 +87,11 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
         kidSafeManager = KidSafeModeManager()
         p2pSyncService = KinP2PSyncService(application, repository)
         dinnerBellService = DinnerBellService(application, haptic)
+        smartEngagementManager = SmartEngagementManager(application)
+        smartEngagementManager.trackAppOpen()
 
         isDinnerBellActive = dinnerBellService.isDinnerBellActive
+        smartPrompt = smartEngagementManager.currentPrompt
 
         p2pSyncService.onDinnerBellSignalReceived = { senderName ->
             dinnerBellService.triggerDinnerBell(senderName)
@@ -227,6 +218,9 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
             val updated = item.copy(isCompleted = !item.isCompleted)
             repository.updateGrocery(updated)
             haptic.playTaskUpdatedHaptic()
+            if (updated.isCompleted) {
+                smartEngagementManager.recordSatisfyingAction()
+            }
             showSnackbarWithUndo(
                 if (updated.isCompleted) "Checked off '${item.name}'" else "Reopened '${item.name}'",
                 UndoableAction.ToggleGrocery(updated)
@@ -246,6 +240,7 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch {
             repository.clearCompletedGroceries()
             haptic.playTaskUpdatedHaptic()
+            smartEngagementManager.recordSatisfyingAction()
             showToast("🧹 Cleared all completed items from Grocery List")
         }
     }
@@ -271,6 +266,9 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
             val updated = item.copy(isCompleted = !item.isCompleted)
             repository.updateChore(updated)
             haptic.playTaskUpdatedHaptic()
+            if (updated.isCompleted) {
+                smartEngagementManager.recordSatisfyingAction()
+            }
             val action = if (updated.isCompleted) "completed" else "reopened"
             showSnackbarWithUndo(
                 "${item.assignedTo} $action chore '${item.title}'!",
@@ -292,6 +290,7 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
         val text = "🎙️ Voice Memo ($durationStr) - \"${noteText.ifBlank { "Recorded Quick Audio Memo" }}\""
         blastNote(author = author, text = text, isEmergency = false)
         p2pSyncService.broadcastDinnerBellSignal("Voice Note from $author")
+        smartEngagementManager.recordSatisfyingAction()
     }
 
     fun blastNote(author: String, text: String, drawingPathsJson: String = "", isEmergency: Boolean = false) {

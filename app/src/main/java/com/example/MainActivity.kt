@@ -16,8 +16,6 @@ import com.example.ui.components.DinnerBellOverlay
 import com.example.ui.components.TopExperienceBar
 import com.example.ui.theme.KinshipTheme
 import com.example.ui.views.*
-import com.example.util.AppLanguage
-import com.example.util.LocalAppLanguage
 import com.example.util.LocalIsTvDevice
 import com.example.util.LocalTvScaleFactor
 import com.example.util.isTvDevice
@@ -50,7 +48,6 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
     val isTvDevice = remember(context) { context.isTvDevice() }
     val tvScaleFactor = if (isTvDevice) 1.25f else 1.0f
 
-    val selectedLanguage by viewModel.selectedLanguage.collectAsStateWithLifecycle()
     val appThemeMode by viewModel.appThemeMode.collectAsStateWithLifecycle()
     val choreSortByPriority by viewModel.choreSortByPriority.collectAsStateWithLifecycle()
     val currentMode by viewModel.experienceMode.collectAsStateWithLifecycle()
@@ -65,6 +62,7 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
     val notes by viewModel.notes.collectAsStateWithLifecycle()
     val recipes by viewModel.recipes.collectAsStateWithLifecycle()
     val members by viewModel.members.collectAsStateWithLifecycle()
+    val smartPrompt by viewModel.smartPrompt.collectAsStateWithLifecycle()
 
     var showTvVoiceDialog by remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
@@ -84,7 +82,6 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
     }
 
     CompositionLocalProvider(
-        LocalAppLanguage provides selectedLanguage,
         LocalIsTvDevice provides isTvDevice,
         LocalTvScaleFactor provides tvScaleFactor
     ) {
@@ -101,8 +98,6 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
                     isKidSafeMode = isKidSafeMode,
                     onToggleKidSafe = { viewModel.toggleKidSafeMode() },
                     onTriggerDinnerBell = { viewModel.triggerDinnerBell() },
-                    selectedLanguage = selectedLanguage,
-                    onLanguageSelect = { viewModel.setSelectedLanguage(it) },
                     onQuickVoiceNote = { showTvVoiceDialog = true }
                 )
             },
@@ -213,6 +208,15 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
                             viewModel.broadcastVoiceNote(author, text, duration)
                             showTvVoiceDialog = false
                         }
+                    )
+                }
+
+                // Smart Engagement Suggestion Dialog (Rate / Share at optimal moments)
+                smartPrompt?.let { prompt ->
+                    com.example.ui.components.SmartEngagementDialog(
+                        prompt = prompt,
+                        onPositiveAction = { viewModel.smartEngagementManager.onPositiveAction(prompt) },
+                        onDismiss = { viewModel.smartEngagementManager.onDismissPrompt(prompt) }
                     )
                 }
             }

@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">Kinship</string>
     <string name="app_title">PARENTESCO</string>
     <string name="kitchen_command">Centro de Control de Cocina</string>
     <string name="pocket_pulse">Pulso de Bolsillo</string>
@@ -28,4 +29,14 @@
     <string name="quick_voice">Nota de Voz Rápida</string>
     <string name="language">Idioma</string>
     <string name="select_language">Seleccionar Idioma</string>
+    <string name="share_app">Compartir App</string>
+    <string name="rate_app">Calificar App</string>
+    <string name="rate_prompt_title">¿Te gusta Kinship?</string>
+    <string name="rate_prompt_desc">¡Has logrado grandes avances con tu familia! ¿Podrías dejarnos una calificación en Google Play?</string>
+    <string name="rate_prompt_positive">Calificar 5 Estrellas ⭐</string>
+    <string name="rate_prompt_negative">Más tarde</string>
+    <string name="share_prompt_title">Comparte la Armonía</string>
+    <string name="share_prompt_desc">Invita a amigos y familiares a disfrutar de una coordinación sin servidores de terceros.</string>
+    <string name="share_prompt_positive">Compartir con Familia 🚀</string>
+    <string name="share_prompt_negative">Ahora no</string>
 </resources>

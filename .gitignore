@@ -1,36 +1,82 @@
-# Gradle files
+# ==============================================================================
+# Android & Gradle Build Artifacts
+# ==============================================================================
 .gradle/
 build/
 /*/build/
+app/build/
 .kotlin/
 
-# IDE files
+# Output packages and archives
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# External Native & C++ Builds
+.externalNativeBuild/
+.cxx/
+cmake-build-*/
+
+# Room & KSP Generated Schema / Metadata
+schemas/
+
+# ==============================================================================
+# Android Studio / IntelliJ / Eclipse / Editors
+# ==============================================================================
 .idea/
 *.iml
 *.ipr
 *.iws
 out/
+.project
+.classpath
+.settings/
+.vscode/
 
-# Local configuration
+# ==============================================================================
+# Local Secrets, Credentials & Keystores (CRITICAL)
+# ==============================================================================
 local.properties
 .env
-.env.example
+.env.*
+!.env.example
+secrets.properties
 
-# Keystore files
+# Keystores & release keys
 *.jks
 *.keystore
+*.p12
+*.key
+*.pem
 !debug.keystore
 
-# External native build
-.externalNativeBuild/
-.cxx/
+# Google Services Credentials (if keeping private from repo)
+# google-services.json
 
-# OS files
+# ==============================================================================
+# OS & System Artifacts
+# ==============================================================================
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
+[Dd]esktop.ini
 
-# Log files
+# ==============================================================================
+# Logs, Profiling, Captures & Diagnostics
+# ==============================================================================
 *.log
-
-# Captures
 captures/
+hs_err_pid*
+replay_pid*
+.navigation/
+
+# Testing & Coverage
+coverage/
+jacoco/
+*.hprof

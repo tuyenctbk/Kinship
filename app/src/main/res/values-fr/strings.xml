@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">Kinship</string>
     <string name="app_title">CONNEXION FAMILIALE</string>
     <string name="kitchen_command">Centre de Contrôle de Cuisine</string>
     <string name="pocket_pulse">Impulsion de Poche</string>
@@ -28,4 +29,14 @@
     <string name="quick_voice">Note Vocale Rapide</string>
     <string name="language">Langue</string>
     <string name="select_language">Sélectionner la Langue</string>
+    <string name="share_app">Partager l\'App</string>
+    <string name="rate_app">Noter l\'App</string>
+    <string name="rate_prompt_title">Vous aimez Kinship ?</string>
+    <string name="rate_prompt_desc">Vous avez accompli de superbes choses avec votre famille ! Prenez un instant pour nous noter 5 étoiles sur Google Play.</string>
+    <string name="rate_prompt_positive">Noter 5 Étoiles ⭐</string>
+    <string name="rate_prompt_negative">Plus tard</string>
+    <string name="share_prompt_title">Partager l\'Harmonie</string>
+    <string name="share_prompt_desc">Invitez vos proches à profiter d\'une organisation familiale locale et sans serveurs tiers.</string>
+    <string name="share_prompt_positive">Partager avec la Famille 🚀</string>
+    <string name="share_prompt_negative">Pas maintenant</string>
 </resources>
