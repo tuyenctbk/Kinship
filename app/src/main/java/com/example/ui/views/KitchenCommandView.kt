@@ -63,6 +63,9 @@ fun KitchenCommandView(
             .padding(16.dp)
     ) {
         // Tablet Kitchen Command Banner
+        val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+        val isMobile = configuration.screenWidthDp < 600
+
         Card(
             colors = CardDefaults.cardColors(
                 containerColor = HearthWarmGold.copy(alpha = 0.12f)
@@ -70,67 +73,148 @@ fun KitchenCommandView(
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Default.TabletAndroid,
-                        contentDescription = null,
-                        tint = HearthWarmBronze,
-                        modifier = Modifier.size(32.dp)
-                    )
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Column {
-                        Text(
-                            text = "KITCHEN COMMAND CENTER",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Black,
-                            color = HearthWarmBronze
+            if (isMobile) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Default.TabletAndroid,
+                            contentDescription = null,
+                            tint = HearthWarmBronze,
+                            modifier = Modifier.size(24.dp)
                         )
-                        Text(
-                            text = "High-density family coordination hub for docked counter displays.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Column {
+                            Text(
+                                text = "KITCHEN COMMAND CENTER",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Black,
+                                color = HearthWarmBronze
+                            )
+                            Text(
+                                text = "High-density family coordination hub",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+
+                    // Adaptive horizontal scrollable tabs for mobile
+                    LazyRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        item {
+                            FilterChip(
+                                selected = activeTab == 0,
+                                onClick = { activeTab = 0 },
+                                label = { Text(translate("chore_ledger"), fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = HearthWarmBronze,
+                                    selectedLabelColor = Color.White
+                                )
+                            )
+                        }
+                        item {
+                            FilterChip(
+                                selected = activeTab == 1,
+                                onClick = { activeTab = 1 },
+                                label = { Text(translate("ambient_mural"), fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = HearthWarmBronze,
+                                    selectedLabelColor = Color.White
+                                )
+                            )
+                        }
+                        item {
+                            FilterChip(
+                                selected = activeTab == 2,
+                                onClick = { activeTab = 2 },
+                                label = { Text(translate("scribble_board"), fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = HearthWarmBronze,
+                                    selectedLabelColor = Color.White
+                                )
+                            )
+                        }
+                        item {
+                            FilterChip(
+                                selected = activeTab == 3,
+                                onClick = { activeTab = 3 },
+                                label = { Text("Recipes", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = HearthWarmBronze,
+                                    selectedLabelColor = Color.White
+                                )
+                            )
+                        }
                     }
                 }
+            } else {
+                Row(
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Default.TabletAndroid,
+                            contentDescription = null,
+                            tint = HearthWarmBronze,
+                            modifier = Modifier.size(32.dp)
+                        )
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column {
+                            Text(
+                                text = "KITCHEN COMMAND CENTER",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Black,
+                                color = HearthWarmBronze
+                            )
+                            Text(
+                                text = "High-density family coordination hub for docked counter displays.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
 
-                // Tab Switcher for Command Center
-                SingleChoiceSegmentedButtonRow {
-                    SegmentedButton(
-                        selected = activeTab == 0,
-                        onClick = { activeTab = 0 },
-                        shape = SegmentedButtonDefaults.itemShape(index = 0, count = 4),
-                        modifier = Modifier.testTag("tab_master_ledger")
-                    ) {
-                        Text(translate("chore_ledger"), fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                    }
-                    SegmentedButton(
-                        selected = activeTab == 1,
-                        onClick = { activeTab = 1 },
-                        shape = SegmentedButtonDefaults.itemShape(index = 1, count = 4),
-                        modifier = Modifier.testTag("tab_calendar_heatmap")
-                    ) {
-                        Text(translate("ambient_mural"), fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                    }
-                    SegmentedButton(
-                        selected = activeTab == 2,
-                        onClick = { activeTab = 2 },
-                        shape = SegmentedButtonDefaults.itemShape(index = 2, count = 4),
-                        modifier = Modifier.testTag("tab_scribble_wall")
-                    ) {
-                        Text(translate("scribble_board"), fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                    }
-                    SegmentedButton(
-                        selected = activeTab == 3,
-                        onClick = { activeTab = 3 },
-                        shape = SegmentedButtonDefaults.itemShape(index = 3, count = 4),
-                        modifier = Modifier.testTag("tab_recipes")
-                    ) {
-                        Text("Recipes", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    // Tab Switcher for Command Center
+                    SingleChoiceSegmentedButtonRow {
+                        SegmentedButton(
+                            selected = activeTab == 0,
+                            onClick = { activeTab = 0 },
+                            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 4),
+                            modifier = Modifier.testTag("tab_master_ledger")
+                        ) {
+                            Text(translate("chore_ledger"), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        }
+                        SegmentedButton(
+                            selected = activeTab == 1,
+                            onClick = { activeTab = 1 },
+                            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 4),
+                            modifier = Modifier.testTag("tab_calendar_heatmap")
+                        ) {
+                            Text(translate("ambient_mural"), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        }
+                        SegmentedButton(
+                            selected = activeTab == 2,
+                            onClick = { activeTab = 2 },
+                            shape = SegmentedButtonDefaults.itemShape(index = 2, count = 4),
+                            modifier = Modifier.testTag("tab_scribble_wall")
+                        ) {
+                            Text(translate("scribble_board"), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        }
+                        SegmentedButton(
+                            selected = activeTab == 3,
+                            onClick = { activeTab = 3 },
+                            shape = SegmentedButtonDefaults.itemShape(index = 3, count = 4),
+                            modifier = Modifier.testTag("tab_recipes")
+                        ) {
+                            Text("Recipes", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        }
                     }
                 }
             }
@@ -238,22 +322,9 @@ fun MasterCommandSplitLedger(
     var selectedChoreAssignee by remember { mutableStateOf(members.firstOrNull()?.name ?: "Maya") }
     var selectedChorePriority by remember { mutableStateOf("Medium") }
 
-    Row(
-        modifier = Modifier
-            .fillMaxSize()
-            .testTag("master_split_ledger"),
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        // LEFT COLUMN: Groceries
-        Card(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            shape = RoundedCornerShape(20.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
+    @Composable
+    fun GroceriesCardContent() {
+        Column(modifier = Modifier.padding(16.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -403,16 +474,9 @@ fun MasterCommandSplitLedger(
             }
         }
 
-        // RIGHT COLUMN: Household Chores
-        Card(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            shape = RoundedCornerShape(20.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
+    @Composable
+    fun ChoresCardContent() {
+        Column(modifier = Modifier.padding(16.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -624,6 +688,58 @@ fun MasterCommandSplitLedger(
                         }
                     }
                 }
+            }
+        }
+
+    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+    val isMobile = configuration.screenWidthDp < 600
+
+    if (isMobile) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .testTag("master_split_ledger"),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Card(
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                shape = RoundedCornerShape(20.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                GroceriesCardContent()
+            }
+            Card(
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                shape = RoundedCornerShape(20.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                ChoresCardContent()
+            }
+        }
+    } else {
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .testTag("master_split_ledger"),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Card(
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                shape = RoundedCornerShape(20.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                GroceriesCardContent()
+            }
+            Card(
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                shape = RoundedCornerShape(20.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                ChoresCardContent()
             }
         }
     }
@@ -1019,6 +1135,9 @@ fun RecipeToWeekIntegration(
     recipes: List<Recipe>,
     onToggleRecipeToWeek: (Recipe) -> Unit
 ) {
+    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+    val isMobile = configuration.screenWidthDp < 600
+
     Card(
         modifier = Modifier
             .fillMaxSize()
@@ -1027,12 +1146,8 @@ fun RecipeToWeekIntegration(
         shape = RoundedCornerShape(20.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
-        Column(modifier = Modifier.padding(20.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+        Column(modifier = Modifier.padding(if (isMobile) 12.dp else 20.dp)) {
+            if (isMobile) {
                 Column {
                     Text(
                         text = "RECIPE-TO-LIST INTEGRATION",
@@ -1043,23 +1158,51 @@ fun RecipeToWeekIntegration(
                     )
                     Text(
                         text = "Built-in Ad-Free Family Meal Planner",
-                        style = MaterialTheme.typography.titleLarge,
+                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.ExtraBold
                     )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "Tapping 'Add to Week' populates Groceries & TV Dinner Bell!",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = KinshipSageDark,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column {
+                        Text(
+                            text = "RECIPE-TO-LIST INTEGRATION",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = HearthWarmBronze,
+                            letterSpacing = 1.sp
+                        )
+                        Text(
+                            text = "Built-in Ad-Free Family Meal Planner",
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
 
-                Text(
-                    text = "Tapping 'Add to Week' populates Groceries & TV Dinner Bell!",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = KinshipSageDark,
-                    fontWeight = FontWeight.Bold
-                )
+                    Text(
+                        text = "Tapping 'Add to Week' populates Groceries & TV Dinner Bell!",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = KinshipSageDark,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(if (isMobile) 10.dp else 16.dp))
 
             LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                verticalArrangement = Arrangement.spacedBy(if (isMobile) 10.dp else 14.dp)
             ) {
                 items(recipes, key = { it.id }) { recipe ->
                     Card(
@@ -1069,69 +1212,140 @@ fun RecipeToWeekIntegration(
                         shape = RoundedCornerShape(16.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Row(
-                            modifier = Modifier.padding(18.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Surface(
-                                    color = HearthWarmBronze,
-                                    shape = CircleShape,
-                                    modifier = Modifier.size(48.dp)
+                        if (isMobile) {
+                            Column(modifier = Modifier.padding(14.dp)) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.fillMaxWidth()
                                 ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Icon(
-                                            imageVector = Icons.Default.RestaurantMenu,
-                                            contentDescription = null,
-                                            tint = Color.White
+                                    Surface(
+                                        color = HearthWarmBronze,
+                                        shape = CircleShape,
+                                        modifier = Modifier.size(36.dp)
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Icon(
+                                                imageVector = Icons.Default.RestaurantMenu,
+                                                contentDescription = null,
+                                                tint = Color.White,
+                                                modifier = Modifier.size(16.dp)
+                                            )
+                                        }
+                                    }
+
+                                    Spacer(modifier = Modifier.width(10.dp))
+
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = recipe.title,
+                                            style = MaterialTheme.typography.titleSmall,
+                                            fontWeight = FontWeight.Bold,
+                                            color = if (recipe.isAddedToWeek) Color(0xFF78350F) else MaterialTheme.colorScheme.onSurface
+                                        )
+                                        Text(
+                                            text = "⏱️ ${recipe.prepTime} • ${recipe.mealType}",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }
 
-                                Spacer(modifier = Modifier.width(16.dp))
+                                Spacer(modifier = Modifier.height(6.dp))
 
-                                Column {
-                                    Text(
-                                        text = recipe.title,
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = if (recipe.isAddedToWeek) Color(0xFF78350F) else MaterialTheme.colorScheme.onSurface
+                                Text(
+                                    text = "Ingredients: ${recipe.ingredientsCSV}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+
+                                Spacer(modifier = Modifier.height(10.dp))
+
+                                Button(
+                                    onClick = { onToggleRecipeToWeek(recipe) },
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = if (recipe.isAddedToWeek) KinshipSageDark else HearthWarmBronze
+                                    ),
+                                    shape = RoundedCornerShape(10.dp),
+                                    modifier = Modifier.fillMaxWidth(),
+                                    contentPadding = PaddingValues(vertical = 8.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = if (recipe.isAddedToWeek) Icons.Default.Check else Icons.Default.Add,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp)
                                     )
+                                    Spacer(modifier = Modifier.width(6.dp))
                                     Text(
-                                        text = "⏱️ ${recipe.prepTime} • ${recipe.mealType}",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                    Text(
-                                        text = "Ingredients: ${recipe.ingredientsCSV}",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        text = if (recipe.isAddedToWeek) "Added to Week" else "Add to Week",
+                                        fontSize = 12.sp
                                     )
                                 }
                             }
-
-                            Spacer(modifier = Modifier.width(12.dp))
-
-                            Button(
-                                onClick = { onToggleRecipeToWeek(recipe) },
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = if (recipe.isAddedToWeek) KinshipSageDark else HearthWarmBronze
-                                ),
-                                shape = RoundedCornerShape(12.dp)
+                        } else {
+                            Row(
+                                modifier = Modifier.padding(18.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
                             ) {
-                                Icon(
-                                    imageVector = if (recipe.isAddedToWeek) Icons.Default.Check else Icons.Default.Add,
-                                    contentDescription = null
-                                )
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    text = if (recipe.isAddedToWeek) "Added to Week" else "Add to Week"
-                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Surface(
+                                        color = HearthWarmBronze,
+                                        shape = CircleShape,
+                                        modifier = Modifier.size(48.dp)
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Icon(
+                                                imageVector = Icons.Default.RestaurantMenu,
+                                                contentDescription = null,
+                                                tint = Color.White
+                                            )
+                                        }
+                                    }
+
+                                    Spacer(modifier = Modifier.width(16.dp))
+
+                                    Column {
+                                        Text(
+                                            text = recipe.title,
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            color = if (recipe.isAddedToWeek) Color(0xFF78350F) else MaterialTheme.colorScheme.onSurface
+                                        )
+                                        Text(
+                                            text = "⏱️ ${recipe.prepTime} • ${recipe.mealType}",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                        Spacer(modifier = Modifier.height(4.dp))
+                                        Text(
+                                            text = "Ingredients: ${recipe.ingredientsCSV}",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+
+                                Spacer(modifier = Modifier.width(12.dp))
+
+                                Button(
+                                    onClick = { onToggleRecipeToWeek(recipe) },
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = if (recipe.isAddedToWeek) KinshipSageDark else HearthWarmBronze
+                                    ),
+                                    shape = RoundedCornerShape(12.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = if (recipe.isAddedToWeek) Icons.Default.Check else Icons.Default.Add,
+                                        contentDescription = null
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(
+                                        text = if (recipe.isAddedToWeek) "Added to Week" else "Add to Week"
+                                    )
+                                }
                             }
                         }
                     }

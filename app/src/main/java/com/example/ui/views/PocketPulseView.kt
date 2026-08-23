@@ -336,7 +336,10 @@ fun NextMoveWidget(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Surface(
                         color = HearthWarmGold.copy(alpha = 0.2f),
                         shape = CircleShape,
@@ -354,7 +357,9 @@ fun NextMoveWidget(
                         }
                     }
                     Spacer(modifier = Modifier.width(10.dp))
-                    Column {
+                    Column(
+                        modifier = Modifier.weight(1f)
+                    ) {
                         Text(
                             text = "NEXT MOVE WIDGET",
                             style = MaterialTheme.typography.labelSmall,
@@ -373,6 +378,8 @@ fun NextMoveWidget(
                         )
                     }
                 }
+
+                Spacer(modifier = Modifier.width(8.dp))
 
                 AssistChip(
                     onClick = {},
@@ -595,7 +602,10 @@ fun HomingWidget(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
+                            Row(
+                                modifier = Modifier.weight(1f),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
                                 Surface(
                                     color = Color(android.graphics.Color.parseColor(member.colorHex.ifEmpty { "#3F51B5" })),
                                     shape = CircleShape,
@@ -610,7 +620,9 @@ fun HomingWidget(
                                     }
                                 }
                                 Spacer(modifier = Modifier.width(12.dp))
-                                Column {
+                                Column(
+                                    modifier = Modifier.weight(1f)
+                                ) {
                                     Text(
                                         text = member.name,
                                         style = MaterialTheme.typography.bodyMedium,
@@ -623,6 +635,8 @@ fun HomingWidget(
                                     )
                                 }
                             }
+
+                            Spacer(modifier = Modifier.width(8.dp))
 
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
