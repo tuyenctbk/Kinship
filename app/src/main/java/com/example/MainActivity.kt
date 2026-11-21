@@ -249,8 +249,13 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
                                 },
                                 onToggleChore = { viewModel.toggleChore(it) },
                                 onDeleteChore = { viewModel.deleteChore(it) },
-                                onAddScribbleNote = { author, text, isEmergency ->
-                                    viewModel.blastNote(author, text, isEmergency = isEmergency)
+                                onAddScribbleNote = { author, text, drawingPathsJson, isEmergency ->
+                                    viewModel.blastNote(
+                                        author = author,
+                                        text = text,
+                                        drawingPathsJson = drawingPathsJson,
+                                        isEmergency = isEmergency
+                                    )
                                 },
                                 onDeleteScribbleNote = { viewModel.deleteNote(it) },
                                 onToggleRecipeToWeek = { viewModel.toggleRecipeToWeek(it) },

@@ -37,7 +37,7 @@ abstract class KinshipDatabase : RoomDatabase() {
                     context.applicationContext,
                     KinshipDatabase::class.java,
                     "kinship_database"
-                ).fallbackToDestructiveMigration().build()
+                ).fallbackToDestructiveMigration(dropAllTables = true).build()
                 INSTANCE = instance
                 instance
             }

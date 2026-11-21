@@ -10,6 +10,7 @@ import com.example.data.KinshipDatabase
 import com.example.data.KinshipRepository
 import com.example.data.Recipe
 import com.example.data.TaskCategory
+import com.example.kid.KidSafeModeManager
 import com.example.util.BackupEncryptionManager
 import com.example.util.HouseholdBackupManager
 import com.example.util.RecipeMatcher
@@ -212,6 +213,40 @@ class ExampleRobolectricTest {
             assertEquals("TODO", refreshed.statusStage)
         } finally {
             db.close()
+        }
+    }
+
+    @Test
+    fun `kid safe role detection recognizes daughter, son, child, and kid roles`() {
+        val manager = KidSafeModeManager()
+        assertTrue(manager.isKidRole("Daughter (12)"))
+        assertTrue(manager.isKidRole("Son (8)"))
+        assertTrue(manager.isKidRole("Kid"))
+        assertTrue(manager.isKidRole("Child"))
+        assertTrue(manager.isKidRole("Teen"))
+        assertFalse(manager.isKidRole("Parent"))
+        assertFalse(manager.isKidRole("Admin"))
+    }
+
+    @Test
+    fun `backup decryption rejects invalid pbkdf2 iteration counts`() {
+        val sampleJson = """{"app":"Kinship","chores":[]}"""
+        val encrypted = BackupEncryptionManager.encryptJson(sampleJson, "4829")
+        val tamperedLow = encrypted.replace("100000", "10")
+        val tamperedHigh = encrypted.replace("100000", "50000000")
+
+        try {
+            BackupEncryptionManager.decryptJson(tamperedLow, "4829")
+            fail("Expected low iteration count to be rejected")
+        } catch (e: IllegalArgumentException) {
+            assertTrue(e.message?.contains("iteration count") == true)
+        }
+
+        try {
+            BackupEncryptionManager.decryptJson(tamperedHigh, "4829")
+            fail("Expected extreme iteration count to be rejected")
+        } catch (e: IllegalArgumentException) {
+            assertTrue(e.message?.contains("iteration count") == true)
         }
     }
 }

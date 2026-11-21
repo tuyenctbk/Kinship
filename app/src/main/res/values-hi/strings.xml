@@ -25,6 +25,7 @@
     <string name="tab_kitchen_short">किचन</string>
     <string name="tab_mural_short">म्यूरल</string>
     <string name="tab_sync_short">सिंक</string>
+    <string name="tab_calendar">कैलेंडर</string>
     <string name="tab_recipes">रेसिपी</string>
     <string name="time_label">समय:</string>
     <string name="time_morning">सुबह</string>

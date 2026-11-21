@@ -7,9 +7,13 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -38,7 +42,6 @@ import com.example.ui.theme.*
 import com.example.util.SmartCaptureResult
 import com.example.util.dpadFocusHighlight
 import com.example.util.dpadListItemFocus
-import com.example.util.translate
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -274,7 +277,7 @@ fun PocketPulseView(
                                 SwipeToDismissBox(
                                     state = dismissState,
                                     backgroundContent = {
-                                        val bg = if (item.isCompleted) Color(0xFFEF4444) else KinshipSage
+                                        val bg = if (item.isCompleted) HearthWarmBronze else KinshipSage
                                         Box(
                                             modifier = Modifier
                                                 .fillMaxSize()
@@ -283,7 +286,7 @@ fun PocketPulseView(
                                             contentAlignment = Alignment.CenterEnd
                                         ) {
                                             Icon(
-                                                imageVector = if (item.isCompleted) Icons.Default.Delete else Icons.Default.Check,
+                                                imageVector = if (item.isCompleted) Icons.AutoMirrored.Filled.Undo else Icons.Default.Check,
                                                 contentDescription = null,
                                                 tint = Color.White
                                             )
@@ -332,7 +335,8 @@ fun PocketPulseView(
         if (isKidSafeMode) {
             item {
                 val kidNames = remember(members) {
-                    members.filter { it.role.equals("Kid", ignoreCase = true) }
+                    val kidKeywords = listOf("kid", "child", "daughter", "son", "teen", "minor")
+                    members.filter { m -> kidKeywords.any { m.role.lowercase().contains(it) } }
                         .map { it.name.lowercase() }
                         .toSet()
                         .ifEmpty { setOf("maya", "leo") }
@@ -839,7 +843,7 @@ fun QuickActionsWidget(
                         .dpadFocusHighlight()
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(imageVector = Icons.Default.Send, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(imageVector = Icons.AutoMirrored.Filled.Send, contentDescription = null, modifier = Modifier.size(18.dp))
                         Text(text = stringResource(R.string.btn_blast_note), fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                     }
                 }
@@ -1080,7 +1084,10 @@ fun QuickAddTaskDialog(
             }
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
@@ -1283,7 +1290,7 @@ fun BlastNoteDialog(
     onDismiss: () -> Unit,
     onSend: (author: String, text: String, isEmergency: Boolean) -> Unit
 ) {
-    var selectedAuthor by remember { mutableStateOf(members.firstOrNull()?.name ?: "Mom") }
+    var selectedAuthor by remember(members) { mutableStateOf(members.firstOrNull()?.name ?: "Mom") }
     var noteText by remember { mutableStateOf("") }
     var isEmergency by remember { mutableStateOf(false) }
 
@@ -1332,6 +1339,7 @@ fun BlastNoteDialog(
         confirmButton = {
             Button(
                 onClick = { onSend(selectedAuthor, noteText, isEmergency) },
+                enabled = noteText.isNotBlank(),
                 colors = ButtonDefaults.buttonColors(containerColor = HearthWarmBronze),
                 modifier = Modifier.dpadFocusHighlight()
             ) {
@@ -1372,6 +1380,7 @@ fun QuickAddGroceryDialog(
         confirmButton = {
             Button(
                 onClick = { onAdd(groceryName) },
+                enabled = groceryName.isNotBlank(),
                 colors = ButtonDefaults.buttonColors(containerColor = KinshipSageDark),
                 modifier = Modifier.dpadFocusHighlight()
             ) {
@@ -1396,8 +1405,8 @@ fun UpdateHomingDialog(
     onDismiss: () -> Unit,
     onSave: (emoji: String, location: String) -> Unit
 ) {
-    var selectedEmoji by remember { mutableStateOf(member.statusEmoji) }
-    var locationText by remember { mutableStateOf(member.locationLabel) }
+    var selectedEmoji by remember(member.id) { mutableStateOf(member.statusEmoji) }
+    var locationText by remember(member.id) { mutableStateOf(member.locationLabel) }
 
     val emojis = listOf("📍", "🏠", "🏃", "🏫", "🛒", "🚗", "💼")
 
@@ -1435,7 +1444,8 @@ fun UpdateHomingDialog(
         },
         confirmButton = {
             Button(
-                onClick = { onSave(selectedEmoji, locationText) },
+                onClick = { onSave(selectedEmoji, locationText.trim()) },
+                enabled = locationText.isNotBlank(),
                 colors = ButtonDefaults.buttonColors(containerColor = HearthWarmBronze),
                 modifier = Modifier.dpadFocusHighlight()
             ) {
@@ -1459,7 +1469,7 @@ fun QuickVoiceNoteWidget(
     var isRecording by remember { mutableStateOf(false) }
     var recordTimeSeconds by remember { mutableIntStateOf(0) }
     var voiceMessageText by remember { mutableStateOf("") }
-    var selectedAuthor by remember { mutableStateOf(members.firstOrNull()?.name ?: "Mom") }
+    var selectedAuthor by remember(members) { mutableStateOf(members.firstOrNull()?.name ?: "Mom") }
 
     LaunchedEffect(isRecording) {
         if (isRecording) {
@@ -1520,8 +1530,10 @@ fun QuickVoiceNoteWidget(
                         color = Color(0xFFEF4444),
                         shape = RoundedCornerShape(12.dp)
                     ) {
+                        val recMins = recordTimeSeconds / 60
+                        val recSecs = recordTimeSeconds % 60
                         Text(
-                            text = "REC 0:${if (recordTimeSeconds < 10) "0" else ""}$recordTimeSeconds",
+                            text = String.format(java.util.Locale.US, "REC %d:%02d", recMins, recSecs),
                             color = Color.White,
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
@@ -1633,7 +1645,7 @@ fun QuickVoiceNoteWidget(
                             .testTag("broadcast_voice_note_button")
                             .dpadFocusHighlight()
                     ) {
-                        Icon(imageVector = Icons.Default.Send, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(imageVector = Icons.AutoMirrored.Filled.Send, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(stringResource(R.string.broadcast), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     }

@@ -1,6 +1,5 @@
 package com.example.kid
 
-import android.content.Context
 import com.example.data.ChoreItem
 import com.example.util.HapticFeedbackUtility
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -34,6 +33,15 @@ class KidSafeModeManager {
 
     fun setSelectedChild(name: String) {
         _selectedChildName.value = name
+    }
+
+    /**
+     * Identifies whether a household member role represents a child/minor profile
+     * (e.g. "Kid", "Child", "Daughter (12)", "Son (8)", "Teen").
+     */
+    fun isKidRole(role: String): Boolean {
+        val lower = role.trim().lowercase()
+        return listOf("kid", "child", "daughter", "son", "teen", "minor").any { lower.contains(it) }
     }
 
     /**

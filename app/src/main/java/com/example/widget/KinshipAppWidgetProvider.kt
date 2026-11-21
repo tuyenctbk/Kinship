@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import android.view.View
 import android.widget.RemoteViews
 import com.example.MainActivity
@@ -14,7 +15,6 @@ import com.example.data.KinshipDatabase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
@@ -52,8 +52,8 @@ class KinshipAppWidgetProvider : AppWidgetProvider() {
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
                 val db = KinshipDatabase.getDatabase(context)
-                val allChores = db.choreDao().getAllChores().first()
-                val allGroceries = db.groceryDao().getAllGroceries().first()
+                val allChores = db.choreDao().getAllChoresOnce()
+                val allGroceries = db.groceryDao().getAllGroceriesOnce()
 
                 val pendingChores = allChores.filter { !it.isCompleted }
                 val pendingGroceriesCount = allGroceries.count { !it.isCompleted }
@@ -124,6 +124,8 @@ class KinshipAppWidgetProvider : AppWidgetProvider() {
 
                     appWidgetManager.updateAppWidget(widgetId, views)
                 }
+            } catch (e: Exception) {
+                Log.e("KinshipAppWidget", "Failed to update Kinship home widget", e)
             } finally {
                 pendingResult.finish()
             }

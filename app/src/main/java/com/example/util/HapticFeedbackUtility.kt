@@ -54,15 +54,17 @@ class HapticFeedbackUtility(private val context: Context) {
     }
 
     private fun vibratePattern(pattern: LongArray) {
-        val vib = vibrator ?: return
-        if (!vib.hasVibrator()) return
+        runCatching {
+            val vib = vibrator ?: return
+            if (!vib.hasVibrator()) return
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val effect = VibrationEffect.createWaveform(pattern, -1)
-            vib.vibrate(effect)
-        } else {
-            @Suppress("DEPRECATION")
-            vib.vibrate(pattern, -1)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val effect = VibrationEffect.createWaveform(pattern, -1)
+                vib.vibrate(effect)
+            } else {
+                @Suppress("DEPRECATION")
+                vib.vibrate(pattern, -1)
+            }
         }
     }
 }

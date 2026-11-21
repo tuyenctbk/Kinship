@@ -43,9 +43,9 @@ enum class AppThemeMode {
 }
 
 sealed class UndoableAction {
-    data class ToggleGrocery(val item: GroceryItem) : UndoableAction()
+    data class ToggleGrocery(val previousItem: GroceryItem) : UndoableAction()
     data class DeleteGrocery(val item: GroceryItem) : UndoableAction()
-    data class ToggleChore(val item: ChoreItem) : UndoableAction()
+    data class ToggleChore(val previousItem: ChoreItem) : UndoableAction()
     data class DeleteChore(val item: ChoreItem) : UndoableAction()
 }
 
@@ -241,6 +241,16 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
         dinnerBellService.dismissDinnerBell()
     }
 
+    fun triggerKidCallParents(childName: String) {
+        kidSafeManager.triggerCallParents(haptic, childName)
+        p2pSyncService.broadcastDinnerBellSignal("$childName (Call Parents)")
+        blastNote(
+            author = childName,
+            text = "🚨 $childName pressed Call Parents!",
+            isEmergency = true
+        )
+    }
+
     fun showToast(msg: String) {
         lastUndoableAction = null
         _activeToastNotification.value = msg
@@ -264,18 +274,16 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch {
             when (action) {
                 is UndoableAction.ToggleGrocery -> {
-                    val restored = action.item.copy(isCompleted = !action.item.isCompleted)
-                    repository.updateGrocery(restored)
-                    showToast("Restored '${action.item.name}'")
+                    repository.updateGrocery(action.previousItem)
+                    showToast("Restored '${action.previousItem.name}'")
                 }
                 is UndoableAction.DeleteGrocery -> {
                     repository.insertGrocery(action.item)
                     showToast("Restored '${action.item.name}'")
                 }
                 is UndoableAction.ToggleChore -> {
-                    val restored = action.item.copy(isCompleted = !action.item.isCompleted)
-                    repository.updateChore(restored)
-                    showToast("Restored chore '${action.item.title}'")
+                    repository.updateChore(action.previousItem)
+                    showToast("Restored chore '${action.previousItem.title}'")
                 }
                 is UndoableAction.DeleteChore -> {
                     repository.insertChore(action.item)
@@ -306,7 +314,11 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
 
     fun toggleGrocery(item: GroceryItem) {
         viewModelScope.launch {
-            val updated = item.copy(isCompleted = !item.isCompleted)
+            val nowCompleted = !item.isCompleted
+            val updated = item.copy(
+                isCompleted = nowCompleted,
+                targetSection = if (nowCompleted) "PURCHASED" else "NEEDED"
+            )
             repository.updateGrocery(updated)
             haptic.playTaskUpdatedHaptic()
             refreshHomeWidget()
@@ -315,7 +327,7 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
             }
             showSnackbarWithUndo(
                 if (updated.isCompleted) "Checked off '${item.name}'" else "Reopened '${item.name}'",
-                UndoableAction.ToggleGrocery(updated)
+                UndoableAction.ToggleGrocery(item)
             )
         }
     }
@@ -436,7 +448,7 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
             val streakNote = if (updated.isCompleted && updated.streakCount > 1) " (🔥${updated.streakCount} streak!)" else ""
             showSnackbarWithUndo(
                 "${item.assignedTo} $action '${item.title}'$streakNote",
-                UndoableAction.ToggleChore(updated)
+                UndoableAction.ToggleChore(item)
             )
         }
     }
@@ -515,14 +527,16 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun addMissingRecipeIngredients(recipeTitle: String, missingIngredients: List<String>) {
-        if (missingIngredients.isEmpty()) {
+        val cleanIngredients = missingIngredients.map { it.trim() }.filter { it.isNotEmpty() }
+        if (cleanIngredients.isEmpty()) {
             showToast("🎉 You already have every ingredient for '$recipeTitle'!")
             return
         }
         viewModelScope.launch {
-            missingIngredients.forEach { ingr ->
-                val clean = ingr.trim()
-                if (clean.isNotEmpty()) {
+            val existingNames = groceries.value.map { it.name.trim().lowercase() }.toSet()
+            var addedCount = 0
+            cleanIngredients.forEach { clean ->
+                if (clean.lowercase() !in existingNames) {
                     repository.insertGrocery(
                         GroceryItem(
                             name = clean,
@@ -531,11 +545,16 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
                             addedBy = "Pantry Matcher"
                         )
                     )
+                    addedCount++
                 }
             }
             haptic.playTaskUpdatedHaptic()
             refreshHomeWidget()
-            showToast("🛒 Added ${missingIngredients.size} missing ingredient${if (missingIngredients.size == 1) "" else "s"} for '$recipeTitle'")
+            if (addedCount > 0) {
+                showToast("🛒 Added $addedCount missing ingredient${if (addedCount == 1) "" else "s"} for '$recipeTitle'")
+            } else {
+                showToast("🛒 All ingredients for '$recipeTitle' are already on your list!")
+            }
         }
     }
 
@@ -560,7 +579,10 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun broadcastVoiceNote(author: String, noteText: String, durationSeconds: Int) {
-        val durationStr = "0:${if (durationSeconds < 10) "0" else ""}$durationSeconds"
+        val safeDuration = durationSeconds.coerceAtLeast(0)
+        val mins = safeDuration / 60
+        val secs = safeDuration % 60
+        val durationStr = String.format(java.util.Locale.US, "%d:%02d", mins, secs)
         val text = "🎙️ Voice Memo ($durationStr) - \"${noteText.ifBlank { "Recorded Quick Audio Memo" }}\""
         blastNote(author = author, text = text, isEmergency = false)
         p2pSyncService.broadcastDinnerBellSignal("Voice Note from $author")
@@ -602,9 +624,11 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
             repository.updateRecipe(updated)
             haptic.playTaskUpdatedHaptic()
             if (updated.isAddedToWeek) {
+                val existingNames = groceries.value.map { it.name.trim().lowercase() }.toMutableSet()
+                var addedCount = 0
                 recipe.ingredientsCSV.split(",").forEach { ingr ->
                     val cleanName = ingr.trim()
-                    if (cleanName.isNotEmpty()) {
+                    if (cleanName.isNotEmpty() && existingNames.add(cleanName.lowercase())) {
                         repository.insertGrocery(
                             GroceryItem(
                                 name = cleanName,
@@ -613,9 +637,12 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
                                 addedBy = "Kitchen Recipe"
                             )
                         )
+                        addedCount++
                     }
                 }
-                showToast("Added '${recipe.title}' to Dinner Menu & ingredients to Groceries!")
+                refreshHomeWidget()
+                val suffix = if (addedCount > 0) " & $addedCount new ingredient(s) to Groceries!" else "!"
+                showToast("Added '${recipe.title}' to Dinner Menu$suffix")
             } else {
                 showToast("Removed '${recipe.title}' from Dinner Menu")
             }
@@ -636,6 +663,7 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
             val isCompleted = newStage == "DONE" || newStage == "COMPLETED"
             repository.updateChoreStage(chore.id, newStage, isCompleted)
             haptic.playTaskUpdatedHaptic()
+            refreshHomeWidget()
             showToast("Moved chore '${chore.title}' -> $newStage")
         }
     }
@@ -645,6 +673,7 @@ class KinshipViewModel(application: Application) : AndroidViewModel(application)
             val isCompleted = newSection == "PURCHASED"
             repository.updateGrocerySection(item.id, newSection, isCompleted)
             haptic.playTaskUpdatedHaptic()
+            refreshHomeWidget()
             showToast("Moved grocery '${item.name}' -> $newSection")
         }
     }

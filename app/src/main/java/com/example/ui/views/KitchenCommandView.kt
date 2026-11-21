@@ -17,6 +17,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -29,11 +31,14 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
@@ -47,7 +52,8 @@ import com.example.ui.theme.*
 import com.example.util.RecipeMatcher
 import com.example.util.dpadFocusHighlight
 import com.example.util.dpadListItemFocus
-import com.example.util.translate
+import org.json.JSONArray
+import org.json.JSONObject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,7 +79,7 @@ fun KitchenCommandView(
     onAddChore: (title: String, assignedTo: String, priority: String, categoryId: Long?, recurrence: String, rotateAssignee: Boolean) -> Unit,
     onToggleChore: (ChoreItem) -> Unit,
     onDeleteChore: (ChoreItem) -> Unit,
-    onAddScribbleNote: (author: String, text: String, isEmergency: Boolean) -> Unit,
+    onAddScribbleNote: (author: String, text: String, drawingPathsJson: String, isEmergency: Boolean) -> Unit,
     onDeleteScribbleNote: (ScribbleNote) -> Unit,
     onToggleRecipeToWeek: (Recipe) -> Unit,
     onAddMissingRecipeIngredients: (recipeTitle: String, missingIngredients: List<String>) -> Unit = { _, _ -> }
@@ -144,7 +150,7 @@ fun KitchenCommandView(
                             FilterChip(
                                 selected = activeTab == 1,
                                 onClick = { activeTab = 1 },
-                                label = { Text(stringResource(R.string.ambient_mural), fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                label = { Text(stringResource(R.string.tab_calendar), fontSize = 11.sp, fontWeight = FontWeight.Bold) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = HearthWarmBronze,
                                     selectedLabelColor = Color.White
@@ -220,7 +226,7 @@ fun KitchenCommandView(
                             shape = SegmentedButtonDefaults.itemShape(index = 1, count = 4),
                             modifier = Modifier.testTag("tab_calendar_heatmap")
                         ) {
-                            Text(stringResource(R.string.ambient_mural), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.tab_calendar), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                         SegmentedButton(
                             selected = activeTab == 2,
@@ -486,7 +492,7 @@ fun MasterCommandSplitLedger(
                         SwipeToDismissBox(
                             state = dismissState,
                             backgroundContent = {
-                                val backgroundColor = if (item.isCompleted) Color(0xFFEF4444) else KinshipSage
+                                val backgroundColor = if (item.isCompleted) HearthWarmBronze else KinshipSage
                                 Box(
                                     modifier = Modifier
                                         .fillMaxSize()
@@ -495,7 +501,7 @@ fun MasterCommandSplitLedger(
                                     contentAlignment = Alignment.CenterEnd
                                 ) {
                                     Icon(
-                                        imageVector = if (item.isCompleted) Icons.Default.Delete else Icons.Default.CheckCircle,
+                                        imageVector = if (item.isCompleted) Icons.AutoMirrored.Filled.Undo else Icons.Default.CheckCircle,
                                         contentDescription = "Toggle status",
                                         tint = Color.White
                                     )
@@ -576,7 +582,7 @@ fun MasterCommandSplitLedger(
                             modifier = Modifier.testTag("sort_chores_priority_button")
                         ) {
                             Icon(
-                                imageVector = if (choreSortByPriority) Icons.Default.Sort else Icons.Default.FilterList,
+                                imageVector = if (choreSortByPriority) Icons.AutoMirrored.Filled.Sort else Icons.Default.FilterList,
                                 contentDescription = stringResource(R.string.sort_priority),
                                 tint = if (choreSortByPriority) HearthWarmBronze else Color.Gray
                             )
@@ -769,7 +775,7 @@ fun MasterCommandSplitLedger(
                                     contentAlignment = Alignment.CenterEnd
                                 ) {
                                     Icon(
-                                        imageVector = if (item.isCompleted) Icons.Default.Undo else Icons.Default.CheckCircle,
+                                        imageVector = if (item.isCompleted) Icons.AutoMirrored.Filled.Undo else Icons.Default.CheckCircle,
                                         contentDescription = "Toggle task status",
                                         tint = Color.White
                                     )
@@ -1152,16 +1158,68 @@ private fun HeatmapLegendChip(label: String, color: Color) {
 }
 
 // 3. SCRIBBLE WALL CANVAS (Whiteboard supporting stylus / touch drawing & notes)
-data class ScribblePathData(val path: Path, val color: Color)
+data class ScribblePathData(
+    val path: Path,
+    val color: Color,
+    val points: List<Offset> = emptyList()
+)
+
+private fun serializeScribblePaths(paths: List<ScribblePathData>, canvasSize: IntSize): String {
+    if (paths.isEmpty() || canvasSize.width <= 0 || canvasSize.height <= 0) return ""
+    val strokes = JSONArray()
+    val w = canvasSize.width.toFloat()
+    val h = canvasSize.height.toFloat()
+    paths.forEach { stroke ->
+        if (stroke.points.isNotEmpty()) {
+            val ptsArr = JSONArray()
+            stroke.points.forEach { pt ->
+                ptsArr.put(JSONArray().put((pt.x / w).toDouble()).put((pt.y / h).toDouble()))
+            }
+            strokes.put(
+                JSONObject()
+                    .put("c", stroke.color.toArgb())
+                    .put("p", ptsArr)
+            )
+        }
+    }
+    return strokes.toString()
+}
+
+private data class SerializedStroke(val color: Color, val normalizedPoints: List<Offset>)
+
+private fun deserializeScribblePaths(json: String): List<SerializedStroke> {
+    if (json.isBlank()) return emptyList()
+    return runCatching {
+        val arr = JSONArray(json)
+        buildList {
+            for (i in 0 until arr.length()) {
+                val obj = arr.getJSONObject(i)
+                val color = Color(obj.optInt("c", 0xFF2563EB.toInt()))
+                val ptsJson = obj.optJSONArray("p") ?: continue
+                val pts = buildList {
+                    for (j in 0 until ptsJson.length()) {
+                        val pair = ptsJson.optJSONArray(j) ?: continue
+                        if (pair.length() >= 2) {
+                            add(Offset(pair.optDouble(0, 0.0).toFloat(), pair.optDouble(1, 0.0).toFloat()))
+                        }
+                    }
+                }
+                if (pts.isNotEmpty()) add(SerializedStroke(color, pts))
+            }
+        }
+    }.getOrDefault(emptyList())
+}
 
 @Composable
 fun ScribbleWallCanvas(
     notes: List<ScribbleNote>,
-    onAddNote: (author: String, text: String, isEmergency: Boolean) -> Unit,
+    onAddNote: (author: String, text: String, drawingPathsJson: String, isEmergency: Boolean) -> Unit,
     onDeleteNote: (ScribbleNote) -> Unit
 ) {
     var drawnPaths by remember { mutableStateOf(listOf<ScribblePathData>()) }
     var currentPath by remember { mutableStateOf<Path?>(null) }
+    var currentPoints by remember { mutableStateOf<List<Offset>>(emptyList()) }
+    var canvasSize by remember { mutableStateOf(IntSize.Zero) }
     var strokeVersion by remember { mutableIntStateOf(0) }
     var selectedColor by remember { mutableStateOf(Color(0xFF2563EB)) }
     var newPostItText by remember { mutableStateOf("") }
@@ -1215,11 +1273,12 @@ fun ScribbleWallCanvas(
                                 drawnPaths = drawnPaths.dropLast(1)
                             }
                         }) {
-                            Icon(imageVector = Icons.Default.Undo, contentDescription = stringResource(R.string.undo), tint = Color(0xFF374151))
+                            Icon(imageVector = Icons.AutoMirrored.Filled.Undo, contentDescription = stringResource(R.string.undo), tint = Color(0xFF374151))
                         }
                         IconButton(onClick = {
                             drawnPaths = emptyList()
                             currentPath = null
+                            currentPoints = emptyList()
                             strokeVersion++
                         }) {
                             Icon(imageVector = Icons.Default.Refresh, contentDescription = stringResource(R.string.scribble_clear_canvas), tint = Color(0xFF374151))
@@ -1237,23 +1296,27 @@ fun ScribbleWallCanvas(
                         .clip(RoundedCornerShape(16.dp))
                         .background(Color.White)
                         .border(1.dp, Color.LightGray, RoundedCornerShape(16.dp))
+                        .onSizeChanged { canvasSize = it }
                         .pointerInput(selectedColor) {
                             detectDragGestures(
                                 onDragStart = { offset ->
                                     val path = Path().apply { moveTo(offset.x, offset.y) }
                                     currentPath = path
+                                    currentPoints = listOf(offset)
                                     strokeVersion++
                                 },
                                 onDrag = { change, _ ->
                                     change.consume()
                                     currentPath?.lineTo(change.position.x, change.position.y)
+                                    currentPoints = currentPoints + change.position
                                     strokeVersion++
                                 },
                                 onDragEnd = {
                                     currentPath?.let { p ->
-                                        drawnPaths = drawnPaths + ScribblePathData(p, selectedColor)
+                                        drawnPaths = drawnPaths + ScribblePathData(p, selectedColor, currentPoints)
                                     }
                                     currentPath = null
+                                    currentPoints = emptyList()
                                     strokeVersion++
                                 }
                             )
@@ -1288,8 +1351,12 @@ fun ScribbleWallCanvas(
                         val canvasMemoDefault = stringResource(R.string.scribble_canvas_memo_default)
                         Button(
                             onClick = {
-                                onAddNote(kitchenAuthor, canvasMemoDefault, false)
+                                val serialized = serializeScribblePaths(drawnPaths, canvasSize)
+                                onAddNote(kitchenAuthor, canvasMemoDefault, serialized, false)
                                 drawnPaths = emptyList()
+                                currentPath = null
+                                currentPoints = emptyList()
+                                strokeVersion++
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = HearthWarmGold, contentColor = Color.Black),
                             shape = RoundedCornerShape(12.dp),
@@ -1343,10 +1410,11 @@ fun ScribbleWallCanvas(
                     Button(
                         onClick = {
                             if (newPostItText.isNotBlank()) {
-                                onAddNote(kitchenAuthor, newPostItText, false)
+                                onAddNote(kitchenAuthor, newPostItText, "", false)
                                 newPostItText = ""
                             }
                         },
+                        enabled = newPostItText.isNotBlank(),
                         colors = ButtonDefaults.buttonColors(containerColor = HearthWarmBronze)
                     ) {
                         Text(stringResource(R.string.btn_pin))
@@ -1360,6 +1428,9 @@ fun ScribbleWallCanvas(
                     modifier = Modifier.weight(1f)
                 ) {
                     items(notes, key = { it.id }) { note ->
+                        val parsedStrokes = remember(note.drawingPathsJson) {
+                            deserializeScribblePaths(note.drawingPathsJson)
+                        }
                         Card(
                             colors = CardDefaults.cardColors(
                                 containerColor = if (note.isEmergency) Color(0xFFFEE2E2) else Color(0xFFFEF9C3)
@@ -1393,6 +1464,30 @@ fun ScribbleWallCanvas(
                                     color = Color.Black,
                                     modifier = Modifier.padding(top = 4.dp)
                                 )
+                                if (parsedStrokes.isNotEmpty()) {
+                                    Spacer(modifier = Modifier.height(6.dp))
+                                    Canvas(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(84.dp)
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .background(Color.White)
+                                            .border(1.dp, Color(0xFFE5E7EB), RoundedCornerShape(8.dp))
+                                    ) {
+                                        val strokeStyle = Stroke(width = 3.5f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+                                        parsedStrokes.forEach { stroke ->
+                                            val path = Path().apply {
+                                                val first = stroke.normalizedPoints.first()
+                                                moveTo(first.x * size.width, first.y * size.height)
+                                                for (k in 1 until stroke.normalizedPoints.size) {
+                                                    val p = stroke.normalizedPoints[k]
+                                                    lineTo(p.x * size.width, p.y * size.height)
+                                                }
+                                            }
+                                            drawPath(path = path, color = stroke.color, style = strokeStyle)
+                                        }
+                                    }
+                                }
                             }
                         }
                     }

@@ -79,7 +79,7 @@ fun KidSafeView(
     val alertMessage by kidSafeManager.parentAlertTriggered.collectAsStateWithLifecycle()
 
     val kidNames = remember(members) {
-        members.filter { it.role.equals("Kid", ignoreCase = true) }
+        members.filter { kidSafeManager.isKidRole(it.role) }
             .map { it.name }
             .ifEmpty { listOf("Maya", "Leo") }
     }
@@ -298,7 +298,7 @@ fun KidSafeView(
             ) {
                 Button(
                     onClick = {
-                        kidSafeManager.triggerCallParents(haptic, selectedChild)
+                        viewModel.triggerKidCallParents(selectedChild)
                     },
                     modifier = Modifier
                         .fillMaxWidth()

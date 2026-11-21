@@ -47,11 +47,12 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -104,7 +105,7 @@ fun HomeKeyAndSyncView(
 
     var showPairHomeKeyDialog by remember { mutableStateOf(false) }
     var showEncryptPinDialog by remember { mutableStateOf(false) }
-    var pendingExportPin by remember { mutableStateOf<String?>(null) }
+    var pendingExportPin by rememberSaveable { mutableStateOf<String?>(null) }
 
     val exportBackupLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
@@ -123,7 +124,7 @@ fun HomeKeyAndSyncView(
         }
     }
 
-    val syncState = p2pService?.syncState?.collectAsState()?.value
+    val syncState = p2pService?.syncState?.collectAsStateWithLifecycle()?.value
 
     LazyColumn(
         modifier = Modifier
@@ -312,21 +313,24 @@ fun HomeKeyAndSyncView(
                                 stringResource(R.string.listening_port_8829)
                             } else {
                                 stringResource(R.string.starting_socket)
-                            }
+                            },
+                            isOnline = syncState?.isServerRunning == true
                         )
                         val peers = syncState?.activePeers.orEmpty()
                         if (peers.isEmpty()) {
                             P2PDeviceStatusRow(
                                 name = stringResource(R.string.scanning_lan),
                                 type = stringResource(R.string.udp_beacon_8830),
-                                status = stringResource(R.string.open_kinship_another)
+                                status = stringResource(R.string.open_kinship_another),
+                                isOnline = false
                             )
                         } else {
                             peers.forEach { peerId ->
                                 P2PDeviceStatusRow(
                                     name = peerId,
                                     type = stringResource(R.string.verified_lan_peer),
-                                    status = stringResource(R.string.synced_at_fmt, syncState?.lastSyncedAt ?: "—")
+                                    status = stringResource(R.string.synced_at_fmt, syncState?.lastSyncedAt ?: "—"),
+                                    isOnline = true
                                 )
                             }
                         }
@@ -746,7 +750,7 @@ fun HomeKeyAndSyncView(
 }
 
 @Composable
-private fun P2PDeviceStatusRow(name: String, type: String, status: String) {
+private fun P2PDeviceStatusRow(name: String, type: String, status: String, isOnline: Boolean = true) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
         shape = RoundedCornerShape(10.dp),
@@ -757,15 +761,16 @@ private fun P2PDeviceStatusRow(name: String, type: String, status: String) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(text = name, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                 Text(text = type, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "🟢 $status",
+                text = "${if (isOnline) "🟢" else "🟡"} $status",
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = KinshipSageDark
+                color = if (isOnline) KinshipSageDark else HearthWarmBronze
             )
         }
     }

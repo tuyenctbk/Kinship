@@ -25,6 +25,7 @@
     <string name="tab_kitchen_short">厨房</string>
     <string name="tab_mural_short">壁画</string>
     <string name="tab_sync_short">同步</string>
+    <string name="tab_calendar">日历</string>
     <string name="tab_recipes">食谱</string>
     <string name="time_label">时段:</string>
     <string name="time_morning">早晨</string>

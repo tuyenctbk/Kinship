@@ -184,7 +184,7 @@ fun Modifier.dpadClickable(
     return this
         .clickable(enabled = enabled, onClick = onClick)
         .onKeyEvent { keyEvent ->
-            if (keyEvent.type == KeyEventType.KeyUp) {
+            if (enabled && keyEvent.type == KeyEventType.KeyUp) {
                 when (keyEvent.key) {
                     Key.DirectionCenter, Key.Enter -> {
                         onClick()

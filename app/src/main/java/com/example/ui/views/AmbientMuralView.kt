@@ -34,14 +34,14 @@ fun AmbientMuralView(
     activeToastNotification: String?,
     onTriggerDinnerBell: () -> Unit
 ) {
+    val timeFormat = remember { java.text.SimpleDateFormat("hh:mm:ss a", java.util.Locale.getDefault()) }
+    val dateFormat = remember { java.text.SimpleDateFormat("EEEE, MMMM d, yyyy", java.util.Locale.getDefault()) }
     var photoIndex by remember { mutableIntStateOf(0) }
-    var currentTimeStr by remember { mutableStateOf("") }
-    var currentDateStr by remember { mutableStateOf("") }
+    var currentTimeStr by remember { mutableStateOf(timeFormat.format(java.util.Date())) }
+    var currentDateStr by remember { mutableStateOf(dateFormat.format(java.util.Date())) }
 
     // Update real-time clock every second & auto-cycle photo frame every 10 seconds
     LaunchedEffect(Unit) {
-        val timeFormat = java.text.SimpleDateFormat("hh:mm:ss a", java.util.Locale.getDefault())
-        val dateFormat = java.text.SimpleDateFormat("EEEE, MMMM d, yyyy", java.util.Locale.getDefault())
         var tickCount = 0
         while (true) {
             val now = java.util.Date()

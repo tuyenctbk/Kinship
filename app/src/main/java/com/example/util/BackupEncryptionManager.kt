@@ -63,6 +63,9 @@ object BackupEncryptionManager {
         }
 
         val iterations = envelope.optInt("iterations", PBKDF2_ITERATIONS)
+        require(iterations in 10_000..1_000_000) {
+            "Backup file contains an invalid key derivation iteration count."
+        }
         val salt = Base64.decode(envelope.getString("salt"), Base64.NO_WRAP)
         val iv = Base64.decode(envelope.getString("iv"), Base64.NO_WRAP)
         val cipherBytes = Base64.decode(envelope.getString("payload"), Base64.NO_WRAP)

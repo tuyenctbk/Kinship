@@ -25,6 +25,7 @@
     <string name="tab_kitchen_short">Кухня</string>
     <string name="tab_mural_short">Панно</string>
     <string name="tab_sync_short">Синхр.</string>
+    <string name="tab_calendar">Календарь</string>
     <string name="tab_recipes">Рецепты</string>
     <string name="time_label">Время:</string>
     <string name="time_morning">Утро</string>

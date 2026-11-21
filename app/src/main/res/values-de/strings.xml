@@ -25,6 +25,7 @@
     <string name="tab_kitchen_short">Küche</string>
     <string name="tab_mural_short">Wand</string>
     <string name="tab_sync_short">Sync</string>
+    <string name="tab_calendar">Kalender</string>
     <string name="tab_recipes">Rezepte</string>
     <string name="time_label">Zeit:</string>
     <string name="time_morning">Morgen</string>

@@ -1,0 +1,7 @@
+- [x] Research signing configuration and JKS file existence
+- [x] Move signing secrets to `local.properties`
+- [x] Update `app/build.gradle.kts` to use properties for signing
+- [x] Fix `secrets` plugin configuration (missing `.env.example`)
+- [x] Fix `debugConfig` keystore path
+- [/] Build debug APK and launch on AVD
+- [/] Build signed release App Bundle (.aab) (v3, 1.2)

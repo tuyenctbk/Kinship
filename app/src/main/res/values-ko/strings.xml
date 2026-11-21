@@ -25,6 +25,7 @@
     <string name="tab_kitchen_short">주방</string>
     <string name="tab_mural_short">월</string>
     <string name="tab_sync_short">동기화</string>
+    <string name="tab_calendar">캘린더</string>
     <string name="tab_recipes">레시피</string>
     <string name="time_label">시간대:</string>
     <string name="time_morning">아침</string>

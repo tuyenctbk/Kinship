@@ -6,6 +6,7 @@ import android.util.Log
 import com.example.data.KinshipRepository
 import com.example.util.HapticFeedbackUtility
 import com.example.util.HouseholdBackupManager
+import com.example.widget.KinshipAppWidgetProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -66,8 +67,8 @@ class KinP2PSyncService(
     private val udpBeaconPort = 8830
 
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-    private var serverSocket: ServerSocket? = null
-    private var udpSocket: DatagramSocket? = null
+    @Volatile private var serverSocket: ServerSocket? = null
+    @Volatile private var udpSocket: DatagramSocket? = null
     private var multicastLock: WifiManager.MulticastLock? = null
 
     // Maps discovered peer deviceId -> reachable LAN IP address
@@ -98,10 +99,13 @@ class KinP2PSyncService(
     fun stopP2PService() {
         try {
             serverSocket?.close()
+            serverSocket = null
             udpSocket?.close()
+            udpSocket = null
             if (multicastLock?.isHeld == true) {
                 multicastLock?.release()
             }
+            multicastLock = null
         } catch (e: Exception) {
             Log.e("KinP2PSyncService", "Error stopping sockets", e)
         }
@@ -142,7 +146,10 @@ class KinP2PSyncService(
 
     private suspend fun startTcpListener() = withContext(Dispatchers.IO) {
         try {
-            serverSocket = ServerSocket(syncPort)
+            serverSocket = ServerSocket().apply {
+                reuseAddress = true
+                bind(InetSocketAddress(syncPort))
+            }
             while (isActive && serverSocket?.isClosed == false) {
                 val clientSocket = serverSocket?.accept() ?: continue
                 handleIncomingPeerConnection(clientSocket)
@@ -155,6 +162,7 @@ class KinP2PSyncService(
     private fun handleIncomingPeerConnection(socket: Socket) {
         scope.launch(Dispatchers.IO) {
             try {
+                socket.soTimeout = 5000
                 val remoteIp = socket.inetAddress?.hostAddress
                 val reader = BufferedReader(InputStreamReader(socket.getInputStream()))
                 val writer = PrintWriter(socket.getOutputStream(), true)
@@ -193,7 +201,9 @@ class KinP2PSyncService(
 
     private suspend fun startUdpBeaconListener() = withContext(Dispatchers.IO) {
         try {
-            udpSocket = DatagramSocket(udpBeaconPort).apply {
+            udpSocket = DatagramSocket(null).apply {
+                reuseAddress = true
+                bind(InetSocketAddress(udpBeaconPort))
                 broadcast = true
                 soTimeout = 3000
             }
@@ -258,8 +268,17 @@ class KinP2PSyncService(
                     socket.connect(InetSocketAddress(peerIp, syncPort), 2000)
                     socket.soTimeout = 2000
                     val writer = PrintWriter(socket.getOutputStream(), true)
+                    val reader = BufferedReader(InputStreamReader(socket.getInputStream()))
                     writer.println(payloadStr)
-                    delivered++
+                    val ackLine = reader.readLine()
+                    val ackOk = if (!ackLine.isNullOrBlank()) {
+                        runCatching { JSONObject(ackLine).optString("status") == "OK" }.getOrDefault(false)
+                    } else {
+                        false
+                    }
+                    if (ackOk) {
+                        delivered++
+                    }
                 }
             } catch (_: Exception) {
                 // Peer temporarily unreachable on LAN
@@ -317,6 +336,7 @@ class KinP2PSyncService(
             runCatching {
                 val restoredData = HouseholdBackupManager.deserialize(snapshotStr)
                 repository.restoreBackupSnapshot(restoredData)
+                KinshipAppWidgetProvider.requestWidgetUpdate(context)
             }.onFailure { e ->
                 Log.w("KinP2PSyncService", "Could not apply incoming snapshot delta", e)
             }

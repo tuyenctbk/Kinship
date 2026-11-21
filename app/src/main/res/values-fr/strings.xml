@@ -25,6 +25,7 @@
     <string name="tab_kitchen_short">Cuisine</string>
     <string name="tab_mural_short">Fresque</string>
     <string name="tab_sync_short">Sync</string>
+    <string name="tab_calendar">Calendrier</string>
     <string name="tab_recipes">Recettes</string>
     <string name="time_label">Moment :</string>
     <string name="time_morning">Matin</string>

@@ -130,7 +130,7 @@ object SmartCaptureParser {
             .replace(Regex("""^(?:remind|tell|ask|assign)\s+""", RegexOption.IGNORE_CASE), "")
             .replace(Regex("""^${Regex.escape(matchedMember)}\s+(?:to\s+)?""", RegexOption.IGNORE_CASE), "")
             .replace(Regex("""\s+(?:for|to)\s+${Regex.escape(matchedMember)}\b""", RegexOption.IGNORE_CASE), "")
-            .replace(Regex("""\b(?:urgent|asap|high priority|low priority|every day|daily|every week|weekly|rotate|alternate)\b""", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("""\b(?:urgent|asap|high priority|low priority|every day|daily|every week|weekly|rotate|alternate|take turns)\b""", RegexOption.IGNORE_CASE), "")
             .replace(Regex("""\s{2,}"""), " ")
             .trim()
             .trimEnd(',', '.', '!')

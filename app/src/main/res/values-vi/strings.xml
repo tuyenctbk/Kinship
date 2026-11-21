@@ -25,6 +25,7 @@
     <string name="tab_kitchen_short">Bếp</string>
     <string name="tab_mural_short">Tranh</string>
     <string name="tab_sync_short">Đồng Bộ</string>
+    <string name="tab_calendar">Lịch</string>
     <string name="tab_recipes">Món Ăn</string>
     <string name="time_label">Buổi:</string>
     <string name="time_morning">Sáng</string>

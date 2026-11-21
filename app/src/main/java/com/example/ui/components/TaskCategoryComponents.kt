@@ -12,9 +12,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Label
+import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -45,7 +49,7 @@ fun safeParseColor(hex: String?, fallback: Color = HearthWarmBronze): Color {
 fun categoryIconFor(iconName: String): ImageVector = when (iconName.lowercase()) {
     "cleaning_services" -> Icons.Default.CleaningServices
     "shopping_cart" -> Icons.Default.ShoppingCart
-    "receipt_long" -> Icons.Default.ReceiptLong
+    "receipt_long" -> Icons.AutoMirrored.Filled.ReceiptLong
     "school" -> Icons.Default.School
     "pets" -> Icons.Default.Pets
     "build" -> Icons.Default.Build
@@ -53,7 +57,7 @@ fun categoryIconFor(iconName: String): ImageVector = when (iconName.lowercase())
     "directions_car" -> Icons.Default.DirectionsCar
     "favorite" -> Icons.Default.Favorite
     "event" -> Icons.Default.Event
-    else -> Icons.Default.Label
+    else -> Icons.AutoMirrored.Filled.Label
 }
 
 val CuratedCategorySwatches = listOf(
@@ -500,7 +504,10 @@ fun AssignCategoryDialog(
             }
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 categories.forEach { cat ->
                     val isSelected = cat.id == currentCategoryId
                     val accent = safeParseColor(cat.colorHex)
