@@ -1,141 +1,373 @@
 Language,AppName,ShortDescription,FullDescription
-en-US,"Kinship: Smart Family Sync","Privacy-first smart household organizer, local chore tracking, and grocery sync.","Welcome to Kinship, the local, privacy-first living infrastructure designed to keep your household organized, connected, and in perfect harmony. Built specifically for tablet, mobile, and Android TV environments, Kinship enables seamless family coordination without relying on third-party tracking servers.
+en-US,Kinship: Private Family Hub,"Privacy-first family organizer: offline chores, groceries, streaks & Wi-Fi sync.","Welcome to Kinship — your zero-cloud, privacy-first family hub built for phones, tablets, and Android TV. Coordinate chores, shared groceries, dinner menus, and family alerts without ads, accounts, or tracking servers.
 
-Key Modules & Features:
+KEY FEATURES:
 
-1. KITCHEN COMMAND CENTER
-Transform any wall-mounted tablet or smart display into your home's central coordination hub. 
-• Grocery Radar: Collaborative shopping list tracker with real-time sync. High-contrast labels make scanning items at the supermarket effortless.
-• Chore Master Ledger: Gamify household responsibilities. View, check off, and manage chores with custom priorities (High, Medium, Low) and dedicated owner assignments.
+1. POCKET PULSE & ON-DEVICE SMART CAPTURE
+• Smart Quick-Capture: Speak or type naturally (e.g., ""Buy oat milk and eggs, remind Maya to walk Milo daily"") and automatically split groceries and categorized tasks — 100% offline.
+• Family Streaks & Weekly Reward Goal: Build momentum with chore points, completion streaks, auto-rotating recurring tasks, and a shared family reward progress bar.
+• Privacy-Safe Homing Radar: Share simple status check-ins (e.g., ""At School"", ""Heading Home"") without GPS tracking.
+• Quick Voice Notes & Instant Broadcasts: Send audio memos and fridge alerts directly to household screens.
 
-2. POCKET PULSE
-Stay connected on the go with real-time updates and lightning-fast family alerts.
-• Shared Voice Broadcasts: Send instant, short voice notes directly to the kitchen command board.
-• Active Status Board: Share your current location check-in (e.g., ""Heading Home"", ""At School"") and current mood via safe, descriptive indicators.
+2. KITCHEN COMMAND CENTER
+• Shared Grocery Radar & Chore Ledger: Side-by-side tablet layout with swipe check-off, undo snackbar, priority sorting, and color-coded custom task categories (Chores, Grocery, Bills, School, Pets, Home Fix, or your own).
+• Smart Pantry Recipe Matcher: See ""What Can We Cook?"" ranked by ingredients you already checked off, and add only missing ingredients in one tap.
+• Weekly Calendar Heat-Map: Spot busy family crunch days at a glance.
+• Scribble Whiteboard & Post-It Wall: Sketch finger/stylus doodles and pin drawings or fridge magnet notes.
 
-3. AMBIENT MURAL
-Designed specifically for Android TV or idle household displays. Enjoy a beautiful, ambient layout showcasing active family notes, daily chores, and upcoming tasks in a non-intrusive, aesthetically pleasing display.
+3. AMBIENT MURAL & DINNER BELL (ANDROID TV & TABLETS)
+• Living Mural Display: Full-screen D-Pad friendly clock, schedule ticker, and tonight's dinner preview for wall tablets and Android TV.
+• One-Tap Dinner Bell: Ducks active media audio and alerts every connected household screen when dinner is ready.
 
 4. KID-SAFE MODE
-A secure space curated specifically for minors.
-• Privacy Guard: Zero tracking, zero ads, and zero third-party collection of child metadata.
-• Kid Chore Lists: Simplified checklists tailored for child profiles.
-• Call Parents Button: Dedicated, immediate action to reach parent administrators.
+• Curated Child Zone: Shows each child's assigned chores and earned stars while hiding admin panels, settings, and external links.
+• Call Parents Button: One-tap emergency alert that pings parent screens over local Wi-Fi.
+• Zero Ads & Zero Tracking: Designed for family peace of mind.
 
-5. LOCAL MESH SYNCHRONIZATION
-• Zero-Cloud Default: Sync grocery lists and chores locally across devices over your home Wi-Fi network without passing through cloud storage.
-• Optional Secure Cloud: Gate additional backups behind secure Google Sign-In using secure database rules.
+5. HOME SCREEN WIDGET, LOCAL WI-FI SYNC & ENCRYPTED BACKUP
+• Live Home Screen Widget: View pending tasks and needed groceries right from your launcher.
+• Direct LAN Kin-Sync: Pair devices with a Home Key QR code to sync directly over home Wi-Fi — no cloud required.
+• AES-256-GCM Encrypted Backups: Export PIN-protected or plain JSON household backups anytime with zero cloud accounts.
 
-Bring your family closer together with Kinship. Start coordinating securely today."
-es-ES,"Kinship: Agenda Familiar","Organizador del hogar privado con sincronización local y tareas compartidas.","Bienvenidos a Kinship, la infraestructura doméstica local y privada diseñada para mantener a su hogar organizado, conectado y en perfecta armonía. Creado especialmente para tabletas, móviles y Android TV, Kinship permite una coordinación familiar fluida sin depender de servidores de seguimiento de terceros.
+Bring calm, private harmony to your household with Kinship."
+es-ES,Kinship: Hogar Familiar,"Organizador familiar privado: tareas, compras, rachas y sincronización Wi-Fi.","Bienvenido a Kinship, tu centro familiar privado y sin nube para teléfonos, tabletas y Android TV. Coordina tareas del hogar, listas de compras, menús y avisos sin anuncios, cuentas ni servidores de rastreo.
 
-Módulos y características clave:
+FUNCIONES CLAVE:
 
-1. CENTRO DE CONTROL DE LA COCINA
-Convierta cualquier tableta de pared o pantalla inteligente en el centro de coordinación de su hogar.
-• Radar de Compras: Lista de compras colaborativa con sincronización en tiempo real. Etiquetas de alto contraste para escanear fácilmente los artículos en el supermercado.
-• Registro de Tareas Domésticas: Gestione y asigne las responsabilidades del hogar con prioridades (Alta, Media, Baja) y responsables específicos.
+1. POCKET PULSE Y CAPTURA INTELIGENTE OFFLINE
+• Captura Rápida en el Dispositivo: Habla o escribe con naturalidad para separar automáticamente artículos de supermercado y tareas recurrentes sin conexión.
+• Rachas Familiares y Meta Semanal: Motiva a todos con puntos, rachas, rotación automática de tareas diarias/semanales y una recompensa compartida.
+• Radar de Estado Privado: Comparte avisos rápidos como ""En la escuela"" o ""Camino a casa"" sin rastreo GPS.
+• Notas de Voz y Avisos Instantáneos: Envía mensajes rápidos directamente a la pantalla de la cocina.
 
-2. POCKET PULSE
-Manténgase conectado desde cualquier lugar con actualizaciones en tiempo real y alertas rápidas.
-• Difusión de Voz Compartida: Envíe notas de voz breves e instantáneas directamente al tablero de la cocina.
-• Tablero de Estado Activo: Comparta su ubicación actual (ej. ""Camino a casa"", ""En la escuela"") y su estado de ánimo con indicadores seguros.
+2. CENTRO DE CONTROL DE LA COCINA
+• Lista de Compras y Registro de Tareas: Vista dividida con categorías personalizadas por color, prioridades, búsqueda y deshacer al instante.
+• Recetario Inteligente de Despensa: Descubre qué cocinar según lo que ya tienes y añade los ingredientes faltantes con un toque.
+• Mapa de Calor Semanal: Visualiza los días más ocupados de la familia.
+• Pizarra Scribble y Notas Adhesivas: Dibuja con el dedo o lápiz y fija dibujos o notas en el muro familiar.
 
-3. MURAL AMBIENTAL
-Diseñado específicamente para Android TV o pantallas en reposo. Disfrute de un diseño estético que muestra las notas activas, las tareas diarias y los pendientes de forma no intrusiva.
+3. MURAL AMBIENTAL Y CAMPANA DE CENA (ANDROID TV)
+• Pantalla Ambiental: Reloj en vivo, agenda del día y menú de la cena optimizados para Android TV y control remoto D-Pad.
+• Campana de Cena: Atenúa el audio multimedia y avisa a todas las pantallas del hogar cuando la comida está lista.
 
 4. MODO SEGURO PARA NIÑOS
-Un espacio protegido y diseñado para los más jóvenes de la casa.
-• Privacidad Total: Sin anuncios, sin rastreadores y sin recopilación de metadatos de menores.
-• Lista de Tareas Infantiles: Listas simplificadas para perfiles de niños.
-• Botón de Llamar a Padres: Una acción directa para contactar a los administradores del hogar.
+• Espacio Infantil Protegido: Muestra solo las tareas y estrellas del niño ocultando ajustes y controles de administrador.
+• Botón Llamar a Padres: Alerta inmediata en un toque hacia las pantallas familiares.
+• Sin Anuncios ni Rastreadores.
 
-5. SINCRONIZACIÓN LOCAL (MESH)
-• Sin Nube por Defecto: Sincronice listas de compras y tareas localmente en su red Wi-Fi doméstica sin pasar por servidores externos.
-• Nube Opcional Segura: Copias de seguridad cifradas con inicio de sesión de Google.
+5. WIDGET, SINCRONIZACIÓN WI-FI LOCAL Y COPIA CIFRADA
+• Widget de Inicio en Vivo: Consulta tareas y compras pendientes al instante.
+• Kin-Sync Local (LAN): Empareja dispositivos con código QR Home Key por Wi-Fi doméstico sin usar la nube.
+• Copias Cifradas AES-256-GCM: Exporta y restaura respaldos JSON protegidos con PIN sin cuentas externas.
 
-Organice su hogar de forma segura con Kinship hoy mismo."
-fr-FR,"Kinship: Calendrier Familial","Organisateur de maison privé, suivi des tâches et synchronisation locale.","Bienvenue sur Kinship, l'application locale et privée conçue pour garder votre foyer organisé, connecté et en parfaite harmonie. Développée pour les tablettes, mobiles et Android TV, Kinship permet une coordination familiale fluide sans dépendre de serveurs de suivi tiers.
+Organiza tu hogar con privacidad total junto a Kinship."
+fr-FR,Kinship : Foyer Privé,"Organiseur familial privé : tâches, courses, défis et synchro Wi-Fi locale.","Bienvenue sur Kinship, votre espace familial privé et sans cloud pour téléphones, tablettes et Android TV. Coordonnez tâches ménagères, courses partagées, repas et alertes sans publicité, sans compte et sans suivi.
 
-Modules et fonctionnalités clés :
+FONCTIONNALITÉS CLÉS :
 
-1. CENTRE DE COMMANDEMENT DE LA CUISINE
-Transformez n'importe quelle tablette murale ou écran connecté en centre de coordination de votre maison.
-• Radar de Courses : Liste d'achats collaborative avec synchronisation en temps réel. Des étiquettes claires pour repérer facilement les articles au supermarché.
-• Registre des Tâches Ménagères : Organisez les responsabilités de la maison. Suivez et gérez les tâches avec des priorités (Haute, Moyenne, Basse) et des attributions dédiées.
+1. POCKET PULSE & CAPTURE INTELLIGENTE HORS LIGNE
+• Capture Rapide Locale : Dictez ou tapez naturellement pour séparer instantanément vos courses et tâches récurrentes — 100 % hors ligne.
+• Séries & Objectif Familial : Gagnez des points, suivez les séries, faites tourner automatiquement les corvées et débloquez la récompense de la semaine.
+• Radar de Statut Privé : Partagez votre statut (« À l'école », « En route ») sans géolocalisation GPS.
+• Notes Vocales & Annonces : Diffusez des mémos rapides vers l'écran de la cuisine.
 
-2. POCKET PULSE
-Restez connecté lors de vos déplacements grâce à des mises à jour rapides et des alertes familiales instantanées.
-• Messages Vocaux Partagés : Envoyez des notes vocaux courtes directement sur l'écran central de la cuisine.
-• Tableau des Statuts Actifs : Partagez votre position actuelle (ex. ""En route vers la maison"", ""À l'école"") et votre humeur grâce à des indicateurs sécurisés.
+2. CENTRE DE COMMANDEMENT CUISINE
+• Courses Partagées & Registre des Tâches : Catégories personnalisées par couleur, priorités, filtres, balayage et annulation instantanée.
+• Garde-Manger Intelligent : Classe les recettes selon vos ingrédients disponibles et ajoute les manquants en un geste.
+• Calendrier Thermique Hebdomadaire : Repérez d'un coup d'œil les journées chargées.
+• Tableau Blanc & Post-it : Dessinez au doigt ou au stylet et épinglez vos croquis sur le mur familial.
 
-3. FRESQUE AMBIANTE
-Conçu pour Android TV ou pour les écrans en veille. Profitez d'une belle interface affichant discrètement les notes actives de la famille, les tâches ménagères et les rappels.
+3. FRESQUE AMBIANTE & CLOCHE DU DÎNER (ANDROID TV)
+• Mode Mural : Horloge en direct, agenda du jour et menu du soir pensés pour Android TV et navigation télécommande.
+• Cloche du Dîner : Baisse automatiquement le son multimédia et prévient tous les écrans de la maison.
 
 4. MODE ENFANTS SÉCURISÉ
-Un espace sécurisé conçu spécialement pour les plus jeunes.
-• Protection de la Vie Privée : Aucun suivi, aucune publicité et aucune collecte de données personnelles des enfants.
-• Liste de Tâches simplifiée : Des listes de contrôle adaptées aux profils des enfants.
-• Bouton Appeler les Parents : Un raccourci direct pour contacter les administrateurs du foyer.
+• Espace Dédié : Affiche uniquement les tâches et étoiles de l'enfant tout en masquant les paramètres administrateur.
+• Bouton Appeler les Parents : Alerte d'urgence en un clic sur le réseau familial.
+• Zéro Pub, Zéro Pistage.
 
-5. SYNCHRONISATION LOCALE (MESH)
-• Sans Cloud par Défaut : Synchronisez les listes et tâches localement sur votre Wi-Fi domestique sans passer par des serveurs externes.
-• Cloud Sécurisé en Option : Sauvegardes chiffrées accessibles via la connexion Google.
+5. WIDGET, SYNCHRO WI-FI LOCALE & SAUVEGARDE CHIFFRÉE
+• Widget d'Écran d'Accueil : Suivez tâches et courses en direct.
+• Kin-Sync Local : Associez vos appareils par QR Home Key directement sur le Wi-Fi domestique.
+• Sauvegarde AES-256-GCM : Exportez et restaurez des fichiers JSON chiffrés par code PIN, sans aucun serveur cloud.
 
-Rapprochez votre famille en toute sécurité avec Kinship dès aujourd'hui."
-de-DE,"Kinship: Familienplaner","Privater Haushaltsplaner mit lokaler Synchronisation und Aufgabenverwaltung.","Willkommen bei Kinship, dem lokalen und datenschutzfreundlichen Haushaltsplaner, der Ihr Zuhause organisiert, vernetzt und in Harmonie hält. Kinship wurde für Tablets, Mobilgeräte und Android TV entwickelt und ermöglicht eine nahtlose Familienkoordination ohne externe Tracking-Server.
+Retrouvez la sérénité à la maison avec Kinship."
+de-DE,Kinship: Privater Familien-Hub,"Privater Familienplaner: Aufgaben, Einkauf, Serien & lokaler WLAN-Sync.","Willkommen bei Kinship — deiner privaten Familienzentrale ohne Cloud für Smartphone, Tablet und Android TV. Koordiniere Aufgaben, Einkaufslisten, Abendessen und Familienmeldungen ganz ohne Werbung, Konto oder Tracking.
 
-Kernfunktionen & Module:
+KERNFUNKTIONEN:
 
-1. KÜCHEN-KOMMANDOZENTRALE
-Verwandeln Sie jedes an der Wand montierte Tablet in ein zentrales Familien-Dashboard.
-• Einkaufs-Radar: Gemeinsame Einkaufsliste mit Echtzeit-Synchronisierung. Kontrastreiche Etiketten erleichtern das Ablesen im Supermarkt.
-• Haushalts-Logbuch: Verwalten Sie tägliche Aufgaben spielerisch. Weisen Sie Aufgaben bestimmten Personen zu und setzen Sie Prioritäten (Hoch, Mittel, Niedrig).
+1. POCKET PULSE & OFFLINE-SCHNELLERFASSUNG
+• Smart Quick-Capture: Sprich oder tippe natürlich, um Einkäufe und wiederkehrende Aufgaben automatisch und 100 % offline zu trennen.
+• Familien-Serien & Wochenziel: Sammle Punkte, halte Serien, rotiere wiederkehrende Pflichten automatisch und erreiche gemeinsame Belohnungen.
+• Privater Status-Radar: Teile kurze Statusmeldungen (z. B. „Auf dem Heimweg“) ganz ohne GPS-Tracking.
+• Sprachnotizen & Sofort-Durchsagen: Sende schnelle Sprachmemos direkt ans Küchen-Display.
 
-2. POCKET PULSE
-Bleiben Sie auch unterwegs durch schnelle Statusmeldungen und Sprachnachrichten mit Ihrer Familie verbunden.
-• Familien-Sprachnotizen: Senden Sie kurze Audionachrichten direkt an das Küchen-Display.
-• Aktiver Status: Teilen Sie Ihren aktuellen Aufenthaltsort (z. B. ""Auf dem Heimweg"", ""In der Schule"") und Ihre Stimmung über sichere Anzeigen.
+2. KÜCHEN-KOMMANDOZENTRALE
+• Einkaufsliste & Aufgabenbuch: Geteilte Ansicht mit eigenen Farbkategorien, Prioritäten, Suche, Wischgesten und Rückgängig-Funktion.
+• Smart-Pantry-Rezeptabgleich: Sieh sofort, was du mit vorhandenen Zutaten kochen kannst, und füge fehlende Zutaten mit einem Tipp hinzu.
+• Wochen-Heatmap-Kalender: Erkenne stressige Tage auf einen Blick.
+• Scribble-Whiteboard & Notizwand: Zeichne per Finger oder Stift und pinne Skizzen als Kühlschranknotizen an.
 
-3. AMBIENT MURAL
-Speziell für Android TV oder ungenutzte Displays entwickelt. Eine ästhetische, dezente Anzeige zeigt aktive Familiennotizen, Tagesaufgaben und Erinnerungen im Ruhezustand an.
+3. AMBIENT MURAL & ESSENSGLOCKE (ANDROID TV)
+• Wohnzimmer-Mural: Live-Uhr, Tagesplan-Ticker und Abendessen-Vorschau optimiert für Android TV und D-Pad-Fernbedienung.
+• Essensglocke: Senkt laufende Medienlautstärke ab und benachrichtigt alle Bildschirme im Haushalt.
 
 4. KINDERSICHERER MODUS
-Ein geschützter Bereich für die jüngeren Familienmitglieder.
-• Voller Datenschutz: Keine Werbung, keine Tracker, keine Erfassung von Metadaten von Kindern.
-• Einfache Aufgabenlisten: Vereinfachte Checklisten für Kinderprofile.
-• Eltern anrufen: Ein direkter Schnellwahlknopf, um die Haushalts-Admins zu erreichen.
+• Geschützter Kinderbereich: Zeigt nur zugewiesene Aufgaben und verdiente Sterne; Admin-Einstellungen bleiben verborgen.
+• Eltern-Rufen-Taste: Sofortiger Notruf an verbundene Familiengeräte im Heimnetz.
+• Keine Werbung, kein Tracking.
 
-5. LOKALE NETZWERK-SYNCHRONISIERUNG
-• Ohne Cloud standardmäßig: Synchronisieren Sie Ihre Daten direkt über Ihr Heim-WLAN ohne Speicherung auf externen Servern.
-• Optionale Cloud-Sicherung: Verschlüsselte Backups, die sicher über den Google-Login geschützt sind.
+5. WIDGET, LOKALER WLAN-SYNC & VERSCHLÜSSELTES BACKUP
+• Startbildschirm-Widget: Offene Aufgaben und Einkäufe immer im Blick.
+• Lokaler Kin-Sync: Kopple Geräte per Home-Key-QR-Code direkt über dein Heim-WLAN.
+• AES-256-GCM-Backups: Exportiere und sichere Haushaltsdaten PIN-verschlüsselt als JSON — ganz ohne Cloud.
 
-Koordinieren Sie Ihren Haushalt sicher und privat – mit Kinship."
-vi-VN,"Kinship: Gia Đình Kết Nối","Ứng dụng quản lý gia đình riêng tư, phân chia việc nhà và đồng bộ cục bộ.","Chào mừng bạn đến với Kinship, giải pháp quản lý gia đình ngoại tuyến và riêng tư tối đa, giúp ngôi nhà của bạn luôn ngăn nắp, kết nối và ấm cúng. Được thiết kế tối ưu cho máy tính bảng, điện thoại và Android TV, Kinship giúp phối hợp việc nhà tiện lợi mà không phụ thuộc vào máy chủ thu thập dữ liệu của bên thứ ba.
+Bringe ruhige, private Ordnung in deinen Familienalltag mit Kinship."
+it-IT,Kinship: Hub Familiare Privato,"Organizer familiare privato: faccende, spesa, serie e sincronizzazione Wi-Fi.","Benvenuto in Kinship, il centro familiare privato e senza cloud per smartphone, tablet e Android TV. Organizza faccende, lista della spesa, cene e avvisi senza pubblicità, account o tracciamento.
 
-Tính năng nổi bật:
+FUNZIONI PRINCIPALI:
 
-1. TRUNG TÂM ĐIỀU HÀNH BẾP
-Biến chiếc máy tính bảng treo tường hoặc màn hình thông minh thành bảng điều khiển trung tâm của gia đình.
-• Radar Mua Sắm: Danh sách đi chợ chung được đồng bộ hóa tức thì. Giao diện trực quan giúp việc mua sắm ở siêu thị trở nên nhanh chóng hơn.
-• Phân Chia Việc Nhà: Giao việc nhà cho từng thành viên, phân loại mức độ ưu tiên (Cao, Trung bình, Thấp) để quản lý tiến độ khoa học.
+1. POCKET PULSE E ACQUISIZIONE SMART OFFLINE
+• Acquisizione Rapida sul Dispositivo: Parla o scrivi in modo naturale per dividere automaticamente spesa e attività ricorrenti — 100% offline.
+• Serie di Famiglia e Obiettivo Settimanale: Accumula punti, mantieni le serie, ruota automaticamente i turni e sblocca il premio di famiglia.
+• Radar di Stato Sicuro: Condividi aggiornamenti rapidi (es. ""A scuola"", ""Torno a casa"") senza tracciamento GPS.
+• Note Vocali Rapide: Invia brevi messaggi audio direttamente allo schermo in cucina.
 
-2. POCKET PULSE
-Giữ kết nối liên tục khi ra ngoài với các cập nhật trạng thái nhanh chóng.
-• Phát Tin Nhắn Thoại: Gửi tin nhắn thoại ngắn trực tiếp lên bảng tin trung tâm ở nhà bếp.
-• Trạng Thái Hoạt Động: Chia sẻ nhanh vị trí (ví dụ: ""Đang về nhà"", ""Ở trường học"") và tâm trạng hiện tại một cách an toàn.
+2. CENTRO DI COMANDO CUCINA
+• Lista della Spesa e Registro Faccende: Categorie personalizzate a colori, priorità, filtri e annullamento immediato.
+• Abbinamento Ricette Dispensa: Scopri cosa cucinare con gli ingredienti già acquistati e aggiungi quelli mancanti con un tocco.
+• Calendario Heatmap Settimanale: Individua subito le giornate più impegnative.
+• Lavagna Scribble e Bacheca Post-it: Disegna con dita o stilo e fissa schizzi e appunti in bacheca.
 
-3. TRANH TREO TƯỜNG (AMBIENT MURAL)
-Thiết kế riêng cho Android TV hoặc màn hình ở chế độ chờ. Hiển thị các ghi chú, lịch làm việc gia đình một cách tinh tế và đẹp mắt.
+3. MURAL AMBIENTALE E CAMPANELLO CENA (ANDROID TV)
+• Modalità Mural: Orologio in tempo reale, impegni di oggi e menu della cena ottimizzati per Android TV e telecomando.
+• Campanello Cena: Abbassa l'audio multimediale e avvisa tutti gli schermi di casa quando è pronto in tavola.
+
+4. MODALITÀ SICURA PER BAMBINI
+• Zona Bambini: Mostra solo le faccende assegnate e le stelle guadagnate nascondendo impostazioni e funzioni admin.
+• Pulsante Chiama Genitori: Avviso immediato con un tocco verso i dispositivi dei genitori.
+• Zero Pubblicità e Zero Tracciamento.
+
+5. WIDGET, SINCRONIZZAZIONE WI-FI LOCALE E BACKUP CIFRATO
+• Widget Schermata Home: Attività e spesa sempre sotto controllo.
+• Kin-Sync Locale: Abbina i dispositivi con codice QR Home Key direttamente sul Wi-Fi di casa.
+• Backup Cifrati AES-256-GCM: Esporta e ripristina file JSON protetti da PIN senza alcun servizio cloud.
+
+Porta armonia e privacy nella tua casa con Kinship."
+pt-BR,Kinship: Central Familiar,"Organizador familiar privado: tarefas, compras, sequências e sync Wi-Fi.","Bem-vindo ao Kinship — sua central familiar privada e sem nuvem para celulares, tablets e Android TV. Organize tarefas domésticas, compras compartilhadas, cardápios e avisos sem anúncios, contas ou rastreadores.
+
+RECURSOS PRINCIPAIS:
+
+1. POCKET PULSE E CAPTURA INTELIGENTE OFFLINE
+• Captura Rápida no Dispositivo: Fale ou digite naturalmente para separar compras e tarefas recorrentes de forma automática — 100% offline.
+• Sequências e Meta da Família: Ganhe pontos, mantenha sequências, faça rodízio automático de responsáveis e desbloqueie recompensas semanais.
+• Radar de Status Seguro: Compartilhe onde está (""Na escola"", ""Voltando para casa"") sem rastreamento por GPS.
+• Recados de Voz: Envie avisos rápidos direto para a tela da cozinha.
+
+2. CENTRAL DE COMANDO DA COZINHA
+• Lista de Compras e Tarefas: Categorias personalizadas por cor, prioridades, busca, gesto de deslizar e desfazer instantâneo.
+• Combinador de Receitas da Despensa: Veja o que dá para cozinhar com o que você já tem e adicione só o que falta em 1 toque.
+• Mapa de Calor Semanal: Identifique facilmente os dias mais corridos da semana.
+• Quadro Scribble e Mural de Recados: Desenhe com o dedo ou caneta e fixe desenhos e bilhetes na parede da família.
+
+3. MURAL AMBIENTE E SINO DO JANTAR (ANDROID TV)
+• Tela Ambiente: Relógio ao vivo, agenda do dia e cardápio do jantar otimizados para Android TV e controle remoto.
+• Sino do Jantar: Reduz o volume de mídia e alerta todas as telas conectadas quando a refeição estiver pronta.
+
+4. MODO INFANTIL SEGURO
+• Espaço das Crianças: Exibe apenas tarefas e estrelas da criança, ocultando ajustes e painéis administrativos.
+• Botão Chamar Pais: Alerta de emergência em 1 toque enviado pela rede local.
+• Sem Anúncios e Sem Rastreamento.
+
+5. WIDGET, SYNC WI-FI LOCAL E BACKUP CRIPTOGRAFADO
+• Widget na Tela Inicial: Acompanhe tarefas e compras pendentes em tempo real.
+• Kin-Sync na Rede Local: Pareie aparelhos com QR Code Home Key direto no Wi-Fi de casa.
+• Backup AES-256-GCM: Exporte e restaure backups JSON protegidos por PIN sem depender de nuvem.
+
+Traga mais organização e privacidade para sua casa com o Kinship."
+ru-RU,Kinship: Семейный Хаб,"Приватный семейный органайзер: дела, покупки, серии и локальная Wi-Fi синхр.","Добро пожаловать в Kinship — приватный семейный органайзер без облака для смартфонов, планшетов и Android TV. Координируйте домашние дела, списки покупок, ужины и уведомления без рекламы, аккаунтов и слежки.
+
+ОСНОВНЫЕ ВОЗМОЖНОСТИ:
+
+1. POCKET PULSE И УМНЫЙ ВВОД ОФЛАЙН
+• Умный быстрый ввод: Говорите или пишите обычными фразами, чтобы мгновенно разделить покупки и повторяющиеся задачи — полностью на устройстве.
+• Серии и семейная цель: Набирайте очки, ведите серии, автоматически чередуйте исполнителей и достигайте общей награды недели.
+• Приватный радар статусов: Делитесь простыми отметками («В школе», «Еду домой») без GPS-слежения.
+• Быстрые голосовые заметки и объявления прямо на экран кухни.
+
+2. КУХОННЫЙ ЦЕНТР УПРАВЛЕНИЯ
+• Общие покупки и список дел: Цветные пользовательские категории, приоритеты, поиск, свайпы и отмена действий.
+• Умный подбор рецептов: Узнайте, что можно приготовить из купленных продуктов, и добавьте недостающие ингредиенты в одно касание.
+• Тепловая карта недели: Наглядный обзор самых загруженных дней семьи.
+• Доска для рисунков и стикеры: Рисуйте пальцем или стилусом и закрепляйте заметки на семейной стене.
+
+3. ФОНОВОЕ ПАННО И ЗВОНОК К УЖИНУ (ANDROID TV)
+• Экран Ambient Mural: Часы в реальном времени, расписание и меню ужина с удобным управлением пультом Android TV.
+• Звонок к ужину: Приглушает звук медиа и оповещает все домашние экраны, когда ужин готов.
+
+4. ДЕТСКИЙ БЕЗОПАСНЫЙ РЕЖИМ
+• Детская зона: Только назначенные дела и заработанные звёзды; настройки администратора скрыты.
+• Кнопка «Позвать родителей»: Мгновенный сигнал тревоги на родительские устройства по Wi-Fi.
+• Без рекламы и сбора данных.
+
+5. ВИДЖЕТ, ЛОКАЛЬНАЯ WI-FI СИНХРОНИЗАЦИЯ И ШИФРОВАННЫЕ БЭКАПЫ
+• Виджет главного экрана: Актуальные дела и покупки всегда под рукой.
+• Локальный Kin-Sync: Подключайте устройства по QR-коду Home Key напрямую через домашний Wi-Fi.
+• Резервные копии AES-256-GCM: Экспортируйте и восстанавливайте JSON-бэкапы под защитой PIN-кода без облачных серверов.
+
+Наведите уютный и приватный порядок дома с Kinship."
+hi-IN,Kinship: प्राइवेट फैमिली हब,"प्राइवेट फैमिली ऑर्गनाइज़र: ऑफ़लाइन काम, किराना सूची, स्ट्रीक्स और Wi-Fi सिंक।","Kinship में आपका स्वागत है — फ़ोन, टैबलेट और Android TV के लिए बिना क्लाउड वाला प्राइवेट फैमिली हब। बिना विज्ञापन, बिना अकाउंट और बिना ट्रैकिंग के घर के काम, किराना सूची, डिनर मेन्यू और फैमिली अलर्ट मैनेज करें।
+
+मुख्य विशेषताएँ:
+
+1. POCKET PULSE और ऑन-डिवाइस स्मार्ट कैप्चर
+• स्मार्ट क्विक-कैप्चर: बोलें या स्वाभाविक भाषा में लिखें और किराना व दोहराए जाने वाले काम अपने-आप अलग करें — 100% ऑफ़लाइन।
+• फैमिली स्ट्रीक्स और साप्ताहिक लक्ष्य: पॉइंट्स, स्ट्रीक्स, ऑटो-रोटेट होने वाले काम और साझा पारिवारिक इनाम बार के साथ सबको प्रेरित करें।
+• प्राइवेसी-सेफ़ स्टेटस रडार: बिना GPS ट्रैकिंग के सरल स्टेटस साझा करें (जैसे ""स्कूल में"", ""घर लौट रहे हैं"")।
+• क्विक वॉयस नोट्स और तुरंत अलर्ट सीधे किचन स्क्रीन पर भेजें।
+
+2. किचन कमांड सेंटर
+• साझा किराना और कार्य सूची: कस्टम रंगीन कैटेगरी, प्राथमिकता, सर्च, स्वाइप और तुरंत Undo सुविधा।
+• स्मार्ट पेंट्री रेसिपी मैचर: घर में मौजूद सामान के अनुसार रेसिपी देखें और केवल बाकी सामग्री 1 टैप में जोड़ें।
+• साप्ताहिक कैलेंडर हीट-मैप: व्यस्त दिनों को एक नज़र में पहचानें।
+• स्क्रिबल व्हाइटबोर्ड और नोट्स वॉल: उंगली या स्टाइलस से डूडल बनाएं और पिन करें।
+
+3. एम्बिएंट म्यूरल और डिनर बेल (ANDROID TV)
+• लिविंग म्यूरल: Android TV और रिमोट D-Pad के लिए लाइव घड़ी, आज का शेड्यूल और डिनर मेन्यू।
+• वन-टैप डिनर बेल: मीडिया वॉल्यूम धीमा करके घर की सभी स्क्रीन पर खाना तैयार होने की सूचना देता है।
+
+4. किड-सेफ़ मोड
+• सुरक्षित किड ज़ोन: एडमिन सेटिंग्स और बाहरी लिंक छुपाकर बच्चों के काम और स्टार पॉइंट्स दिखाता है।
+• कॉल पेरेंट्स बटन: लोकल Wi-Fi पर माता-पिता की स्क्रीन पर तुरंत अलर्ट भेजें।
+• कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं।
+
+5. होम स्क्रीन विजेट, लोकल Wi-Fi सिंक और एन्क्रिप्टेड बैकअप
+• लाइव होम स्क्रीन विजेट: बचे हुए काम और किराना तुरंत देखें।
+• डायरेक्ट LAN Kin-Sync: Home Key QR कोड से घरेलू Wi-Fi पर सीधे सिंक करें — बिना क्लाउड।
+• AES-256-GCM बैकअप: बिना किसी क्लाउड अकाउंट के PIN-सुरक्षित JSON बैकअप एक्सपोर्ट और रिस्टोर करें।
+
+Kinship के साथ अपने परिवार को सुरक्षित और व्यवस्थित रखें।"
+ja-JP,Kinship：家族のプライベートハブ,クラウド不要の家族管理アプリ。家事・買い物リスト・連続記録・Wi-Fi同期対応。,"Kinshipへようこそ。スマホ、タブレット、Android TV向けに作られた、広告・アカウント・追跡ゼロのプライベート家族ハブです。クラウドに頼らず、家事、買い物、献立、家族の連絡をスムーズに共有できます。
+
+主な機能：
+
+1. ポケットパルス＆端末内スマート入力
+• スマートクイック入力：自然な言葉で話したり入力するだけで、買い物リストと繰り返し家事を自動分類（完全オフライン）。
+• 家族ストリーク＆ご褒美目標：ポイント、連続記録、当番の自動ローテーション、週間ゴールで楽しく継続。
+• プライバシー重視ステータス：GPS追跡なしで「学校」「帰宅中」などの近況を共有。
+• クイック音声メモ：キッチンの画面へすぐに連絡を届けます。
+
+2. キッチンコマンドセンター
+• 共有買い物リスト＆家事台帳：カスタムカラーカテゴリ、優先度ソート、検索、スワイプ操作＆元に戻す機能。
+• スマートパントリーレシピ：購入済み食材から作れる料理を提案し、足りない食材だけをワンタップで追加。
+• 週間カレンダーヒートマップ：忙しい曜日を一目で把握。
+• お絵かきボード＆メモ壁：手書きイラストや付箋メモを家族ボードに固定。
+
+3. アンビエント壁画＆ディナーベル（Android TV対応）
+• リビング表示：大画面やAndroid TVのリモコン操作に最適化された時計・予定・今夜の献立表示。
+• ワンタップ・ディナーベル：再生中の音量を自動で下げ、家中の画面に「ごはんできたよ」をお知らせ。
+
+4. キッズセーフモード
+• 子ども専用画面：管理設定や外部リンクを隠し、担当のお手伝いとスター数だけを表示。
+• 親を呼ぶボタン：ローカルWi-Fi経由で親の画面にすぐ通知。
+• 広告ゼロ・トラッキングゼロ。
+
+5. ウィジェット・ローカルWi-Fi同期・暗号化バックアップ
+• ホーム画面ウィジェット：未完了の家事と買い物をひと目で確認。
+• ローカルLAN Kin-Sync：Home KeyのQRコードで自宅Wi-Fi内の端末を直接同期。
+• AES-256-GCM暗号化バックアップ：PIN保護されたJSONバックアップをクラウド不要で保存・復元。
+
+Kinshipで、安心・快適な家族の毎日を。"
+ko-KR,Kinship: 프라이빗 가족 허브,"클라우드 없는 프라이빗 가족 관리: 집안일, 장보기, 스트릭, 로컬 Wi-Fi 동기화.","Kinship에 오신 것을 환영합니다. 스마트폰, 태블릿, Android TV를 위한 광고·계정·추적 없는 프라이빗 가족 허브입니다. 클라우드 서버 없이 집안일, 장보기, 저녁 메뉴, 가족 알림을 안전하게 공유하세요.
+
+주요 기능:
+
+1. 포켓 펄스 & 온디바이스 스마트 입력
+• 스마트 빠른 입력: 자연스럽게 말하거나 입력하면 장보기 품목과 반복 집안일을 100% 오프라인으로 자동 분류합니다.
+• 가족 스트릭 & 주간 보상 목표: 포인트, 연속 달성, 담당자 자동 순환, 가족 공동 목표로 즐겁게 실천하세요.
+• 프라이버시 안전 상태 보드: GPS 추적 없이 '학교', '귀가 중' 등 간단한 상태를 공유합니다.
+• 빠른 음성 메모: 주방 화면으로 즉시 메시지를 전송합니다.
+
+2. 키친 커맨드 센터
+• 공유 장보기 & 집안일 장부: 색상별 맞춤 카테고리, 우선순위 정렬, 검색, 스와이프 완료 및 실행 취소 지원.
+• 스마트 팬트리 레시피 매칭: 보유 재료 기준으로 요리 가능한 레시피를 추천하고 부족한 재료만 원탭으로 추가합니다.
+• 주간 캘린더 히트맵: 바쁜 요일을 한눈에 확인하세요.
+• 낙서 화이트보드 & 메모 벽: 손글씨 그림과 냉장고 메모를 자유롭게 고정하세요.
+
+3. 앰비언트 벽화 & 디너 벨 (Android TV 지원)
+• 거실 디스플레이: Android TV와 리모컨(D-Pad)에 최적화된 실시간 시계, 일정, 오늘의 저녁 메뉴.
+• 원탭 디너 벨: 미디어 볼륨을 자동으로 낮추고 집 안 모든 화면에 식사 알림을 보냅니다.
+
+4. 키즈 세이프 모드
+• 어린이 전용 공간: 관리자 설정과 외부 링크를 숨기고 아이의 할 일과 별점만 표시합니다.
+• 부모님 호출 버튼: 로컬 Wi-Fi로 부모 화면에 즉시 알림을 전송합니다.
+• 광고 없음, 데이터 추적 없음.
+
+5. 홈 위젯, 로컬 Wi-Fi 동기화 및 암호화 백업
+• 실시간 홈 화면 위젯: 남은 할 일과 장보기 품목을 바로 확인하세요.
+• 로컬 LAN Kin-Sync: Home Key QR 코드로 집 Wi-Fi에서 기기 간 직접 동기화합니다.
+• AES-256-GCM 암호화 백업: 클라우드 계정 없이 PIN으로 보호된 JSON 백업을 내보내고 복원하세요.
+
+Kinship과 함께 안전하고 화목한 우리 집을 만들어 보세요."
+zh-CN,Kinship：隐私家庭中枢,无云端隐私家庭管家：离线家务、共享购物清单、连胜激励与局域网同步。,"欢迎使用 Kinship —— 专为手机、平板和 Android TV 打造的零云端、隐私优先家庭协作中枢。无需账号、无广告、无数据追踪，轻松协调家务、采购、晚餐与家庭提醒。
+
+核心功能：
+
+1. 口袋脉动与本地智能速记
+• 端侧智能速记：自然语音或文字输入，100% 离线自动拆分购物清单与循环家务任务。
+• 家庭连胜与每周奖励目标：积分榜、连续打卡、定期任务自动轮换与家庭共同奖励进度条。
+• 隐私安全状态栏：无需 GPS 定位，一键更新“在学校”“回家路上”等家庭状态。
+• 快捷语音留言：即时将语音便签推送到厨房大屏。
+
+2. 厨房指挥中心
+• 共享购物清单与家务总账：自定义彩色任务分类、优先级排序、快速搜索、滑动勾选与一键撤销。
+• 智能食材菜谱匹配：根据已购食材推荐“今晚做什么”，一键补充缺失食材到购物清单。
+• 每周日程热力图：一眼看清全家最忙碌的日子。
+• 手绘白板与冰箱贴墙：支持触控手写涂鸦，将画作与便签钉在家庭墙上。
+
+3. 氛围画廊与晚餐铃（适配 Android TV）
+• 客厅氛围屏：专为壁挂平板和 Android TV 遥控器优化的实时时钟、日程滚动与晚餐预告。
+• 一键晚餐铃：自动降低媒体音量并通知家中所有联网屏幕开饭啦。
+
+4. 儿童安全模式
+• 专属儿童空间：隐藏管理面板与外部链接，仅展示孩子专属任务与星星奖励。
+• 呼叫父母按钮：一键通过家庭 Wi-Fi 向父母屏幕发送紧急提醒。
+• 零广告、零追踪。
+
+5. 桌面小组件、局域网同步与加密备份
+• 实时桌面小组件：在主屏幕直接查看待办家务与待购物品。
+• 本地 Wi-Fi 直连同步（Kin-Sync）：扫描 Home Key 二维码即可在家庭局域网内同步，无需云端。
+• AES-256-GCM 加密备份：支持 PIN 码加密或明文 JSON 本地备份与恢复，零云端依赖。
+
+用 Kinship 守护温馨、有序、私密的家庭生活。"
+vi-VN,Kinship: Trung Tâm Gia Đình,"Quản lý gia đình riêng tư: việc nhà, đi chợ, chuỗi thưởng và đồng bộ Wi-Fi.","Chào mừng đến với Kinship — trung tâm điều phối gia đình riêng tư, không cần đám mây cho điện thoại, máy tính bảng và Android TV. Tổ chức việc nhà, danh sách đi chợ, thực đơn và thông báo mà không có quảng cáo, tài khoản hay máy chủ theo dõi.
+
+TÍNH NĂNG NỔI BẬT:
+
+1. POCKET PULSE & GHI NHANH THÔNG MINH NGOẠI TUYẾN
+• Ghi Nhanh Trên Thiết Bị: Nói hoặc nhập tự nhiên để tự động tách món cần mua và việc nhà lặp lại — hoàn toàn ngoại tuyến.
+• Chuỗi Thành Tích & Mục Tiêu Tuần: Tính điểm việc nhà, giữ chuỗi ngày, tự động xoay vòng người làm và cùng chinh phục phần thưởng gia đình.
+• Radar Trạng Thái Riêng Tư: Cập nhật nhanh như ""Ở trường"", ""Đang về nhà"" mà không theo dõi GPS.
+• Tin Nhắn Thoại Nhanh: Phát lời nhắn trực tiếp lên màn hình bếp.
+
+2. TRUNG TÂM ĐIỀU HÀNH BẾP
+• Danh Sách Đi Chợ & Sổ Việc Nhà: Phân loại danh mục màu tùy chỉnh, sắp xếp ưu tiên, tìm kiếm, vuốt hoàn thành và hoàn tác tức thì.
+• Gợi Ý Món Ăn Theo Tủ Bếp: Xem món có thể nấu từ nguyên liệu sẵn có và thêm nguyên liệu còn thiếu chỉ với 1 chạm.
+• Bản Đồ Nhiệt Lịch Tuần: Nhận diện nhanh những ngày bận rộn nhất của gia đình.
+• Bảng Vẽ Scribble & Tường Ghi Chú: Vẽ tay bằng ngón tay hoặc bút cảm ứng và ghim tranh vẽ lên bảng gia đình.
+
+3. TRANH AMBIENT MURAL & CHUÔNG BỮA TỐI (ANDROID TV)
+• Màn Hình Chờ Thông Minh: Đồng hồ trực tiếp, lịch trình trong ngày và thực đơn tối ưu cho Android TV & điều khiển D-Pad.
+• Chuông Bữa Tối 1 Chạm: Tự động hạ âm lượng giải trí và báo hiệu cho mọi màn hình trong nhà khi cơm đã sẵn sàng.
 
 4. CHẾ ĐỘ AN TOÀN CHO TRẺ EM
-Không gian dành riêng cho các thành viên nhỏ tuổi trong nhà.
-• Bảo Mật Tuyệt Đối: Không quảng cáo, không theo dõi hành vi và không thu thập bất kỳ dữ liệu cá nhân nào của trẻ.
-• Danh Sách Việc Nhẹ: Bảng công việc đơn giản giúp trẻ xây dựng tính tự lập.
-• Nút Gọi Cha Mẹ: Thao tác nhanh một chạm để liên hệ với phụ huynh quản trị.
+• Không Gian Riêng Cho Bé: Chỉ hiển thị việc nhà và số sao của bé, ẩn cài đặt quản trị và liên kết ngoài.
+• Nút Gọi Cha Mẹ: Gửi cảnh báo ngay lập tức qua Wi-Fi nội bộ đến màn hình phụ huynh.
+• Không Quảng Cáo & Không Theo Dõi.
 
-5. ĐỒNG BỘ CỤC BỘ (MESH SYNC)
-• Không Cần Đám Mây: Đồng bộ hóa danh sách việc nhà, chợ búa trực tiếp qua mạng Wi-Fi gia đình mà không gửi dữ liệu ra ngoài Internet.
-• Lưu Trữ Đám Mây Tùy Chọn: Bảo mật bổ sung bằng Đăng nhập Google để sao lưu dữ liệu khi có nhu cầu.
+5. WIDGET MÀN HÌNH CHÍNH, ĐỒNG BỘ WI-FI & SAO LƯU MÃ HÓA
+• Widget Trực Tiếp: Theo dõi việc nhà và đồ cần mua ngay trên màn hình chính.
+• Kin-Sync Qua Wi-Fi Nội Bộ: Ghép nối thiết bị bằng mã QR Home Key ngay trong mạng LAN gia đình.
+• Sao Lưu Mã Hóa AES-256-GCM: Xuất và khôi phục tệp JSON bảo vệ bằng mã PIN hoàn toàn ngoại tuyến.
 
-Kết nối gia đình bạn an toàn và riêng tư hơn với Kinship ngay hôm nay."
+Gắn kết gia đình gọn gàng và riêng tư hơn cùng Kinship."
