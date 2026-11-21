@@ -149,27 +149,39 @@ class SmartEngagementManager(private val context: Context) {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             context.startActivity(intent)
-        } catch (e: Exception) {
-            val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$packageName")).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        } catch (_: Exception) {
+            try {
+                val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$packageName")).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                context.startActivity(webIntent)
+            } catch (_: Exception) {
+                // No Play Store or browser available (e.g. Android TV minimal environment)
             }
-            context.startActivity(webIntent)
         }
     }
 
     fun launchAppShare() {
-        val sendIntent = Intent().apply {
-            action = Intent.ACTION_SEND
-            putExtra(
-                Intent.EXTRA_TEXT,
-                "Check out Kinship - Privacy-first household organizer with local chore & grocery sync! https://play.google.com/store/apps/details?id=${context.packageName}"
-            )
-            type = "text/plain"
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
+            val storeUrl = "https://play.google.com/store/apps/details?id=${context.packageName}"
+            val sendIntent = Intent().apply {
+                action = Intent.ACTION_SEND
+                putExtra(
+                    Intent.EXTRA_TEXT,
+                    context.getString(com.example.R.string.share_app_message, storeUrl)
+                )
+                type = "text/plain"
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            val shareIntent = Intent.createChooser(
+                sendIntent,
+                context.getString(com.example.R.string.share_app_chooser)
+            ).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(shareIntent)
+        } catch (_: Exception) {
+            // Gracefully ignore when no share target exists
         }
-        val shareIntent = Intent.createChooser(sendIntent, "Share Kinship").apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        context.startActivity(shareIntent)
     }
 }

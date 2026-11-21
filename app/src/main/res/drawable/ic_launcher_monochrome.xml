@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Monochrome Kinship House Silhouette for Android 13+ themed icons -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 28,52 L 54,28 L 80,52"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M 35,52 L 35,78 L 73,78 L 73,52"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Center Hearth Flame -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 54,43 C 58,48 61,53 61,58 C 61,62 58,65 54,65 C 50,65 47,62 47,58 C 47,53 50,48 54,43 Z" />
+    <!-- Connected Family Dots -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 42,71 m -3.5,0 a 3.5,3.5 0 1,0 7,0 a 3.5,3.5 0 1,0 -7,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 54,71 m -3.5,0 a 3.5,3.5 0 1,0 7,0 a 3.5,3.5 0 1,0 -7,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 66,71 m -3.5,0 a 3.5,3.5 0 1,0 7,0 a 3.5,3.5 0 1,0 -7,0" />
+</vector>

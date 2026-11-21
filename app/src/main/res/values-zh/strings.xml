@@ -1,14 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brand & Splash -->
     <string name="app_name">Kinship</string>
-    <string name="app_title">亲情空间</string>
-    <string name="kitchen_command">厨房控制中心</string>
-    <string name="pocket_pulse">口袋脉搏</string>
-    <string name="ambient_mural">环境壁画</string>
-    <string name="scribble_board">涂鸦板</string>
-    <string name="grocery_radar">杂货雷达</string>
+    <string name="app_title">KINSHIP</string>
+    <string name="splash_tagline">私密家庭中枢</string>
+    <string name="splash_tap_hint">轻触任意位置进入</string>
+
+    <!-- Top Experience Bar & Navigation -->
+    <string name="kitchen_command">厨房指挥中心</string>
+    <string name="pocket_pulse">掌上脉动</string>
+    <string name="ambient_mural">家庭壁画</string>
+    <string name="scribble_board">家庭留言板</string>
+    <string name="grocery_radar">采购雷达</string>
     <string name="chore_ledger">家务总账</string>
     <string name="kid_safe">儿童安全模式</string>
-    <string name="dinner_bell">晚餐钟声</string>
+    <string name="dinner_bell">开饭铃</string>
+    <string name="privacy_sync">隐私与同步</string>
+    <string name="kin_sync_active">Kin-Sync 已激活</string>
+    <string name="kin_sync_subtitle_tv">Android TV 模式 • 零广告 • 私密</string>
+    <string name="kin_sync_subtitle_desktop">Kin-Sync 已激活 • 零广告 • 私密</string>
+    <string name="voice_short">语音</string>
+    <string name="voice_ready">语音就绪</string>
+    <string name="tab_pulse_short">脉动</string>
+    <string name="tab_kitchen_short">厨房</string>
+    <string name="tab_mural_short">壁画</string>
+    <string name="tab_sync_short">同步</string>
+    <string name="tab_recipes">食谱</string>
+    <string name="time_label">时段:</string>
+    <string name="time_morning">早晨</string>
+    <string name="time_afternoon">下午</string>
+    <string name="time_evening">晚间</string>
+    <string name="on_suffix">已开</string>
+
+    <!-- Common Actions & Labels -->
     <string name="search">搜索</string>
     <string name="undo">撤销</string>
     <string name="record">录音</string>
@@ -20,23 +44,253 @@
     <string name="medium">中</string>
     <string name="low">低</string>
     <string name="priority">优先级</string>
-    <string name="needed">需要</string>
+    <string name="needed">待购</string>
     <string name="pending">待办</string>
-    <string name="clear_completed">清空已完成</string>
+    <string name="clear_completed">清除已完成</string>
     <string name="sort_priority">按优先级排序</string>
-    <string name="assigned_to">指派给</string>
+    <string name="assigned_to">负责人</string>
     <string name="added_by">添加人</string>
-    <string name="quick_voice">快速语音便签</string>
+    <string name="quick_voice">快捷语音留言</string>
     <string name="language">语言</string>
     <string name="select_language">选择语言</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_close">关闭</string>
+    <string name="btn_clear">清空</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_copy">复制</string>
+    <string name="btn_rotate">轮换</string>
+
+    <!-- Smart Engagement -->
     <string name="share_app">分享应用</string>
     <string name="rate_app">评价应用</string>
     <string name="rate_prompt_title">喜欢 Kinship 吗？</string>
-    <string name="rate_prompt_desc">家庭协作更高效了！请花一点时间在 Google Play 给我们留下 5 星好评吧。</string>
-    <string name="rate_prompt_positive">给予 5 星好评 ⭐</string>
+    <string name="rate_prompt_desc">您和家人配合得非常默契！方便在 Google Play 为我们打个分吗？</string>
+    <string name="rate_prompt_positive">五星好评 ⭐</string>
     <string name="rate_prompt_negative">稍后再说</string>
-    <string name="share_prompt_title">分享这份默契</string>
-    <string name="share_prompt_desc">邀请亲友体验无云端依赖、重视隐私的本地家庭协同生活。</string>
+    <string name="share_prompt_title">分享和谐家庭体验</string>
+    <string name="share_prompt_desc">邀请亲友体验无云端、隐私优先的家庭协作方式。</string>
     <string name="share_prompt_positive">分享给家人 🚀</string>
-    <string name="share_prompt_negative">暂不分享</string>
+    <string name="share_prompt_negative">暂不</string>
+    <string name="share_app_message">推荐 Kinship — 隐私优先的家庭协作中枢，支持离线家务、采购清单和局域网 Wi-Fi 同步！%1$s</string>
+    <string name="share_app_chooser">分享 Kinship</string>
+
+    <!-- Pocket Pulse -->
+    <string name="pocket_pulse_header">掌上脉动</string>
+    <string name="pocket_pulse_subtitle">利用碎片时间快速查看与即时更新。</string>
+    <string name="next_move_label">下一步</string>
+    <string name="next_move_morning">早晨日程与下一项安排</string>
+    <string name="next_move_afternoon">下午采购雷达</string>
+    <string name="next_move_evening">今晚晚餐菜单</string>
+    <string name="no_morning_events">上午暂无日程安排</string>
+    <string name="rest_of_morning">上午其余日程</string>
+    <string name="groceries_all_complete">采购清单已全部购齐！</string>
+    <string name="top_needed_items">家中急需的前 3 项物品:</string>
+    <string name="for_member_fmt">负责人: %1$s</string>
+    <string name="tonights_dinner_menu">今晚晚餐菜单</string>
+    <string name="prep_time_fmt">准备时间: %1$s</string>
+    <string name="household_tasks">家庭任务</string>
+    <string name="tasks_pending_hint_fmt">%1$d 项待办 • 点击标签更改分类</string>
+    <string name="btn_task">任务</string>
+    <string name="all_tasks_complete">所有家庭任务已完成！</string>
+    <string name="no_tasks_in_category">该分类暂无任务，点击 + 任务 添加。</string>
+    <string name="homing_label">归家雷达</string>
+    <string name="homing_title">隐私安全状态雷达</string>
+    <string name="tap_to_update">点击更新</string>
+    <string name="quick_actions_label">快捷操作</string>
+    <string name="quick_actions_title">家庭即时广播</string>
+    <string name="btn_blast_note">发送留言</string>
+    <string name="btn_add_grocery_short">+ 采购</string>
+    <string name="no_groceries_listed">暂无采购物品。</string>
+    <string name="quick_voice_label">快捷语音留言</string>
+    <string name="recording_audio">正在录制语音片段…</string>
+    <string name="broadcast_audio_memo">向厨房广播语音备忘</string>
+    <string name="record_voice_note">录制快捷语音留言</string>
+    <string name="select_sender">选择发送人:</string>
+    <string name="voice_caption_hint">添加语音备注（如：“解冻鸡肉”）</string>
+
+    <!-- Smart Quick-Capture -->
+    <string name="smart_capture_label">智能快捷录入</string>
+    <string name="smart_capture_subtitle">自然说出或输入 — 100% 离线解析</string>
+    <string name="badge_on_device">本地运行</string>
+    <string name="smart_capture_hint">例如：买燕麦奶，提醒 Maya 每天遛 Milo</string>
+    <string name="smart_capture_voice_prompt">请说出采购物品或家庭任务…</string>
+    <string name="smart_capture_voice_unavailable">此设备不支持语音键盘 — 请在上方直接输入。</string>
+    <string name="smart_capture_detected_fmt">已识别 %1$d 项:</string>
+    <string name="smart_capture_add_all_fmt">全部添加 (%1$d 项) 到家庭</string>
+    <string name="sample_capture_1">买燕麦奶和鸡蛋</string>
+    <string name="sample_capture_2">提醒 Maya 每天轮换遛 Milo</string>
+    <string name="sample_capture_3">爸爸交宽带费 紧急</string>
+
+    <!-- Family Streaks & Leaderboard -->
+    <string name="family_streaks_title">家庭连胜与奖励</string>
+    <string name="recurring_active_fmt">%1$d 项循环家务进行中</string>
+    <string name="weekly_family_goal">每周家庭目标</string>
+    <string name="goal_unlocked_banner">目标达成！一起庆祝吧！</string>
+    <string name="points_earned_fmt">已获得 %1$d / %2$d 分</string>
+    <string name="done_streak_fmt">完成 %1$d 项 • 连胜 %2$d 次</string>
+    <string name="done_ready_fmt">完成 %1$d 项 • 准备就绪</string>
+    <string name="pts_fmt">%1$d 分</string>
+    <string name="edit_goal_title">自定义家庭奖励目标</string>
+    <string name="edit_goal_reward_label">奖励内容（如：周五披萨电影夜）</string>
+    <string name="edit_goal_points_label">目标积分（如：100）</string>
+    <string name="btn_save_goal">保存目标</string>
+
+    <!-- Dialogs & Categories -->
+    <string name="add_task_title">添加家庭任务</string>
+    <string name="task_name_label">任务名称（如：交水费）</string>
+    <string name="category_label">分类</string>
+    <string name="assign_to_label">分配给</string>
+    <string name="repeat_schedule_label">重复计划</string>
+    <string name="repeat_once">仅一次</string>
+    <string name="repeat_daily">每天</string>
+    <string name="repeat_weekly">每周</string>
+    <string name="auto_rotate_title">自动轮换家庭成员</string>
+    <string name="auto_rotate_subtitle">每次重置时自动轮转给下一位成员</string>
+    <string name="btn_add_task">添加任务</string>
+    <string name="blast_note_title">向家庭发送留言</string>
+    <string name="note_message_label">留言内容（如：“钥匙放台面上了！”）</string>
+    <string name="emergency_alert_label">高优先级 / 紧急提醒</string>
+    <string name="add_grocery_title">添加采购物品</string>
+    <string name="grocery_name_label">物品名称（如：“杏仁奶”）</string>
+    <string name="btn_add_to_list">加入清单</string>
+    <string name="update_location_title_fmt">更新位置状态: %1$s</string>
+    <string name="select_status_icon">选择状态图标:</string>
+    <string name="location_label_hint">位置 / 状态说明</string>
+    <string name="btn_save_status">保存状态</string>
+    <string name="cat_all">全部</string>
+    <string name="cat_new">新建</string>
+    <string name="cat_custom">自定义</string>
+    <string name="cat_uncategorized">未分类</string>
+    <string name="create_category_title">新建任务分类</string>
+    <string name="badge_preview_label">标签预览:</string>
+    <string name="category_name_hint">分类名称（如：账单、园艺）</string>
+    <string name="badge_color_label">标签颜色</string>
+    <string name="icon_label">图标</string>
+    <string name="btn_create_category">创建分类</string>
+    <string name="assign_category_title">分配任务分类</string>
+    <string name="btn_create_custom_category">创建自定义分类</string>
+
+    <!-- Kitchen Command Center -->
+    <string name="kitchen_command_header">厨房指挥中心</string>
+    <string name="kitchen_command_subtitle_mobile">高密度家庭事务协同中枢</string>
+    <string name="kitchen_command_subtitle_tablet">专为厨房台面常亮平板打造的高密度家庭中枢。</string>
+    <string name="search_placeholder">搜索家务与采购…</string>
+    <string name="shared_groceries">共享采购清单</string>
+    <string name="add_grocery_placeholder">添加采购物品…</string>
+    <string name="household_chores">家庭家务</string>
+    <string name="add_task_for_fmt">为 %1$s 添加任务…</string>
+    <string name="tab_tasks_count_fmt">任务 (%1$d)</string>
+    <string name="tab_groceries_count_fmt">采购 (%1$d)</string>
+    <string name="smart_pantry_label">智能食材库 • 今天做什么菜？</string>
+    <string name="pantry_ranked_fmt">根据现有 %1$d 项食材智能排序</string>
+    <string name="pantry_hint_mobile">勾选家里已有的食材 — 一键只添加缺少的配料。</string>
+    <string name="pantry_hint_tablet">一键“添加缺料”自动跳过已勾选食材！</string>
+    <string name="ready_to_cook">食材齐备，随时开煮！</string>
+    <string name="match_percent_fmt">%1$d%% 匹配</string>
+    <string name="btn_add_missing_fmt">添加缺料 (%1$d)</string>
+    <string name="btn_added_to_week">已加入本周</string>
+    <string name="btn_add_to_week">加入本周</string>
+
+    <!-- Ambient Mural -->
+    <string name="mural_title">KINSHIP 家庭动态壁画</string>
+    <string name="mural_subtitle_mobile">家庭信息流 • 手机待机模式</string>
+    <string name="mural_subtitle_tablet">家庭信息流 • 厨房台面待机模式</string>
+    <string name="btn_cycle_wallpaper_short">切换壁纸</string>
+    <string name="btn_cycle_wallpaper_long">切换家庭照片壁纸</string>
+    <string name="estimated_commute">预计通勤</string>
+    <string name="commute_sample_route">15 分钟 • 学校与市中心</string>
+    <string name="whats_for_dinner">今晚吃什么？</string>
+    <string name="todays_schedule">今日日程</string>
+    <string name="todays_schedule_ticker">今日日程滚播</string>
+    <string name="no_events_today">今天没有安排日程。</string>
+    <string name="btn_dinner_bell_call">摇响开饭铃</string>
+
+    <!-- Dinner Bell Overlay -->
+    <string name="dinner_bell_ring_from_fmt">来自 %1$s 的呼叫</string>
+    <string name="dinner_bell_ready_title">开饭啦！</string>
+    <string name="dinner_bell_ready_desc">快来餐桌团聚吧！已降低媒体音量并通知家中所有屏幕。</string>
+    <string name="dinner_bell_coming_btn">我这就来餐桌！</string>
+
+    <!-- Kid-Safe Mode -->
+    <string name="kid_safe_active">儿童安全模式已开启</string>
+    <string name="kid_safe_desc_short">仅显示分配给孩子的任务。无外部链接或广告。</string>
+    <string name="kid_zone_fmt">%1$s 的儿童安全区</string>
+    <string name="kid_safe_admin_hidden">管理界面已隐藏 • 儿童友好</string>
+    <string name="kid_label">孩子:</string>
+    <string name="btn_call_parents_short">呼叫爸妈</string>
+    <string name="btn_call_parents_long">呼叫爸妈（开饭铃）</string>
+    <string name="my_chores_fmt">我的家务 (%1$d)</string>
+    <string name="my_chore_assignments_fmt">我负责的家务 (%1$d)</string>
+    <string name="stars_fmt">%1$d 颗星</string>
+    <string name="stars_earned_fmt">已获得 %1$d 颗星</string>
+    <string name="kid_all_caught_up_fmt">全部完成啦！%1$s 现在没有待办家务。</string>
+
+    <!-- Privacy, Home Key & Local Backup -->
+    <string name="privacy_banner_title">隐私优先的家庭协作架构</string>
+    <string name="privacy_banner_subtitle">零追踪、无广告，局域网 Wi-Fi 直连 Kin-Sync。</string>
+    <string name="home_key_qr_title">Kinship 家庭密钥二维码</string>
+    <string name="home_key_scan_hint">用另一台设备扫码或配对以加入家庭网络</string>
+    <string name="btn_pair_key">配对密钥</string>
+    <string name="p2p_label">点对点 KIN-SYNC</string>
+    <string name="p2p_title">Socket 与 UDP 局域网 Wi-Fi 互联</string>
+    <string name="p2p_active">P2P 已连接</string>
+    <string name="p2p_ready">P2P 就绪</string>
+    <string name="p2p_listening_default">本地 P2P Socket 正在监听端口 8829</string>
+    <string name="this_household_hub">本家庭中枢</string>
+    <string name="local_listener">本地监听</string>
+    <string name="listening_port_8829">监听端口 8829</string>
+    <string name="starting_socket">正在启动 Socket…</string>
+    <string name="scanning_lan">正在扫描局域网 Wi-Fi…</string>
+    <string name="udp_beacon_8830">UDP 信标 8830</string>
+    <string name="open_kinship_another">请在另一台设备上打开 Kinship</string>
+    <string name="verified_lan_peer">已验证局域网设备</string>
+    <string name="synced_at_fmt">同步于 %1$s</string>
+    <string name="btn_trigger_p2p_sync">触发 P2P 局域网同步脉冲</string>
+    <string name="local_backup_label">本地备份与恢复</string>
+    <string name="local_backup_title">100% 无密钥离线传输</string>
+    <string name="local_backup_desc">支持导出普通 JSON 或 AES-256-GCM PIN 加密文件，可安全保存至网盘、邮件或聊天工具 — 无需云账号或 API 密钥。</string>
+    <string name="btn_export_encrypted">导出加密备份 (AES-256 PIN)</string>
+    <string name="btn_plain_json">普通 JSON</string>
+    <string name="btn_restore_file">恢复文件</string>
+    <string name="kid_safe_manager_title">儿童安全模式管理</string>
+    <string name="kid_safe_manager_desc">隐藏管理面板、外部链接和食谱设置，仅显示孩子的家务和醒目的“呼叫爸妈”按钮。</string>
+    <string name="community_title">社区与家庭分享</string>
+    <string name="community_desc">喜欢 Kinship 吗？分享给其他家庭或在 Google Play 为我们评分。</string>
+    <string name="pair_key_dialog_title">配对家庭密钥</string>
+    <string name="pair_key_dialog_desc">输入厨房平板或电视上显示的家庭密钥，即可在局域网 Wi-Fi 下直接同步。</string>
+    <string name="pair_key_input_label">家庭密钥（如：KIN-8829-HEARTH）</string>
+    <string name="btn_pair_device">配对设备</string>
+    <string name="encrypt_dialog_title">加密家庭备份</string>
+    <string name="encrypt_dialog_desc">设置一个家庭 PIN（至少 4 位字符）。保存前将在本机使用 AES-256-GCM 加密。</string>
+    <string name="pin_input_label">家庭 PIN / 密码</string>
+    <string name="confirm_pin_label">确认 PIN</string>
+    <string name="btn_choose_save_location">选择保存位置</string>
+    <string name="unlock_dialog_title">解锁加密备份</string>
+    <string name="unlock_dialog_desc">此 Kinship 备份受 AES-256-GCM 加密保护。请输入家庭 PIN 进行恢复。</string>
+    <string name="btn_decrypt_restore">解密并恢复</string>
+
+    <!-- Home Screen Widget -->
+    <string name="widget_kinship_description">在桌面一览 Kinship 家庭任务与采购清单</string>
+    <string name="widget_title_hearth">KINSHIP 暖炉</string>
+    <string name="widget_btn_sync">↻ 同步</string>
+    <string name="widget_tasks_pending_fmt">%1$d 项待办任务</string>
+    <string name="widget_groceries_needed_fmt">%1$d 项待购</string>
+    <string name="widget_all_complete">所有家庭任务已完成！</string>
+
+    <!-- Calendar Heat-Map & Scribble Wall -->
+    <string name="heatmap_events_count_fmt">%1$d 项日程</string>
+    <string name="heatmap_header">可视化日程热力图</string>
+    <string name="heatmap_title">每周日程高峰时段</string>
+    <string name="heatmap_high_crunch">高强度</string>
+    <string name="scribble_header">涂鸦白板墙</string>
+    <string name="scribble_title">手指 / 手写笔涂鸦区</string>
+    <string name="scribble_clear_canvas">清空画板</string>
+    <string name="scribble_canvas_hint">🎨 用手指或手写笔在此涂鸦或速记…</string>
+    <string name="scribble_pin_drawing">将画作钉为便签</string>
+    <string name="scribble_canvas_memo_default">🎨 手绘白板便签</string>
+    <string name="postit_header">便签留言墙</string>
+    <string name="postit_title">冰箱磁贴留言</string>
+    <string name="postit_placeholder">贴一张冰箱留言…</string>
+    <string name="btn_pin">贴上</string>
+    <string name="kitchen_tablet_author">厨房平板</string>
 </resources>

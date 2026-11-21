@@ -1,5 +1,10 @@
 package com.example.ui.views
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,14 +26,25 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.*
+import com.example.ui.components.AssignCategoryDialog
+import com.example.ui.components.CreateCategoryDialog
+import com.example.ui.components.TaskCategoryBadge
+import com.example.ui.components.TaskCategoryFilterBar
+import com.example.ui.components.TaskCategorySelectorRow
 import com.example.ui.theme.*
+import com.example.util.RecipeMatcher
 import com.example.util.dpadFocusHighlight
 import com.example.util.dpadListItemFocus
 import com.example.util.translate
@@ -38,42 +54,49 @@ import com.example.util.translate
 fun KitchenCommandView(
     groceries: List<GroceryItem>,
     chores: List<ChoreItem>,
+    taskCategories: List<TaskCategory> = emptyList(),
+    selectedCategoryFilterId: Long? = null,
     events: List<FamilyEvent>,
     notes: List<ScribbleNote>,
     recipes: List<Recipe>,
     members: List<FamilyMember>,
     choreSortByPriority: Boolean = false,
     onToggleChoreSortByPriority: () -> Unit = {},
+    onSelectCategoryFilter: (Long?) -> Unit = {},
+    onAddTaskCategory: (name: String, colorHex: String, iconName: String) -> Unit = { _, _, _ -> },
+    onAssignChoreCategory: (ChoreItem, Long?) -> Unit = { _, _ -> },
+    onRotateRecurring: () -> Unit = {},
     onAddGrocery: (String) -> Unit,
     onToggleGrocery: (GroceryItem) -> Unit,
     onDeleteGrocery: (GroceryItem) -> Unit,
     onClearCompletedGroceries: () -> Unit = {},
-    onAddChore: (title: String, assignedTo: String, priority: String) -> Unit,
+    onAddChore: (title: String, assignedTo: String, priority: String, categoryId: Long?, recurrence: String, rotateAssignee: Boolean) -> Unit,
     onToggleChore: (ChoreItem) -> Unit,
     onDeleteChore: (ChoreItem) -> Unit,
     onAddScribbleNote: (author: String, text: String, isEmergency: Boolean) -> Unit,
     onDeleteScribbleNote: (ScribbleNote) -> Unit,
-    onToggleRecipeToWeek: (Recipe) -> Unit
+    onToggleRecipeToWeek: (Recipe) -> Unit,
+    onAddMissingRecipeIngredients: (recipeTitle: String, missingIngredients: List<String>) -> Unit = { _, _ -> }
 ) {
     var activeTab by remember { mutableIntStateOf(0) } // 0: Master Ledger, 1: Heatmap Calendar, 2: Scribble Wall, 3: Family Recipes
 
-    Column(
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        // Tablet Kitchen Command Banner
-        val configuration = androidx.compose.ui.platform.LocalConfiguration.current
-        val isMobile = configuration.screenWidthDp < 600
+        val isMobile = maxWidth < 600.dp
 
-        Card(
-            colors = CardDefaults.cardColors(
-                containerColor = HearthWarmGold.copy(alpha = 0.12f)
-            ),
-            shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            if (isMobile) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            // Tablet Kitchen Command Banner
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = HearthWarmGold.copy(alpha = 0.12f)
+                ),
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                if (isMobile) {
                 Column(
                     modifier = Modifier.padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -88,13 +111,13 @@ fun KitchenCommandView(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
-                                text = "KITCHEN COMMAND CENTER",
+                                text = stringResource(R.string.kitchen_command_header),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Black,
                                 color = HearthWarmBronze
                             )
                             Text(
-                                text = "High-density family coordination hub",
+                                text = stringResource(R.string.kitchen_command_subtitle_mobile),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -110,7 +133,7 @@ fun KitchenCommandView(
                             FilterChip(
                                 selected = activeTab == 0,
                                 onClick = { activeTab = 0 },
-                                label = { Text(translate("chore_ledger"), fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                label = { Text(stringResource(R.string.chore_ledger), fontSize = 11.sp, fontWeight = FontWeight.Bold) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = HearthWarmBronze,
                                     selectedLabelColor = Color.White
@@ -121,7 +144,7 @@ fun KitchenCommandView(
                             FilterChip(
                                 selected = activeTab == 1,
                                 onClick = { activeTab = 1 },
-                                label = { Text(translate("ambient_mural"), fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                label = { Text(stringResource(R.string.ambient_mural), fontSize = 11.sp, fontWeight = FontWeight.Bold) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = HearthWarmBronze,
                                     selectedLabelColor = Color.White
@@ -132,7 +155,7 @@ fun KitchenCommandView(
                             FilterChip(
                                 selected = activeTab == 2,
                                 onClick = { activeTab = 2 },
-                                label = { Text(translate("scribble_board"), fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                label = { Text(stringResource(R.string.scribble_board), fontSize = 11.sp, fontWeight = FontWeight.Bold) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = HearthWarmBronze,
                                     selectedLabelColor = Color.White
@@ -143,7 +166,7 @@ fun KitchenCommandView(
                             FilterChip(
                                 selected = activeTab == 3,
                                 onClick = { activeTab = 3 },
-                                label = { Text("Recipes", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                label = { Text(stringResource(R.string.tab_recipes), fontSize = 11.sp, fontWeight = FontWeight.Bold) },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = HearthWarmBronze,
                                     selectedLabelColor = Color.White
@@ -168,13 +191,13 @@ fun KitchenCommandView(
                         Spacer(modifier = Modifier.width(12.dp))
                         Column {
                             Text(
-                                text = "KITCHEN COMMAND CENTER",
+                                text = stringResource(R.string.kitchen_command_header),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Black,
                                 color = HearthWarmBronze
                             )
                             Text(
-                                text = "High-density family coordination hub for docked counter displays.",
+                                text = stringResource(R.string.kitchen_command_subtitle_tablet),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -189,7 +212,7 @@ fun KitchenCommandView(
                             shape = SegmentedButtonDefaults.itemShape(index = 0, count = 4),
                             modifier = Modifier.testTag("tab_master_ledger")
                         ) {
-                            Text(translate("chore_ledger"), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.chore_ledger), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                         SegmentedButton(
                             selected = activeTab == 1,
@@ -197,7 +220,7 @@ fun KitchenCommandView(
                             shape = SegmentedButtonDefaults.itemShape(index = 1, count = 4),
                             modifier = Modifier.testTag("tab_calendar_heatmap")
                         ) {
-                            Text(translate("ambient_mural"), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.ambient_mural), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                         SegmentedButton(
                             selected = activeTab == 2,
@@ -205,7 +228,7 @@ fun KitchenCommandView(
                             shape = SegmentedButtonDefaults.itemShape(index = 2, count = 4),
                             modifier = Modifier.testTag("tab_scribble_wall")
                         ) {
-                            Text(translate("scribble_board"), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.scribble_board), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                         SegmentedButton(
                             selected = activeTab == 3,
@@ -213,7 +236,7 @@ fun KitchenCommandView(
                             shape = SegmentedButtonDefaults.itemShape(index = 3, count = 4),
                             modifier = Modifier.testTag("tab_recipes")
                         ) {
-                            Text("Recipes", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.tab_recipes), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -226,8 +249,8 @@ fun KitchenCommandView(
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
-            placeholder = { Text(translate("search") + " chores & groceries...", fontSize = 13.sp) },
-            leadingIcon = { Icon(imageVector = Icons.Default.Search, contentDescription = "Search", tint = HearthWarmBronze) },
+            placeholder = { Text(stringResource(R.string.search_placeholder), fontSize = 13.sp) },
+            leadingIcon = { Icon(imageVector = Icons.Default.Search, contentDescription = stringResource(R.string.search), tint = HearthWarmBronze) },
             trailingIcon = {
                 if (searchQuery.isNotEmpty()) {
                     IconButton(onClick = { searchQuery = "" }) {
@@ -247,6 +270,8 @@ fun KitchenCommandView(
                 .testTag("kitchen_command_search_bar")
         )
 
+        val categoryMap = remember(taskCategories) { taskCategories.associateBy { it.id } }
+
         val filteredGroceries = remember(groceries, searchQuery) {
             if (searchQuery.isBlank()) groceries
             else groceries.filter {
@@ -257,45 +282,68 @@ fun KitchenCommandView(
             }
         }
 
-        val filteredChores = remember(chores, searchQuery) {
-            if (searchQuery.isBlank()) chores
-            else chores.filter {
-                it.title.contains(searchQuery, ignoreCase = true) ||
-                it.assignedTo.contains(searchQuery, ignoreCase = true) ||
-                it.priority.contains(searchQuery, ignoreCase = true) ||
-                it.dayOfWeek.contains(searchQuery, ignoreCase = true)
+        val filteredChores = remember(chores, searchQuery, selectedCategoryFilterId, categoryMap) {
+            chores.filter { chore ->
+                val matchesCategory = selectedCategoryFilterId == null || chore.categoryId == selectedCategoryFilterId
+                val matchesQuery = if (searchQuery.isBlank()) true else {
+                    val catName = chore.categoryId?.let { categoryMap[it]?.name }.orEmpty()
+                    chore.title.contains(searchQuery, ignoreCase = true) ||
+                    chore.assignedTo.contains(searchQuery, ignoreCase = true) ||
+                    chore.priority.contains(searchQuery, ignoreCase = true) ||
+                    chore.dayOfWeek.contains(searchQuery, ignoreCase = true) ||
+                    catName.contains(searchQuery, ignoreCase = true)
+                }
+                matchesCategory && matchesQuery
             }
         }
 
-        // Main Tab Content
-        when (activeTab) {
-            0 -> MasterCommandSplitLedger(
-                groceries = filteredGroceries,
-                chores = filteredChores,
-                members = members,
-                choreSortByPriority = choreSortByPriority,
-                onToggleChoreSortByPriority = onToggleChoreSortByPriority,
-                onAddGrocery = onAddGrocery,
-                onToggleGrocery = onToggleGrocery,
-                onDeleteGrocery = onDeleteGrocery,
-                onClearCompletedGroceries = onClearCompletedGroceries,
-                onAddChore = onAddChore,
-                onToggleChore = onToggleChore,
-                onDeleteChore = onDeleteChore
-            )
+        // Main Tab Content with Smooth Crossfade
+        AnimatedContent(
+            targetState = activeTab,
+            transitionSpec = {
+                fadeIn(animationSpec = tween(200)) togetherWith fadeOut(animationSpec = tween(140))
+            },
+            label = "kitchenCommandTabTransition",
+            modifier = Modifier.weight(1f)
+        ) { tab ->
+            when (tab) {
+                0 -> MasterCommandSplitLedger(
+                    groceries = filteredGroceries,
+                    chores = filteredChores,
+                    taskCategories = taskCategories,
+                    selectedCategoryFilterId = selectedCategoryFilterId,
+                    members = members,
+                    choreSortByPriority = choreSortByPriority,
+                    onToggleChoreSortByPriority = onToggleChoreSortByPriority,
+                    onSelectCategoryFilter = onSelectCategoryFilter,
+                    onAddTaskCategory = onAddTaskCategory,
+                    onAssignChoreCategory = onAssignChoreCategory,
+                    onRotateRecurring = onRotateRecurring,
+                    onAddGrocery = onAddGrocery,
+                    onToggleGrocery = onToggleGrocery,
+                    onDeleteGrocery = onDeleteGrocery,
+                    onClearCompletedGroceries = onClearCompletedGroceries,
+                    onAddChore = onAddChore,
+                    onToggleChore = onToggleChore,
+                    onDeleteChore = onDeleteChore
+                )
 
-            1 -> VisualCalendarHeatmap(events = events)
+                1 -> VisualCalendarHeatmap(events = events)
 
-            2 -> ScribbleWallCanvas(
-                notes = notes,
-                onAddNote = onAddScribbleNote,
-                onDeleteNote = onDeleteScribbleNote
-            )
+                2 -> ScribbleWallCanvas(
+                    notes = notes,
+                    onAddNote = onAddScribbleNote,
+                    onDeleteNote = onDeleteScribbleNote
+                )
 
-            3 -> RecipeToWeekIntegration(
-                recipes = recipes,
-                onToggleRecipeToWeek = onToggleRecipeToWeek
-            )
+                3 -> RecipeToWeekIntegration(
+                    recipes = recipes,
+                    groceries = groceries,
+                    onToggleRecipeToWeek = onToggleRecipeToWeek,
+                    onAddMissingRecipeIngredients = onAddMissingRecipeIngredients
+                )
+            }
+        }
         }
     }
 }
@@ -306,21 +354,41 @@ fun KitchenCommandView(
 fun MasterCommandSplitLedger(
     groceries: List<GroceryItem>,
     chores: List<ChoreItem>,
+    taskCategories: List<TaskCategory> = emptyList(),
+    selectedCategoryFilterId: Long? = null,
     members: List<FamilyMember>,
     choreSortByPriority: Boolean = false,
     onToggleChoreSortByPriority: () -> Unit = {},
+    onSelectCategoryFilter: (Long?) -> Unit = {},
+    onAddTaskCategory: (name: String, colorHex: String, iconName: String) -> Unit = { _, _, _ -> },
+    onAssignChoreCategory: (ChoreItem, Long?) -> Unit = { _, _ -> },
+    onRotateRecurring: () -> Unit = {},
     onAddGrocery: (String) -> Unit,
     onToggleGrocery: (GroceryItem) -> Unit,
     onDeleteGrocery: (GroceryItem) -> Unit,
     onClearCompletedGroceries: () -> Unit = {},
-    onAddChore: (title: String, assignedTo: String, priority: String) -> Unit,
+    onAddChore: (title: String, assignedTo: String, priority: String, categoryId: Long?, recurrence: String, rotateAssignee: Boolean) -> Unit,
     onToggleChore: (ChoreItem) -> Unit,
     onDeleteChore: (ChoreItem) -> Unit
 ) {
     var newGroceryText by remember { mutableStateOf("") }
     var newChoreText by remember { mutableStateOf("") }
-    var selectedChoreAssignee by remember { mutableStateOf(members.firstOrNull()?.name ?: "Maya") }
+    var selectedChoreAssignee by remember(members) { mutableStateOf(members.firstOrNull()?.name ?: "Maya") }
     var selectedChorePriority by remember { mutableStateOf("Medium") }
+    var selectedNewChoreCategoryId by remember(taskCategories) { mutableStateOf(taskCategories.firstOrNull()?.id) }
+    var selectedRecurrence by remember { mutableStateOf("NONE") }
+    var rotateNewChore by remember { mutableStateOf(false) }
+    var showCreateCategoryDialog by remember { mutableStateOf(false) }
+    var choreForCategoryAssignment by remember { mutableStateOf<ChoreItem?>(null) }
+    var mobileLedgerPane by remember { mutableIntStateOf(0) } // 0: Tasks & Categories, 1: Shared Groceries
+
+    val categoryMap = remember(taskCategories) { taskCategories.associateBy { it.id } }
+
+    LaunchedEffect(selectedCategoryFilterId) {
+        if (selectedCategoryFilterId != null) {
+            selectedNewChoreCategoryId = selectedCategoryFilterId
+        }
+    }
 
     @Composable
     fun GroceriesCardContent() {
@@ -334,7 +402,7 @@ fun MasterCommandSplitLedger(
                         Icon(imageVector = Icons.Default.ShoppingCart, contentDescription = null, tint = KinshipSageDark)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "SHARED GROCERIES",
+                            text = stringResource(R.string.shared_groceries),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = KinshipSageDark
@@ -349,13 +417,13 @@ fun MasterCommandSplitLedger(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.CleaningServices,
-                                    contentDescription = "Clear Completed",
+                                    contentDescription = stringResource(R.string.clear_completed),
                                     modifier = Modifier.size(16.dp),
                                     tint = KinshipSageDark
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = "Clear",
+                                    text = stringResource(R.string.btn_clear),
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = KinshipSageDark
@@ -364,7 +432,7 @@ fun MasterCommandSplitLedger(
                             Spacer(modifier = Modifier.width(4.dp))
                         }
                         Badge(containerColor = KinshipSage) {
-                            Text("${groceries.count { !it.isCompleted }} Needed")
+                            Text("${groceries.count { !it.isCompleted }} ${stringResource(R.string.needed)}")
                         }
                     }
                 }
@@ -376,7 +444,7 @@ fun MasterCommandSplitLedger(
                     OutlinedTextField(
                         value = newGroceryText,
                         onValueChange = { newGroceryText = it },
-                        placeholder = { Text("Add grocery item...") },
+                        placeholder = { Text(stringResource(R.string.add_grocery_placeholder)) },
                         singleLine = true,
                         modifier = Modifier
                             .weight(1f)
@@ -410,8 +478,8 @@ fun MasterCommandSplitLedger(
                             confirmValueChange = { dismissValue ->
                                 if (dismissValue != SwipeToDismissBoxValue.Settled) {
                                     onToggleGrocery(item)
-                                    true
-                                } else false
+                                }
+                                false
                             }
                         )
 
@@ -458,13 +526,13 @@ fun MasterCommandSplitLedger(
                                             color = if (item.isCompleted) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface
                                         )
                                         Text(
-                                            text = "${item.category} • Added by ${item.addedBy}",
+                                            text = "${item.category} • ${stringResource(R.string.added_by)} ${item.addedBy}",
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                     IconButton(onClick = { onDeleteGrocery(item) }) {
-                                        Icon(imageVector = Icons.Default.DeleteOutline, contentDescription = "Delete", tint = Color.Gray)
+                                        Icon(imageVector = Icons.Default.DeleteOutline, contentDescription = stringResource(R.string.delete), tint = Color.Gray)
                                     }
                                 }
                             }
@@ -486,7 +554,7 @@ fun MasterCommandSplitLedger(
                         Icon(imageVector = Icons.Default.CheckCircle, contentDescription = null, tint = HearthWarmBronze)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "HOUSEHOLD CHORES",
+                            text = stringResource(R.string.household_chores),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = HearthWarmBronze
@@ -494,25 +562,46 @@ fun MasterCommandSplitLedger(
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         IconButton(
+                            onClick = onRotateRecurring,
+                            modifier = Modifier.testTag("kitchen_rotate_recurring_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Autorenew,
+                                contentDescription = stringResource(R.string.btn_rotate),
+                                tint = HearthWarmBronze
+                            )
+                        }
+                        IconButton(
                             onClick = onToggleChoreSortByPriority,
                             modifier = Modifier.testTag("sort_chores_priority_button")
                         ) {
                             Icon(
                                 imageVector = if (choreSortByPriority) Icons.Default.Sort else Icons.Default.FilterList,
-                                contentDescription = "Toggle Sort by Priority",
+                                contentDescription = stringResource(R.string.sort_priority),
                                 tint = if (choreSortByPriority) HearthWarmBronze else Color.Gray
                             )
                         }
                         Spacer(modifier = Modifier.width(4.dp))
                         Badge(containerColor = HearthWarmBronze) {
-                            Text("${chores.count { !it.isCompleted }} Pending")
+                            Text("${chores.count { !it.isCompleted }} ${stringResource(R.string.pending)}")
                         }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
-                // Assignee Member & Priority selector row
+                // Category Filter Bar (All / Chores / Grocery / Bills / Custom + New)
+                if (taskCategories.isNotEmpty()) {
+                    TaskCategoryFilterBar(
+                        categories = taskCategories,
+                        selectedCategoryId = selectedCategoryFilterId,
+                        onSelectCategory = onSelectCategoryFilter,
+                        onAddCategoryClick = { showCreateCategoryDialog = true }
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
+
+                // Assignee Member selector row
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -521,40 +610,90 @@ fun MasterCommandSplitLedger(
                         FilterChip(
                             selected = selectedChoreAssignee == member.name,
                             onClick = { selectedChoreAssignee = member.name },
-                            label = { Text("For ${member.name}", fontSize = 11.sp) }
+                            label = { Text(stringResource(R.string.for_member_fmt, member.name), fontSize = 11.sp) }
                         )
                     }
                 }
 
                 Spacer(modifier = Modifier.height(4.dp))
 
-                Row(
+                // Category selector row for newly created tasks
+                if (taskCategories.isNotEmpty()) {
+                    TaskCategorySelectorRow(
+                        categories = taskCategories,
+                        selectedCategoryId = selectedNewChoreCategoryId,
+                        onSelectCategory = { selectedNewChoreCategoryId = it },
+                        onAddCategoryClick = { showCreateCategoryDialog = true }
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                }
+
+                LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = "Priority:",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    listOf("High", "Medium", "Low").forEach { p ->
+                    item {
+                        Text(
+                            text = "${stringResource(R.string.priority)}:",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    items(listOf("High", "Medium", "Low")) { p ->
+                        val pLabel = when (p) {
+                            "High" -> stringResource(R.string.high)
+                            "Medium" -> stringResource(R.string.medium)
+                            else -> stringResource(R.string.low)
+                        }
                         FilterChip(
                             selected = selectedChorePriority == p,
                             onClick = { selectedChorePriority = p },
-                            label = { Text(p, fontSize = 10.sp) },
+                            label = { Text(pLabel, fontSize = 10.sp) },
                             modifier = Modifier.height(28.dp)
                         )
+                    }
+                    item {
+                        FilterChip(
+                            selected = selectedRecurrence == "DAILY",
+                            onClick = {
+                                selectedRecurrence = if (selectedRecurrence == "DAILY") "NONE" else "DAILY"
+                                if (selectedRecurrence == "NONE") rotateNewChore = false
+                            },
+                            label = { Text("🔁 " + stringResource(R.string.repeat_daily), fontSize = 10.sp) },
+                            modifier = Modifier.height(28.dp)
+                        )
+                    }
+                    item {
+                        FilterChip(
+                            selected = selectedRecurrence == "WEEKLY",
+                            onClick = {
+                                selectedRecurrence = if (selectedRecurrence == "WEEKLY") "NONE" else "WEEKLY"
+                                if (selectedRecurrence == "NONE") rotateNewChore = false
+                            },
+                            label = { Text("📅 " + stringResource(R.string.repeat_weekly), fontSize = 10.sp) },
+                            modifier = Modifier.height(28.dp)
+                        )
+                    }
+                    if (selectedRecurrence != "NONE") {
+                        item {
+                            FilterChip(
+                                selected = rotateNewChore,
+                                onClick = { rotateNewChore = !rotateNewChore },
+                                label = { Text("🔄 " + stringResource(R.string.btn_rotate), fontSize = 10.sp) },
+                                modifier = Modifier.height(28.dp)
+                            )
+                        }
                     }
                 }
 
                 Spacer(modifier = Modifier.height(6.dp))
 
-                // Input Box for Chores
+                // Input Box for Chores / Tasks
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     OutlinedTextField(
                         value = newChoreText,
                         onValueChange = { newChoreText = it },
-                        placeholder = { Text("Add chore for $selectedChoreAssignee...") },
+                        placeholder = { Text(stringResource(R.string.add_task_for_fmt, selectedChoreAssignee)) },
                         singleLine = true,
                         modifier = Modifier
                             .weight(1f)
@@ -564,7 +703,14 @@ fun MasterCommandSplitLedger(
                     IconButton(
                         onClick = {
                             if (newChoreText.isNotBlank()) {
-                                onAddChore(newChoreText, selectedChoreAssignee, selectedChorePriority)
+                                onAddChore(
+                                    newChoreText,
+                                    selectedChoreAssignee,
+                                    selectedChorePriority,
+                                    selectedNewChoreCategoryId,
+                                    selectedRecurrence,
+                                    rotateNewChore
+                                )
                                 newChoreText = ""
                             }
                         },
@@ -573,7 +719,7 @@ fun MasterCommandSplitLedger(
                             .testTag("add_chore_submit")
                             .dpadFocusHighlight(shape = CircleShape)
                     ) {
-                        Icon(imageVector = Icons.Default.Add, contentDescription = "Add", tint = Color.White)
+                        Icon(imageVector = Icons.Default.Add, contentDescription = "Add Task", tint = Color.White)
                     }
                 }
 
@@ -598,6 +744,7 @@ fun MasterCommandSplitLedger(
 
                 LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
+                    contentPadding = PaddingValues(bottom = 16.dp),
                     modifier = Modifier.weight(1f)
                 ) {
                     items(sortedChores, key = { it.id }) { item ->
@@ -605,8 +752,8 @@ fun MasterCommandSplitLedger(
                             confirmValueChange = { dismissValue ->
                                 if (dismissValue != SwipeToDismissBoxValue.Settled) {
                                     onToggleChore(item)
-                                    true
-                                } else false
+                                }
+                                false
                             }
                         )
 
@@ -622,8 +769,8 @@ fun MasterCommandSplitLedger(
                                     contentAlignment = Alignment.CenterEnd
                                 ) {
                                     Icon(
-                                        imageVector = if (item.isCompleted) Icons.Default.Delete else Icons.Default.CheckCircle,
-                                        contentDescription = "Toggle chore status",
+                                        imageVector = if (item.isCompleted) Icons.Default.Undo else Icons.Default.CheckCircle,
+                                        contentDescription = "Toggle task status",
                                         tint = Color.White
                                     )
                                 }
@@ -646,13 +793,18 @@ fun MasterCommandSplitLedger(
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Column(modifier = Modifier.weight(1f)) {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
                                             Text(
                                                 text = item.title,
                                                 style = MaterialTheme.typography.bodyMedium,
-                                                fontWeight = FontWeight.SemiBold
+                                                fontWeight = FontWeight.SemiBold,
+                                                textDecoration = if (item.isCompleted) TextDecoration.LineThrough else TextDecoration.None,
+                                                color = if (item.isCompleted) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                                                modifier = Modifier.weight(1f, fill = false)
                                             )
-                                            Spacer(modifier = Modifier.width(6.dp))
                                             Surface(
                                                 color = when (item.priority) {
                                                     "High" -> Color(0xFFEF4444).copy(alpha = 0.2f)
@@ -674,11 +826,31 @@ fun MasterCommandSplitLedger(
                                                 )
                                             }
                                         }
-                                        Text(
-                                            text = "Assigned to ${item.assignedTo} • ${item.dayOfWeek} • +${item.points} pts",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
+                                        Spacer(modifier = Modifier.height(4.dp))
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
+                                            TaskCategoryBadge(
+                                                category = item.categoryId?.let { categoryMap[it] },
+                                                onClick = { choreForCategoryAssignment = item }
+                                            )
+                                            val dailyLbl = stringResource(R.string.repeat_daily)
+                                            val weeklyLbl = stringResource(R.string.repeat_weekly)
+                                            val ptsLbl = stringResource(R.string.pts_fmt, item.points)
+                                            val choreMeta = buildString {
+                                                append("${item.assignedTo} • ${item.dayOfWeek} • +$ptsLbl")
+                                                if (item.recurrence == "DAILY") append(" • 🔁 $dailyLbl")
+                                                else if (item.recurrence == "WEEKLY") append(" • 📅 $weeklyLbl")
+                                                if (item.rotateAssignee) append(" 🔄")
+                                                if (item.streakCount > 0) append(" • 🔥${item.streakCount}")
+                                            }
+                                            Text(
+                                                text = choreMeta,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
                                     }
                                     IconButton(onClick = { onDeleteChore(item) }) {
                                         Icon(imageVector = Icons.Default.DeleteOutline, contentDescription = "Delete", tint = Color.Gray)
@@ -691,57 +863,115 @@ fun MasterCommandSplitLedger(
             }
         }
 
-    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
-    val isMobile = configuration.screenWidthDp < 600
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            .testTag("master_split_ledger")
+    ) {
+        val isMobile = maxWidth < 600.dp
 
-    if (isMobile) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .testTag("master_split_ledger"),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            Card(
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                shape = RoundedCornerShape(20.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        if (isMobile) {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                GroceriesCardContent()
+                // Full-height pane toggle on mobile phones for comfortable scrolling
+                SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                    SegmentedButton(
+                        selected = mobileLedgerPane == 0,
+                        onClick = { mobileLedgerPane = 0 },
+                        shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                        modifier = Modifier.testTag("mobile_ledger_tasks_tab")
+                    ) {
+                        Text(
+                            text = stringResource(R.string.tab_tasks_count_fmt, chores.count { !it.isCompleted }),
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    SegmentedButton(
+                        selected = mobileLedgerPane == 1,
+                        onClick = { mobileLedgerPane = 1 },
+                        shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+                        modifier = Modifier.testTag("mobile_ledger_groceries_tab")
+                    ) {
+                        Text(
+                            text = stringResource(R.string.tab_groceries_count_fmt, groceries.count { !it.isCompleted }),
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+
+                Card(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    shape = RoundedCornerShape(20.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                ) {
+                    if (mobileLedgerPane == 0) {
+                        ChoresCardContent()
+                    } else {
+                        GroceriesCardContent()
+                    }
+                }
             }
-            Card(
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                shape = RoundedCornerShape(20.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        } else {
+            Row(
+                modifier = Modifier.fillMaxSize(),
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                ChoresCardContent()
+                Card(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    shape = RoundedCornerShape(20.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                ) {
+                    GroceriesCardContent()
+                }
+                Card(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    shape = RoundedCornerShape(20.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                ) {
+                    ChoresCardContent()
+                }
             }
         }
-    } else {
-        Row(
-            modifier = Modifier
-                .fillMaxSize()
-                .testTag("master_split_ledger"),
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            Card(
-                modifier = Modifier.weight(1f).fillMaxHeight(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                shape = RoundedCornerShape(20.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-            ) {
-                GroceriesCardContent()
+    }
+
+    if (showCreateCategoryDialog) {
+        CreateCategoryDialog(
+            onDismiss = { showCreateCategoryDialog = false },
+            onCreate = { name, colorHex, iconName ->
+                onAddTaskCategory(name, colorHex, iconName)
+                showCreateCategoryDialog = false
             }
-            Card(
-                modifier = Modifier.weight(1f).fillMaxHeight(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                shape = RoundedCornerShape(20.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-            ) {
-                ChoresCardContent()
+        )
+    }
+
+    choreForCategoryAssignment?.let { targetChore ->
+        AssignCategoryDialog(
+            taskTitle = targetChore.title,
+            currentCategoryId = targetChore.categoryId,
+            categories = taskCategories,
+            onDismiss = { choreForCategoryAssignment = null },
+            onSelectCategory = { newCatId ->
+                onAssignChoreCategory(targetChore, newCatId)
+                choreForCategoryAssignment = null
+            },
+            onCreateNewClick = {
+                choreForCategoryAssignment = null
+                showCreateCategoryDialog = true
             }
-        }
+        )
     }
 }
 
@@ -749,6 +979,76 @@ fun MasterCommandSplitLedger(
 @Composable
 fun VisualCalendarHeatmap(events: List<FamilyEvent>) {
     val days = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+
+    @Composable
+    fun HeatmapDayCard(day: String, modifier: Modifier) {
+        val dayEvents = events.filter { it.dayOfWeek == day }
+        val totalIntensity = dayEvents.sumOf { it.intensity }
+
+        val cardColor = when {
+            totalIntensity == 0 -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
+            totalIntensity <= 2 -> Color(0xFFD1FAE5)
+            totalIntensity <= 4 -> Color(0xFFFEF3C7)
+            else -> Color(0xFFFEE2E2)
+        }
+        val headerColor = if (totalIntensity == 0) MaterialTheme.colorScheme.onSurface else Color(0xFF1F2937)
+
+        Card(
+            modifier = modifier.height(280.dp),
+            colors = CardDefaults.cardColors(containerColor = cardColor),
+            shape = RoundedCornerShape(16.dp)
+        ) {
+            Column(
+                modifier = Modifier.padding(12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = day.uppercase(),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Black,
+                    color = headerColor
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Badge(
+                    containerColor = if (totalIntensity > 3) Color(0xFFEF4444) else HearthWarmBronze
+                ) {
+                    Text(stringResource(R.string.heatmap_events_count_fmt, dayEvents.size), color = Color.White)
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    items(dayEvents) { ev ->
+                        Surface(
+                            color = Color.White.copy(alpha = 0.9f),
+                            shape = RoundedCornerShape(8.dp)
+                        ) {
+                            Column(modifier = Modifier.padding(6.dp)) {
+                                Text(
+                                    text = ev.timeLabel,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = HearthWarmBronze
+                                )
+                                Text(
+                                    text = ev.title,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = Color(0xFF111827),
+                                    maxLines = 2
+                                )
+                                Text(
+                                    text = "👤 ${ev.memberName}",
+                                    fontSize = 10.sp,
+                                    color = Color(0xFF4B5563)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 
     Card(
         modifier = Modifier
@@ -758,106 +1058,77 @@ fun VisualCalendarHeatmap(events: List<FamilyEvent>) {
         shape = RoundedCornerShape(20.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
-        Column(modifier = Modifier.padding(20.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column {
-                    Text(
-                        text = "VISUAL CALENDAR HEAT-MAP",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = HearthWarmBronze,
-                        letterSpacing = 1.sp
-                    )
-                    Text(
-                        text = "Weekly Schedule Crunch Points",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.ExtraBold
-                    )
-                }
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val isMobile = maxWidth < 600.dp
 
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    HeatmapLegendChip("Low", Color(0xFFC6F6D5))
-                    HeatmapLegendChip("Medium", Color(0xFFFDE68A))
-                    HeatmapLegendChip("High Crunch", Color(0xFFFCA5A5))
-                }
-            }
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            // Day Heatmap Row
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                days.forEach { day ->
-                    val dayEvents = events.filter { it.dayOfWeek == day }
-                    val totalIntensity = dayEvents.sumOf { it.intensity }
-
-                    val cardColor = when {
-                        totalIntensity == 0 -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
-                        totalIntensity <= 2 -> Color(0xFFD1FAE5)
-                        totalIntensity <= 4 -> Color(0xFFFEF3C7)
-                        else -> Color(0xFFFEE2E2)
+            Column(modifier = Modifier.padding(if (isMobile) 14.dp else 20.dp)) {
+                if (isMobile) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = stringResource(R.string.heatmap_header),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = HearthWarmBronze,
+                            letterSpacing = 1.sp
+                        )
+                        Text(
+                            text = stringResource(R.string.heatmap_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            HeatmapLegendChip(stringResource(R.string.low), Color(0xFFC6F6D5))
+                            HeatmapLegendChip(stringResource(R.string.medium), Color(0xFFFDE68A))
+                            HeatmapLegendChip(stringResource(R.string.high), Color(0xFFFCA5A5))
+                        }
                     }
-
-                    Card(
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(280.dp),
-                        colors = CardDefaults.cardColors(containerColor = cardColor),
-                        shape = RoundedCornerShape(16.dp)
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column(
-                            modifier = Modifier.padding(12.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
+                        Column {
                             Text(
-                                text = day.uppercase(),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Black,
-                                color = MaterialTheme.colorScheme.onSurface
+                                text = stringResource(R.string.heatmap_header),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = HearthWarmBronze,
+                                letterSpacing = 1.sp
                             )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Badge(
-                                containerColor = if (totalIntensity > 3) Color(0xFFEF4444) else HearthWarmBronze
-                            ) {
-                                Text("${dayEvents.size} events")
-                            }
+                            Text(
+                                text = stringResource(R.string.heatmap_title),
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                        }
 
-                            Spacer(modifier = Modifier.height(12.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            HeatmapLegendChip(stringResource(R.string.low), Color(0xFFC6F6D5))
+                            HeatmapLegendChip(stringResource(R.string.medium), Color(0xFFFDE68A))
+                            HeatmapLegendChip(stringResource(R.string.heatmap_high_crunch), Color(0xFFFCA5A5))
+                        }
+                    }
+                }
 
-                            LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                items(dayEvents) { ev ->
-                                    Surface(
-                                        color = Color.White.copy(alpha = 0.85f),
-                                        shape = RoundedCornerShape(8.dp)
-                                    ) {
-                                        Column(modifier = Modifier.padding(6.dp)) {
-                                            Text(
-                                                text = ev.timeLabel,
-                                                fontSize = 10.sp,
-                                                fontWeight = FontWeight.Bold,
-                                                color = HearthWarmBronze
-                                            )
-                                            Text(
-                                                text = ev.title,
-                                                fontSize = 11.sp,
-                                                fontWeight = FontWeight.SemiBold,
-                                                maxLines = 2
-                                            )
-                                            Text(
-                                                text = "👤 ${ev.memberName}",
-                                                fontSize = 10.sp,
-                                                color = Color.Gray
-                                            )
-                                        }
-                                    }
-                                }
-                            }
+                Spacer(modifier = Modifier.height(16.dp))
+
+                if (isMobile) {
+                    LazyRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        items(days) { day ->
+                            HeatmapDayCard(day = day, modifier = Modifier.width(154.dp))
+                        }
+                    }
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        days.forEach { day ->
+                            HeatmapDayCard(day = day, modifier = Modifier.weight(1f))
                         }
                     }
                 }
@@ -891,54 +1162,49 @@ fun ScribbleWallCanvas(
 ) {
     var drawnPaths by remember { mutableStateOf(listOf<ScribblePathData>()) }
     var currentPath by remember { mutableStateOf<Path?>(null) }
+    var strokeVersion by remember { mutableIntStateOf(0) }
     var selectedColor by remember { mutableStateOf(Color(0xFF2563EB)) }
     var newPostItText by remember { mutableStateOf("") }
 
-    Row(
-        modifier = Modifier
-            .fillMaxSize()
-            .testTag("scribble_wall_widget"),
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        // Left Side: Drawing Whiteboard Canvas
+    @Composable
+    fun WhiteboardCard(modifier: Modifier) {
         Card(
-            modifier = Modifier
-                .weight(1.3f)
-                .fillMaxHeight(),
+            modifier = modifier,
             colors = CardDefaults.cardColors(containerColor = Color(0xFFFAFAFA)),
             shape = RoundedCornerShape(20.dp),
             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
         ) {
-            Column(modifier = Modifier.padding(16.dp)) {
+            Column(modifier = Modifier.padding(14.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "SCRIBBLE WALL WHITEBOARD",
+                            text = stringResource(R.string.scribble_header),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = HearthWarmBronze,
                             letterSpacing = 1.sp
                         )
                         Text(
-                            text = "Finger / Stylus Doodle Space",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
+                            text = stringResource(R.string.scribble_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF1F2937)
                         )
                     }
 
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         listOf(Color(0xFF2563EB), Color(0xFFDC2626), Color(0xFF16A34A), Color(0xFFD97706), Color.Black).forEach { c ->
                             Box(
                                 modifier = Modifier
-                                    .size(24.dp)
+                                    .size(22.dp)
                                     .background(c, CircleShape)
                                     .border(
                                         width = if (selectedColor == c) 3.dp else 0.dp,
-                                        color = if (selectedColor == c) Color.Yellow else Color.Transparent,
+                                        color = if (selectedColor == c) HearthWarmGold else Color.Transparent,
                                         shape = CircleShape
                                     )
                                     .clickable { selectedColor = c }
@@ -949,20 +1215,21 @@ fun ScribbleWallCanvas(
                                 drawnPaths = drawnPaths.dropLast(1)
                             }
                         }) {
-                            Icon(imageVector = Icons.Default.Undo, contentDescription = "Undo")
+                            Icon(imageVector = Icons.Default.Undo, contentDescription = stringResource(R.string.undo), tint = Color(0xFF374151))
                         }
                         IconButton(onClick = {
                             drawnPaths = emptyList()
                             currentPath = null
+                            strokeVersion++
                         }) {
-                            Icon(imageVector = Icons.Default.Refresh, contentDescription = "Clear Canvas")
+                            Icon(imageVector = Icons.Default.Refresh, contentDescription = stringResource(R.string.scribble_clear_canvas), tint = Color(0xFF374151))
                         }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
-                // Interactive Canvas
+                // Interactive Canvas with live stroke rendering via strokeVersion invalidation
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -975,49 +1242,53 @@ fun ScribbleWallCanvas(
                                 onDragStart = { offset ->
                                     val path = Path().apply { moveTo(offset.x, offset.y) }
                                     currentPath = path
+                                    strokeVersion++
                                 },
                                 onDrag = { change, _ ->
+                                    change.consume()
                                     currentPath?.lineTo(change.position.x, change.position.y)
+                                    strokeVersion++
                                 },
                                 onDragEnd = {
                                     currentPath?.let { p ->
                                         drawnPaths = drawnPaths + ScribblePathData(p, selectedColor)
                                     }
                                     currentPath = null
+                                    strokeVersion++
                                 }
                             )
                         }
                 ) {
                     Canvas(modifier = Modifier.fillMaxSize()) {
+                        // Observe strokeVersion so live drag segments render smoothly every frame
+                        @Suppress("UNUSED_VARIABLE")
+                        val renderTick = strokeVersion
+                        val strokeStyle = Stroke(width = 6f, cap = StrokeCap.Round, join = StrokeJoin.Round)
                         drawnPaths.forEach { data ->
-                            drawPath(
-                                path = data.path,
-                                color = data.color,
-                                style = Stroke(width = 6f)
-                            )
+                            drawPath(path = data.path, color = data.color, style = strokeStyle)
                         }
                         currentPath?.let { path ->
-                            drawPath(
-                                path = path,
-                                color = selectedColor,
-                                style = Stroke(width = 6f)
-                            )
+                            drawPath(path = path, color = selectedColor, style = strokeStyle)
                         }
                     }
 
                     if (drawnPaths.isEmpty() && currentPath == null) {
                         Text(
-                            text = "🎨 Touch or use stylus here to draw doodles & quick notes...",
+                            text = stringResource(R.string.scribble_canvas_hint),
                             color = Color.LightGray,
-                            fontSize = 14.sp,
-                            modifier = Modifier.align(Alignment.Center)
+                            fontSize = 13.sp,
+                            modifier = Modifier
+                                .align(Alignment.Center)
+                                .padding(horizontal = 16.dp)
                         )
                     }
 
                     if (drawnPaths.isNotEmpty()) {
+                        val kitchenAuthor = stringResource(R.string.kitchen_tablet_author)
+                        val canvasMemoDefault = stringResource(R.string.scribble_canvas_memo_default)
                         Button(
                             onClick = {
-                                onAddNote("Kitchen Tablet", "🎨 Handwritten Canvas Note", false)
+                                onAddNote(kitchenAuthor, canvasMemoDefault, false)
                                 drawnPaths = emptyList()
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = HearthWarmGold, contentColor = Color.Black),
@@ -1028,32 +1299,33 @@ fun ScribbleWallCanvas(
                         ) {
                             Icon(imageVector = Icons.Default.Save, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Pin Drawing as Memo", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.scribble_pin_drawing), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
             }
         }
+    }
 
-        // Right Side: Digital Post-it Notes Wall
+    @Composable
+    fun PostItWallCard(modifier: Modifier) {
+        val kitchenAuthor = stringResource(R.string.kitchen_tablet_author)
         Card(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight(),
+            modifier = modifier,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             shape = RoundedCornerShape(20.dp),
             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
         ) {
-            Column(modifier = Modifier.padding(16.dp)) {
+            Column(modifier = Modifier.padding(14.dp)) {
                 Text(
-                    text = "POST-IT MEMO WALL",
+                    text = stringResource(R.string.postit_header),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = HearthWarmBronze,
                     letterSpacing = 1.sp
                 )
                 Text(
-                    text = "Fridge Magnet Notes",
+                    text = stringResource(R.string.postit_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(bottom = 10.dp)
@@ -1063,24 +1335,25 @@ fun ScribbleWallCanvas(
                     OutlinedTextField(
                         value = newPostItText,
                         onValueChange = { newPostItText = it },
-                        placeholder = { Text("Pin a fridge note...") },
+                        placeholder = { Text(stringResource(R.string.postit_placeholder)) },
+                        singleLine = true,
                         modifier = Modifier.weight(1f)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Button(
                         onClick = {
                             if (newPostItText.isNotBlank()) {
-                                onAddNote("Kitchen Tablet", newPostItText, false)
+                                onAddNote(kitchenAuthor, newPostItText, false)
                                 newPostItText = ""
                             }
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = HearthWarmBronze)
                     ) {
-                        Text("Pin")
+                        Text(stringResource(R.string.btn_pin))
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -1108,9 +1381,9 @@ fun ScribbleWallCanvas(
                                     )
                                     IconButton(
                                         onClick = { onDeleteNote(note) },
-                                        modifier = Modifier.size(20.dp)
+                                        modifier = Modifier.size(24.dp)
                                     ) {
-                                        Icon(imageVector = Icons.Default.Close, contentDescription = "Remove", tint = Color.Gray)
+                                        Icon(imageVector = Icons.Default.Close, contentDescription = stringResource(R.string.delete), tint = Color.Gray)
                                     }
                                 }
                                 Text(
@@ -1127,16 +1400,47 @@ fun ScribbleWallCanvas(
             }
         }
     }
+
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            .testTag("scribble_wall_widget")
+    ) {
+        val isMobile = maxWidth < 600.dp
+        if (isMobile) {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                WhiteboardCard(modifier = Modifier.weight(1f).fillMaxWidth())
+                PostItWallCard(modifier = Modifier.weight(1f).fillMaxWidth())
+            }
+        } else {
+            Row(
+                modifier = Modifier.fillMaxSize(),
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                WhiteboardCard(modifier = Modifier.weight(1.3f).fillMaxHeight())
+                PostItWallCard(modifier = Modifier.weight(1f).fillMaxHeight())
+            }
+        }
+    }
 }
 
-// 4. RECIPE-TO-LIST INTEGRATION (Ad-free database of meals with 1-tap Add to Week)
+// 4. RECIPE-TO-LIST & SMART PANTRY MATCHER ("What Can We Cook?" — 100% offline)
 @Composable
 fun RecipeToWeekIntegration(
     recipes: List<Recipe>,
-    onToggleRecipeToWeek: (Recipe) -> Unit
+    groceries: List<GroceryItem> = emptyList(),
+    onToggleRecipeToWeek: (Recipe) -> Unit,
+    onAddMissingRecipeIngredients: (recipeTitle: String, missingIngredients: List<String>) -> Unit = { _, _ -> }
 ) {
-    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
-    val isMobile = configuration.screenWidthDp < 600
+    val rankedMatches = remember(recipes, groceries) {
+        RecipeMatcher.rankRecipes(recipes, groceries)
+    }
+    val onHandCount = remember(groceries) {
+        groceries.count { it.isCompleted || it.targetSection == "PURCHASED" }
+    }
 
     Card(
         modifier = Modifier
@@ -1146,74 +1450,82 @@ fun RecipeToWeekIntegration(
         shape = RoundedCornerShape(20.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
-        Column(modifier = Modifier.padding(if (isMobile) 12.dp else 20.dp)) {
-            if (isMobile) {
-                Column {
-                    Text(
-                        text = "RECIPE-TO-LIST INTEGRATION",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = HearthWarmBronze,
-                        letterSpacing = 1.sp
-                    )
-                    Text(
-                        text = "Built-in Ad-Free Family Meal Planner",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.ExtraBold
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "Tapping 'Add to Week' populates Groceries & TV Dinner Bell!",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = KinshipSageDark,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            } else {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val isMobile = maxWidth < 600.dp
+            Column(modifier = Modifier.padding(if (isMobile) 12.dp else 20.dp)) {
+                if (isMobile) {
                     Column {
                         Text(
-                            text = "RECIPE-TO-LIST INTEGRATION",
+                            text = stringResource(R.string.smart_pantry_label),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = HearthWarmBronze,
                             letterSpacing = 1.sp
                         )
                         Text(
-                            text = "Built-in Ad-Free Family Meal Planner",
-                            style = MaterialTheme.typography.titleLarge,
+                            text = stringResource(R.string.pantry_ranked_fmt, onHandCount),
+                            style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.ExtraBold
                         )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = stringResource(R.string.pantry_hint_mobile),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = KinshipSageDark,
+                            fontWeight = FontWeight.Bold
+                        )
                     }
-
-                    Text(
-                        text = "Tapping 'Add to Week' populates Groceries & TV Dinner Bell!",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = KinshipSageDark,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(if (isMobile) 10.dp else 16.dp))
-
-            LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(if (isMobile) 10.dp else 14.dp)
-            ) {
-                items(recipes, key = { it.id }) { recipe ->
-                    Card(
-                        colors = CardDefaults.cardColors(
-                            containerColor = if (recipe.isAddedToWeek) HearthAmberLight else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-                        ),
-                        shape = RoundedCornerShape(16.dp),
-                        modifier = Modifier.fillMaxWidth()
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        if (isMobile) {
-                            Column(modifier = Modifier.padding(14.dp)) {
+                        Column {
+                            Text(
+                                text = stringResource(R.string.smart_pantry_label),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = HearthWarmBronze,
+                                letterSpacing = 1.sp
+                            )
+                            Text(
+                                text = stringResource(R.string.pantry_ranked_fmt, onHandCount),
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                        }
+
+                        Text(
+                            text = stringResource(R.string.pantry_hint_tablet),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = KinshipSageDark,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(if (isMobile) 10.dp else 16.dp))
+
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(if (isMobile) 10.dp else 14.dp)
+                ) {
+                    items(rankedMatches, key = { it.recipe.id }) { match ->
+                        val recipe = match.recipe
+                        val matchBadgeColor = when {
+                            match.matchPercent >= 75 -> KinshipSageDark
+                            match.matchPercent >= 40 -> HearthWarmBronze
+                            else -> MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+
+                        Card(
+                            colors = CardDefaults.cardColors(
+                                containerColor = if (recipe.isAddedToWeek) HearthAmberLight else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                            ),
+                            shape = RoundedCornerShape(16.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(if (isMobile) 14.dp else 18.dp)) {
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
                                     modifier = Modifier.fillMaxWidth()
@@ -1221,24 +1533,24 @@ fun RecipeToWeekIntegration(
                                     Surface(
                                         color = HearthWarmBronze,
                                         shape = CircleShape,
-                                        modifier = Modifier.size(36.dp)
+                                        modifier = Modifier.size(if (isMobile) 36.dp else 44.dp)
                                     ) {
                                         Box(contentAlignment = Alignment.Center) {
                                             Icon(
                                                 imageVector = Icons.Default.RestaurantMenu,
                                                 contentDescription = null,
                                                 tint = Color.White,
-                                                modifier = Modifier.size(16.dp)
+                                                modifier = Modifier.size(if (isMobile) 16.dp else 20.dp)
                                             )
                                         }
                                     }
 
-                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Spacer(modifier = Modifier.width(12.dp))
 
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
                                             text = recipe.title,
-                                            style = MaterialTheme.typography.titleSmall,
+                                            style = if (isMobile) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = if (recipe.isAddedToWeek) Color(0xFF78350F) else MaterialTheme.colorScheme.onSurface
                                         )
@@ -1248,103 +1560,123 @@ fun RecipeToWeekIntegration(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
+
+                                    Surface(
+                                        color = matchBadgeColor.copy(alpha = 0.16f),
+                                        shape = RoundedCornerShape(999.dp)
+                                    ) {
+                                        Text(
+                                            text = if (match.matchPercent == 100) {
+                                                stringResource(R.string.ready_to_cook)
+                                            } else {
+                                                stringResource(R.string.match_percent_fmt, match.matchPercent)
+                                            },
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            color = matchBadgeColor,
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                        )
+                                    }
                                 }
 
-                                Spacer(modifier = Modifier.height(6.dp))
+                                Spacer(modifier = Modifier.height(8.dp))
 
-                                Text(
-                                    text = "Ingredients: ${recipe.ingredientsCSV}",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                                // Visual Have vs Missing Ingredient Chips
+                                LazyRow(
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    items(match.matchedIngredients) { ing ->
+                                        Surface(
+                                            color = KinshipSage.copy(alpha = 0.22f),
+                                            shape = RoundedCornerShape(8.dp)
+                                        ) {
+                                            Text(
+                                                text = "✓ $ing",
+                                                fontSize = 11.sp,
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = KinshipSageDark,
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                            )
+                                        }
+                                    }
+                                    items(match.missingIngredients) { ing ->
+                                        Surface(
+                                            color = HearthWarmBronze.copy(alpha = 0.14f),
+                                            shape = RoundedCornerShape(8.dp)
+                                        ) {
+                                            Text(
+                                                text = "+ $ing",
+                                                fontSize = 11.sp,
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = HearthWarmBronze,
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                            )
+                                        }
+                                    }
+                                }
 
                                 Spacer(modifier = Modifier.height(10.dp))
 
-                                Button(
-                                    onClick = { onToggleRecipeToWeek(recipe) },
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = if (recipe.isAddedToWeek) KinshipSageDark else HearthWarmBronze
-                                    ),
-                                    shape = RoundedCornerShape(10.dp),
-                                    modifier = Modifier.fillMaxWidth(),
-                                    contentPadding = PaddingValues(vertical = 8.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = if (recipe.isAddedToWeek) Icons.Default.Check else Icons.Default.Add,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        text = if (recipe.isAddedToWeek) "Added to Week" else "Add to Week",
-                                        fontSize = 12.sp
-                                    )
-                                }
-                            }
-                        } else {
-                            Row(
-                                modifier = Modifier.padding(18.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
                                 Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    Surface(
-                                        color = HearthWarmBronze,
-                                        shape = CircleShape,
-                                        modifier = Modifier.size(48.dp)
-                                    ) {
-                                        Box(contentAlignment = Alignment.Center) {
+                                    if (match.missingIngredients.isNotEmpty()) {
+                                        OutlinedButton(
+                                            onClick = {
+                                                onAddMissingRecipeIngredients(recipe.title, match.missingIngredients)
+                                            },
+                                            shape = RoundedCornerShape(10.dp),
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .testTag("add_missing_recipe_${recipe.id}")
+                                                .dpadFocusHighlight(),
+                                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+                                        ) {
                                             Icon(
-                                                imageVector = Icons.Default.RestaurantMenu,
+                                                imageVector = Icons.Default.AddShoppingCart,
                                                 contentDescription = null,
-                                                tint = Color.White
+                                                tint = HearthWarmBronze,
+                                                modifier = Modifier.size(16.dp)
+                                            )
+                                            Spacer(modifier = Modifier.width(6.dp))
+                                            Text(
+                                                text = stringResource(R.string.btn_add_missing_fmt, match.missingIngredients.size),
+                                                fontSize = 12.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = HearthWarmBronze
                                             )
                                         }
                                     }
 
-                                    Spacer(modifier = Modifier.width(16.dp))
-
-                                    Column {
-                                        Text(
-                                            text = recipe.title,
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            color = if (recipe.isAddedToWeek) Color(0xFF78350F) else MaterialTheme.colorScheme.onSurface
+                                    Button(
+                                        onClick = { onToggleRecipeToWeek(recipe) },
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = if (recipe.isAddedToWeek) KinshipSageDark else HearthWarmBronze
+                                        ),
+                                        shape = RoundedCornerShape(10.dp),
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .dpadFocusHighlight(),
+                                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = if (recipe.isAddedToWeek) Icons.Default.Check else Icons.Default.Add,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(16.dp)
                                         )
+                                        Spacer(modifier = Modifier.width(6.dp))
                                         Text(
-                                            text = "⏱️ ${recipe.prepTime} • ${recipe.mealType}",
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                        Spacer(modifier = Modifier.height(4.dp))
-                                        Text(
-                                            text = "Ingredients: ${recipe.ingredientsCSV}",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            text = if (recipe.isAddedToWeek) {
+                                                stringResource(R.string.btn_added_to_week)
+                                            } else {
+                                                stringResource(R.string.btn_add_to_week)
+                                            },
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.Bold
                                         )
                                     }
-                                }
-
-                                Spacer(modifier = Modifier.width(12.dp))
-
-                                Button(
-                                    onClick = { onToggleRecipeToWeek(recipe) },
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = if (recipe.isAddedToWeek) KinshipSageDark else HearthWarmBronze
-                                    ),
-                                    shape = RoundedCornerShape(12.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = if (recipe.isAddedToWeek) Icons.Default.Check else Icons.Default.Add,
-                                        contentDescription = null
-                                    )
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        text = if (recipe.isAddedToWeek) "Added to Week" else "Add to Week"
-                                    )
                                 }
                             }
                         }

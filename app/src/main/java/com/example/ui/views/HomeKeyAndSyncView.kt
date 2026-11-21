@@ -1,8 +1,12 @@
 package com.example.ui.views
 
-import androidx.compose.foundation.background
+import android.net.Uri
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,12 +18,20 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.ChildCare
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.FolderZip
+import androidx.compose.material.icons.filled.Key
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material.icons.filled.WifiTethering
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -27,10 +39,13 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -40,11 +55,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.FamilyMember
 import com.example.kid.KidSafeModeManager
 import com.example.sync.KinP2PSyncService
@@ -54,28 +74,62 @@ import com.example.ui.theme.HearthWarmGold
 import com.example.ui.theme.KinshipSage
 import com.example.ui.theme.KinshipSageDark
 import com.example.util.HapticFeedbackUtility
+import com.example.util.SmartEngagementManager
 import com.example.util.dpadFocusHighlight
 
 @Composable
 fun HomeKeyAndSyncView(
     members: List<FamilyMember>,
     isKidSafeMode: Boolean,
+    homeKey: String = "KIN-8829-HEARTH",
+    deviceId: String = "KINSHIP-HUB",
+    hasPendingEncryptedRestore: Boolean = false,
     onToggleKidSafeMode: () -> Unit,
     p2pService: KinP2PSyncService? = null,
-    kidSafeManager: KidSafeModeManager? = null
+    kidSafeManager: KidSafeModeManager? = null,
+    smartEngagementManager: SmartEngagementManager? = null,
+    onUpdateHomeKey: (String) -> Unit = {},
+    onGenerateNewHomeKey: () -> Unit = {},
+    onExportBackup: (Uri, String?) -> Unit = { _, _ -> },
+    onImportBackup: (Uri) -> Unit = {},
+    onDecryptPendingBackup: (String) -> Unit = {},
+    onCancelPendingBackup: () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val clipboardManager = LocalClipboardManager.current
     val haptic = remember { HapticFeedbackUtility(context) }
-    var homeKey by remember { mutableStateOf("KIN-8829-HEARTH") }
-    var deviceId by remember { mutableStateOf("TABLET-KITCHEN-8829") }
+    val engagementManager = remember(context, smartEngagementManager) {
+        smartEngagementManager ?: SmartEngagementManager(context)
+    }
+
+    var showPairHomeKeyDialog by remember { mutableStateOf(false) }
+    var showEncryptPinDialog by remember { mutableStateOf(false) }
+    var pendingExportPin by remember { mutableStateOf<String?>(null) }
+
+    val exportBackupLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri != null) {
+            onExportBackup(uri, pendingExportPin)
+        }
+        pendingExportPin = null
+    }
+
+    val importBackupLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            onImportBackup(uri)
+        }
+    }
 
     val syncState = p2pService?.syncState?.collectAsState()?.value
 
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
             .testTag("privacy_sync_view"),
+        contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         // Privacy Banner
@@ -100,13 +154,13 @@ fun HomeKeyAndSyncView(
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
-                            text = "PRIVACY-FIRST LIVING INFRASTRUCTURE",
+                            text = stringResource(R.string.privacy_banner_title),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = KinshipSageDark
                         )
                         Text(
-                            text = "Zero corporate tracking, no user ads, direct local Kin-Sync.",
+                            text = stringResource(R.string.privacy_banner_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -115,13 +169,79 @@ fun HomeKeyAndSyncView(
             }
         }
 
-        // 1. Unique QR Code Representing Home Key & Local Device ID
+        // 1. Unique QR Code Representing Home Key & Dynamic Pairing Controls
         item {
-            HomeKeyQrCodeCard(
-                homeKey = homeKey,
-                deviceId = deviceId,
-                modifier = Modifier.fillMaxWidth()
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                HomeKeyQrCodeCard(
+                    homeKey = homeKey,
+                    deviceId = deviceId,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = {
+                            clipboardManager.setText(AnnotatedString(homeKey))
+                            haptic.playTaskUpdatedHaptic()
+                            Toast.makeText(context, "Copied Home Key: $homeKey", Toast.LENGTH_SHORT).show()
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .testTag("copy_home_key_button")
+                            .dpadFocusHighlight()
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.ContentCopy,
+                            contentDescription = "Copy Home Key",
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(stringResource(R.string.btn_copy), fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                    }
+
+                    Button(
+                        onClick = { showPairHomeKeyDialog = true },
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = HearthWarmBronze),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .testTag("pair_home_key_button")
+                            .dpadFocusHighlight()
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Key,
+                            contentDescription = stringResource(R.string.btn_pair_key),
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(stringResource(R.string.btn_pair_key), fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                    }
+
+                    OutlinedButton(
+                        onClick = onGenerateNewHomeKey,
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .testTag("rotate_home_key_button")
+                            .dpadFocusHighlight()
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Autorenew,
+                            contentDescription = stringResource(R.string.btn_rotate),
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(stringResource(R.string.btn_rotate), fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                    }
+                }
+            }
         }
 
         // 2. Peer-to-Peer Kin-Sync Status over Local Network
@@ -147,14 +267,14 @@ fun HomeKeyAndSyncView(
                             Spacer(modifier = Modifier.width(8.dp))
                             Column {
                                 Text(
-                                    text = "PEER-TO-PEER KIN-SYNC",
+                                    text = stringResource(R.string.p2p_label),
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = KinshipSageDark,
                                     letterSpacing = 1.sp
                                 )
                                 Text(
-                                    text = "Socket & UDP Local Wi-Fi Mesh",
+                                    text = stringResource(R.string.p2p_title),
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -163,7 +283,11 @@ fun HomeKeyAndSyncView(
 
                         Badge(containerColor = KinshipSage) {
                             Text(
-                                text = if (syncState?.isServerRunning == true) "P2P ACTIVE" else "P2P READY",
+                                text = if (syncState?.isServerRunning == true) {
+                                    stringResource(R.string.p2p_active)
+                                } else {
+                                    stringResource(R.string.p2p_ready)
+                                },
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -173,7 +297,7 @@ fun HomeKeyAndSyncView(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
-                        text = syncState?.syncStatusMessage ?: "Local P2P socket listening on port 8829",
+                        text = syncState?.syncStatusMessage ?: stringResource(R.string.p2p_listening_default),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -182,15 +306,30 @@ fun HomeKeyAndSyncView(
 
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         P2PDeviceStatusRow(
-                            name = "Kitchen Command Hub",
-                            type = "Primary Tablet",
-                            status = "Listening on Socket 8829"
+                            name = stringResource(R.string.this_household_hub),
+                            type = stringResource(R.string.local_listener),
+                            status = if (syncState?.isServerRunning == true) {
+                                stringResource(R.string.listening_port_8829)
+                            } else {
+                                stringResource(R.string.starting_socket)
+                            }
                         )
-                        P2PDeviceStatusRow(
-                            name = "Pocket Pulse Mobile (Maya)",
-                            type = "Connected Peer",
-                            status = "Last synced ${syncState?.lastSyncedAt ?: "1m ago"}"
-                        )
+                        val peers = syncState?.activePeers.orEmpty()
+                        if (peers.isEmpty()) {
+                            P2PDeviceStatusRow(
+                                name = stringResource(R.string.scanning_lan),
+                                type = stringResource(R.string.udp_beacon_8830),
+                                status = stringResource(R.string.open_kinship_another)
+                            )
+                        } else {
+                            peers.forEach { peerId ->
+                                P2PDeviceStatusRow(
+                                    name = peerId,
+                                    type = stringResource(R.string.verified_lan_peer),
+                                    status = stringResource(R.string.synced_at_fmt, syncState?.lastSyncedAt ?: "—")
+                                )
+                            }
+                        }
                     }
 
                     Spacer(modifier = Modifier.height(14.dp))
@@ -209,10 +348,126 @@ fun HomeKeyAndSyncView(
                         Icon(imageVector = Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "TRIGGER P2P NETWORK SYNC PULSE",
+                            text = stringResource(R.string.btn_trigger_p2p_sync),
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp
                         )
+                    }
+                }
+            }
+        }
+
+        // 2b. Keyless Local Backup & Restore (Zero Cloud / Zero API Keys)
+        item {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                shape = RoundedCornerShape(20.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(20.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.FolderZip,
+                            contentDescription = null,
+                            tint = HearthWarmBronze
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.local_backup_label),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = HearthWarmBronze,
+                                letterSpacing = 1.sp
+                            )
+                            Text(
+                                text = stringResource(R.string.local_backup_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Text(
+                        text = stringResource(R.string.local_backup_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    Button(
+                        onClick = { showEncryptPinDialog = true },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                            .testTag("export_encrypted_backup_button")
+                            .dpadFocusHighlight(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = HearthWarmBronze)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Lock,
+                            contentDescription = stringResource(R.string.btn_export_encrypted),
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(text = stringResource(R.string.btn_export_encrypted), fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = {
+                                pendingExportPin = null
+                                exportBackupLauncher.launch("kinship_household_backup.json")
+                            },
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                                .testTag("export_backup_button")
+                                .dpadFocusHighlight(),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Upload,
+                                contentDescription = stringResource(R.string.btn_plain_json),
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(text = stringResource(R.string.btn_plain_json), fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1)
+                        }
+
+                        Button(
+                            onClick = {
+                                importBackupLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+                            },
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                                .testTag("import_backup_button")
+                                .dpadFocusHighlight(),
+                            shape = RoundedCornerShape(12.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = KinshipSageDark)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Download,
+                                contentDescription = stringResource(R.string.btn_restore_file),
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(text = stringResource(R.string.btn_restore_file), fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1)
+                        }
                     }
                 }
             }
@@ -222,7 +477,11 @@ fun HomeKeyAndSyncView(
         item {
             Card(
                 colors = CardDefaults.cardColors(
-                    containerColor = if (isKidSafeMode) Color(0xFFFEF3C7) else MaterialTheme.colorScheme.surface
+                    containerColor = if (isKidSafeMode) {
+                        MaterialTheme.colorScheme.secondaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.surface
+                    }
                 ),
                 shape = RoundedCornerShape(20.dp),
                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
@@ -238,30 +497,35 @@ fun HomeKeyAndSyncView(
                             Icon(
                                 imageVector = Icons.Default.ChildCare,
                                 contentDescription = null,
-                                tint = HearthWarmBronze
+                                tint = if (isKidSafeMode) MaterialTheme.colorScheme.onSecondaryContainer else HearthWarmBronze
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "KID-SAFE MODE MANAGER",
+                                text = stringResource(R.string.kid_safe_manager_title),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = if (isKidSafeMode) Color(0xFF78350F) else MaterialTheme.colorScheme.onSurface
+                                color = if (isKidSafeMode) {
+                                    MaterialTheme.colorScheme.onSecondaryContainer
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface
+                                }
                             )
                         }
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Hides admin panels, external links, and recipe settings. Displays assigned chores and a prominent 'Call Parents' button.",
+                            text = stringResource(R.string.kid_safe_manager_desc),
                             style = MaterialTheme.typography.bodySmall,
-                            color = if (isKidSafeMode) Color(0xFF92400E) else MaterialTheme.colorScheme.onSurfaceVariant
+                            color = if (isKidSafeMode) {
+                                MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f)
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            }
                         )
                     }
 
                     Switch(
                         checked = isKidSafeMode,
-                        onCheckedChange = {
-                            onToggleKidSafeMode()
-                            kidSafeManager?.toggleKidSafeMode(!isKidSafeMode)
-                        },
+                        onCheckedChange = { onToggleKidSafeMode() },
                         colors = SwitchDefaults.colors(
                             checkedThumbColor = HearthWarmGold,
                             checkedTrackColor = HearthWarmBronze
@@ -287,14 +551,14 @@ fun HomeKeyAndSyncView(
                         .padding(20.dp)
                 ) {
                     Text(
-                        text = "COMMUNITY & FAMILY SHARING",
+                        text = stringResource(R.string.community_title),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Loved using Kinship? Share it with other households or rate us on Google Play.",
+                        text = stringResource(R.string.community_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -304,50 +568,180 @@ fun HomeKeyAndSyncView(
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Button(
-                            onClick = {
-                                val manager = com.example.util.SmartEngagementManager(context)
-                                manager.launchAppShare()
-                            },
+                            onClick = { engagementManager.launchAppShare() },
                             modifier = Modifier
                                 .weight(1f)
-                                .height(44.dp)
+                                .height(48.dp)
+                                .testTag("share_app_button")
                                 .dpadFocusHighlight(),
                             shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = KinshipSageDark)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Share,
-                                contentDescription = null,
+                                contentDescription = stringResource(R.string.share_app),
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(text = "Share App", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                            Text(text = stringResource(R.string.share_app), fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1)
                         }
 
                         Button(
-                            onClick = {
-                                val manager = com.example.util.SmartEngagementManager(context)
-                                manager.launchPlayStoreRating()
-                            },
+                            onClick = { engagementManager.launchPlayStoreRating() },
                             modifier = Modifier
                                 .weight(1f)
-                                .height(44.dp)
+                                .height(48.dp)
+                                .testTag("rate_app_button")
                                 .dpadFocusHighlight(),
                             shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = HearthWarmBronze)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Star,
-                                contentDescription = null,
+                                contentDescription = stringResource(R.string.rate_app),
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(text = "Rate App", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                            Text(text = stringResource(R.string.rate_app), fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1)
                         }
                     }
                 }
             }
         }
+    }
+
+    // Dialog: Enter or Pair Household Home Key
+    if (showPairHomeKeyDialog) {
+        var keyDraft by remember(homeKey) { mutableStateOf(homeKey) }
+        AlertDialog(
+            onDismissRequest = { showPairHomeKeyDialog = false },
+            title = { Text(stringResource(R.string.pair_key_dialog_title), fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = stringResource(R.string.pair_key_dialog_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    OutlinedTextField(
+                        value = keyDraft,
+                        onValueChange = { keyDraft = it.uppercase() },
+                        label = { Text(stringResource(R.string.pair_key_input_label)) },
+                        singleLine = true,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("pair_home_key_input")
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        onUpdateHomeKey(keyDraft)
+                        showPairHomeKeyDialog = false
+                    },
+                    enabled = keyDraft.trim().length >= 4,
+                    colors = ButtonDefaults.buttonColors(containerColor = HearthWarmBronze)
+                ) {
+                    Text(stringResource(R.string.btn_pair_device), color = Color.White, fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showPairHomeKeyDialog = false }) { Text(stringResource(R.string.btn_cancel)) }
+            }
+        )
+    }
+
+    // Dialog: Set Household PIN for AES-256-GCM Encrypted Export
+    if (showEncryptPinDialog) {
+        var pinDraft by remember { mutableStateOf("") }
+        var confirmPinDraft by remember { mutableStateOf("") }
+        val isPinValid = pinDraft.length >= 4 && pinDraft == confirmPinDraft
+        AlertDialog(
+            onDismissRequest = { showEncryptPinDialog = false },
+            title = { Text(stringResource(R.string.encrypt_dialog_title), fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        text = stringResource(R.string.encrypt_dialog_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    OutlinedTextField(
+                        value = pinDraft,
+                        onValueChange = { pinDraft = it },
+                        label = { Text(stringResource(R.string.pin_input_label)) },
+                        visualTransformation = PasswordVisualTransformation(),
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = confirmPinDraft,
+                        onValueChange = { confirmPinDraft = it },
+                        label = { Text(stringResource(R.string.confirm_pin_label)) },
+                        visualTransformation = PasswordVisualTransformation(),
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        pendingExportPin = pinDraft
+                        showEncryptPinDialog = false
+                        exportBackupLauncher.launch("kinship_encrypted_backup.json")
+                    },
+                    enabled = isPinValid,
+                    colors = ButtonDefaults.buttonColors(containerColor = HearthWarmBronze)
+                ) {
+                    Text(stringResource(R.string.btn_choose_save_location), color = Color.White, fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showEncryptPinDialog = false }) { Text(stringResource(R.string.btn_cancel)) }
+            }
+        )
+    }
+
+    // Dialog: Unlock Encrypted Backup with Household PIN
+    if (hasPendingEncryptedRestore) {
+        var unlockPin by remember { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = onCancelPendingBackup,
+            title = { Text(stringResource(R.string.unlock_dialog_title), fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = stringResource(R.string.unlock_dialog_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    OutlinedTextField(
+                        value = unlockPin,
+                        onValueChange = { unlockPin = it },
+                        label = { Text(stringResource(R.string.pin_input_label)) },
+                        visualTransformation = PasswordVisualTransformation(),
+                        singleLine = true,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("unlock_backup_pin_input")
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = { onDecryptPendingBackup(unlockPin) },
+                    enabled = unlockPin.isNotBlank(),
+                    colors = ButtonDefaults.buttonColors(containerColor = KinshipSageDark)
+                ) {
+                    Text(stringResource(R.string.btn_decrypt_restore), color = Color.White, fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = onCancelPendingBackup) { Text(stringResource(R.string.btn_cancel)) }
+            }
+        )
     }
 }
 

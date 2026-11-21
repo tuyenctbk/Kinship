@@ -2,17 +2,41 @@ package com.example
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.animation.*
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.ui.*
 import com.example.ui.components.DinnerBellOverlay
+import com.example.ui.components.KinshipSplashOverlay
 import com.example.ui.components.TopExperienceBar
 import com.example.ui.theme.KinshipTheme
 import com.example.ui.views.*
@@ -53,9 +77,13 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
     val currentMode by viewModel.experienceMode.collectAsStateWithLifecycle()
     val timeOfDay by viewModel.timeOfDay.collectAsStateWithLifecycle()
     val isDinnerBellActive by viewModel.isDinnerBellActive.collectAsStateWithLifecycle()
+    val dinnerBellSender by viewModel.dinnerBellSender.collectAsStateWithLifecycle()
     val isKidSafeMode by viewModel.isKidSafeMode.collectAsStateWithLifecycle()
     val activeToastNotification by viewModel.activeToastNotification.collectAsStateWithLifecycle()
+    val snackbarMessage by viewModel.snackbarMessage.collectAsStateWithLifecycle()
 
+    val taskCategories by viewModel.taskCategories.collectAsStateWithLifecycle()
+    val selectedCategoryFilterId by viewModel.selectedCategoryFilterId.collectAsStateWithLifecycle()
     val groceries by viewModel.groceries.collectAsStateWithLifecycle()
     val chores by viewModel.chores.collectAsStateWithLifecycle()
     val events by viewModel.events.collectAsStateWithLifecycle()
@@ -63,18 +91,34 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
     val recipes by viewModel.recipes.collectAsStateWithLifecycle()
     val members by viewModel.members.collectAsStateWithLifecycle()
     val smartPrompt by viewModel.smartPrompt.collectAsStateWithLifecycle()
+    val homeKey by viewModel.homeKey.collectAsStateWithLifecycle()
+    val rewardGoalTitle by viewModel.rewardGoalTitle.collectAsStateWithLifecycle()
+    val rewardGoalPoints by viewModel.rewardGoalPoints.collectAsStateWithLifecycle()
+    val pendingEncryptedBackupRaw by viewModel.pendingEncryptedBackupRaw.collectAsStateWithLifecycle()
 
     var showTvVoiceDialog by remember { mutableStateOf(false) }
+    var showSplash by rememberSaveable { mutableStateOf(true) }
     val snackbarHostState = remember { SnackbarHostState() }
 
-    LaunchedEffect(activeToastNotification) {
-        activeToastNotification?.let { msg ->
+    // Predictable Android Back button handling for overlays and secondary modes
+    BackHandler(enabled = showTvVoiceDialog) {
+        showTvVoiceDialog = false
+    }
+    BackHandler(enabled = isDinnerBellActive) {
+        viewModel.dismissDinnerBell()
+    }
+    BackHandler(enabled = currentMode != ExperienceMode.POCKET_PULSE) {
+        viewModel.setExperienceMode(ExperienceMode.POCKET_PULSE)
+    }
+
+    LaunchedEffect(snackbarMessage?.id) {
+        snackbarMessage?.let { msg ->
             val result = snackbarHostState.showSnackbar(
-                message = msg,
-                actionLabel = "Undo",
+                message = msg.text,
+                actionLabel = if (msg.canUndo) context.getString(R.string.undo) else null,
                 duration = SnackbarDuration.Short
             )
-            if (result == SnackbarResult.ActionPerformed) {
+            if (result == SnackbarResult.ActionPerformed && msg.canUndo) {
                 viewModel.performUndo()
             }
             viewModel.clearToast()
@@ -85,33 +129,39 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
         LocalIsTvDevice provides isTvDevice,
         LocalTvScaleFactor provides tvScaleFactor
     ) {
-        Scaffold(
-            modifier = Modifier.fillMaxSize(),
-            topBar = {
-                TopExperienceBar(
-                    currentMode = currentMode,
-                    onModeSelect = { viewModel.setExperienceMode(it) },
-                    timeOfDay = timeOfDay,
-                    onTimeOfDayChange = { viewModel.setTimeOfDay(it) },
-                    appThemeMode = appThemeMode,
-                    onSetThemeMode = { viewModel.setAppThemeMode(it) },
-                    isKidSafeMode = isKidSafeMode,
-                    onToggleKidSafe = { viewModel.toggleKidSafeMode() },
-                    onTriggerDinnerBell = { viewModel.triggerDinnerBell() },
-                    onQuickVoiceNote = { showTvVoiceDialog = true }
-                )
-            },
-            snackbarHost = { SnackbarHost(snackbarHostState) }
-        ) { innerPadding ->
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-            ) {
-                AnimatedContent(
-                    targetState = currentMode,
-                    label = "experienceModeTransition"
-                ) { mode ->
+        Box(modifier = Modifier.fillMaxSize()) {
+            Scaffold(
+                modifier = Modifier.fillMaxSize(),
+                topBar = {
+                    TopExperienceBar(
+                        currentMode = currentMode,
+                        onModeSelect = { viewModel.setExperienceMode(it) },
+                        timeOfDay = timeOfDay,
+                        onTimeOfDayChange = { viewModel.setTimeOfDay(it) },
+                        appThemeMode = appThemeMode,
+                        onSetThemeMode = { viewModel.setAppThemeMode(it) },
+                        isKidSafeMode = isKidSafeMode,
+                        onToggleKidSafe = { viewModel.toggleKidSafeMode() },
+                        onTriggerDinnerBell = { viewModel.triggerDinnerBell() },
+                        onQuickVoiceNote = { showTvVoiceDialog = true }
+                    )
+                },
+                snackbarHost = { SnackbarHost(snackbarHostState) }
+            ) { innerPadding ->
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding)
+                ) {
+                    AnimatedContent(
+                        targetState = currentMode,
+                        transitionSpec = {
+                            (fadeIn(animationSpec = tween(220)) +
+                                scaleIn(initialScale = 0.985f, animationSpec = tween(220)))
+                                .togetherWith(fadeOut(animationSpec = tween(150)))
+                        },
+                        label = "experienceModeTransition"
+                    ) { mode ->
                     when (mode) {
                         ExperienceMode.POCKET_PULSE -> {
                             PocketPulseView(
@@ -121,7 +171,31 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
                                 recipes = recipes,
                                 members = members,
                                 chores = chores,
+                                taskCategories = taskCategories,
+                                selectedCategoryFilterId = selectedCategoryFilterId,
                                 isKidSafeMode = isKidSafeMode,
+                                rewardGoalTitle = rewardGoalTitle,
+                                rewardGoalPoints = rewardGoalPoints,
+                                onSelectCategoryFilter = { viewModel.setSelectedCategoryFilter(it) },
+                                onAddTaskCategory = { name, colorHex, iconName ->
+                                    viewModel.addTaskCategory(name, colorHex, iconName)
+                                },
+                                onAddChore = { title, assignedTo, priority, categoryId, recurrence, rotateAssignee ->
+                                    viewModel.addChore(
+                                        title = title,
+                                        assignedTo = assignedTo,
+                                        priority = priority,
+                                        categoryId = categoryId,
+                                        recurrence = recurrence,
+                                        rotateAssignee = rotateAssignee
+                                    )
+                                },
+                                onAssignChoreCategory = { chore, categoryId ->
+                                    viewModel.assignChoreCategory(chore, categoryId)
+                                },
+                                onCommitSmartCapture = { result -> viewModel.commitSmartCapture(result) },
+                                onUpdateRewardGoal = { title, pts -> viewModel.updateRewardGoal(title, pts) },
+                                onRotateRecurring = { viewModel.rotateRecurringTasksNow() },
                                 onAddGrocery = { viewModel.addGrocery(it) },
                                 onToggleGrocery = { viewModel.toggleGrocery(it) },
                                 onClearCompletedGroceries = { viewModel.clearCompletedGroceries() },
@@ -143,24 +217,46 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
                             KitchenCommandView(
                                 groceries = groceries,
                                 chores = chores,
+                                taskCategories = taskCategories,
+                                selectedCategoryFilterId = selectedCategoryFilterId,
                                 events = events,
                                 notes = notes,
                                 recipes = recipes,
                                 members = members,
                                 choreSortByPriority = choreSortByPriority,
                                 onToggleChoreSortByPriority = { viewModel.toggleChoreSortByPriority() },
+                                onSelectCategoryFilter = { viewModel.setSelectedCategoryFilter(it) },
+                                onAddTaskCategory = { name, colorHex, iconName ->
+                                    viewModel.addTaskCategory(name, colorHex, iconName)
+                                },
+                                onAssignChoreCategory = { chore, categoryId ->
+                                    viewModel.assignChoreCategory(chore, categoryId)
+                                },
+                                onRotateRecurring = { viewModel.rotateRecurringTasksNow() },
                                 onAddGrocery = { viewModel.addGrocery(it) },
                                 onToggleGrocery = { viewModel.toggleGrocery(it) },
                                 onDeleteGrocery = { viewModel.deleteGrocery(it) },
                                 onClearCompletedGroceries = { viewModel.clearCompletedGroceries() },
-                                onAddChore = { title, assignedTo, priority -> viewModel.addChore(title, assignedTo, priority = priority) },
+                                onAddChore = { title, assignedTo, priority, categoryId, recurrence, rotateAssignee ->
+                                    viewModel.addChore(
+                                        title = title,
+                                        assignedTo = assignedTo,
+                                        priority = priority,
+                                        categoryId = categoryId,
+                                        recurrence = recurrence,
+                                        rotateAssignee = rotateAssignee
+                                    )
+                                },
                                 onToggleChore = { viewModel.toggleChore(it) },
                                 onDeleteChore = { viewModel.deleteChore(it) },
                                 onAddScribbleNote = { author, text, isEmergency ->
                                     viewModel.blastNote(author, text, isEmergency = isEmergency)
                                 },
                                 onDeleteScribbleNote = { viewModel.deleteNote(it) },
-                                onToggleRecipeToWeek = { viewModel.toggleRecipeToWeek(it) }
+                                onToggleRecipeToWeek = { viewModel.toggleRecipeToWeek(it) },
+                                onAddMissingRecipeIngredients = { recipeTitle, missing ->
+                                    viewModel.addMissingRecipeIngredients(recipeTitle, missing)
+                                }
                             )
                         }
 
@@ -183,20 +279,23 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
                                 HomeKeyAndSyncView(
                                     members = members,
                                     isKidSafeMode = isKidSafeMode,
+                                    homeKey = homeKey,
+                                    deviceId = viewModel.deviceId,
+                                    hasPendingEncryptedRestore = pendingEncryptedBackupRaw != null,
                                     onToggleKidSafeMode = { viewModel.toggleKidSafeMode() },
                                     p2pService = viewModel.p2pSyncService,
-                                    kidSafeManager = viewModel.kidSafeManager
+                                    kidSafeManager = viewModel.kidSafeManager,
+                                    smartEngagementManager = viewModel.smartEngagementManager,
+                                    onUpdateHomeKey = { viewModel.updateHomeKey(it) },
+                                    onGenerateNewHomeKey = { viewModel.generateNewHomeKey() },
+                                    onExportBackup = { uri, pin -> viewModel.exportHouseholdBackup(uri, pin) },
+                                    onImportBackup = { uri -> viewModel.importHouseholdBackup(uri) },
+                                    onDecryptPendingBackup = { pin -> viewModel.decryptAndRestorePendingBackup(pin) },
+                                    onCancelPendingBackup = { viewModel.cancelPendingEncryptedRestore() }
                                 )
                             }
                         }
                     }
-                }
-
-                // Dinner Bell Full-Screen Overlay
-                if (isDinnerBellActive) {
-                    DinnerBellOverlay(
-                        onDismiss = { viewModel.dismissDinnerBell() }
-                    )
                 }
 
                 // Quick Voice Note Broadcast Dialog (Triggered via Android TV / Voice Ready Indicator)
@@ -220,6 +319,28 @@ fun KinshipAppScreen(viewModel: KinshipViewModel) {
                     )
                 }
             }
+        }
+
+            // Full-Screen Animated Dinner Bell Overlay (covers TopBar + content edge-to-edge)
+            AnimatedVisibility(
+                visible = isDinnerBellActive,
+                enter = fadeIn(tween(220)) + scaleIn(
+                    initialScale = 0.94f,
+                    animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy)
+                ),
+                exit = fadeOut(tween(180)) + scaleOut(targetScale = 0.96f, animationSpec = tween(180))
+            ) {
+                DinnerBellOverlay(
+                    senderName = dinnerBellSender,
+                    onDismiss = { viewModel.dismissDinnerBell() }
+                )
+            }
+
+            // Branded Edge-to-Edge Splash Reveal (fast ~900ms, tap anywhere to skip)
+            KinshipSplashOverlay(
+                visible = showSplash,
+                onFinish = { showSplash = false }
+            )
         }
     }
 }

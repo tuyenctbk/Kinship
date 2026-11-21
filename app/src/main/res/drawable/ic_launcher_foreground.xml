@@ -1,55 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    
-    <!-- Outer Home Infrastructure Roof Outline -->
-    <path
-        android:pathData="M 28,52 L 54,28 L 80,52"
-        android:strokeColor="#94A3B8"
-        android:strokeWidth="4"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
-    
-    <path
-        android:pathData="M 34,52 L 34,80 L 74,80 L 74,52"
-        android:strokeColor="#64748B"
-        android:strokeWidth="3"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
-
-    <!-- Living Infrastructure Node Connections -->
-    <path
-        android:pathData="M 54,28 L 54,60 M 34,56 L 54,60 M 74,56 L 54,60"
-        android:strokeColor="#38BDF8"
-        android:strokeWidth="2.5"
-        android:strokeLineCap="round" />
-
-    <!-- Pulse Radiating Ring around Central Hearth -->
-    <path
-        android:pathData="M 54,48 A 12,12 0 1 0 54,72 A 12,12 0 1 0 54,48"
-        android:strokeColor="#F59E0B"
-        android:strokeWidth="1.5"
-        android:strokeAlpha="0.6" />
-
-    <!-- Central Hearth Node (Glow Amber) -->
-    <path
-        android:fillColor="#F59E0B"
-        android:pathData="M 54,54 A 6,6 0 1 0 54,66 A 6,6 0 1 0 54,54" />
-
-    <!-- Family Member Satellite Nodes -->
-    <path
-        android:fillColor="#34D399"
-        android:pathData="M 54,25 A 3.5,3.5 0 1 0 54,32 A 3.5,3.5 0 1 0 54,25" />
-
-    <path
-        android:fillColor="#60A5FA"
-        android:pathData="M 31,53 A 3.5,3.5 0 1 0 31,60 A 3.5,3.5 0 1 0 31,53" />
-
-    <path
-        android:fillColor="#F472B6"
-        android:pathData="M 71,53 A 3.5,3.5 0 1 0 71,60 A 3.5,3.5 0 1 0 71,53" />
-
-</vector>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="66dp"
+        android:height="66dp"
+        android:drawable="@drawable/img_kinship_app_icon_1795237824649"
+        android:gravity="center" />
+</layer-list>

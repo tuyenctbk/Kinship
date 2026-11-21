@@ -7,6 +7,7 @@ import androidx.room.RoomDatabase
 
 @Database(
     entities = [
+        TaskCategory::class,
         GroceryItem::class,
         ChoreItem::class,
         FamilyEvent::class,
@@ -14,10 +15,11 @@ import androidx.room.RoomDatabase
         Recipe::class,
         FamilyMember::class
     ],
-    version = 4,
+    version = 6,
     exportSchema = false
 )
 abstract class KinshipDatabase : RoomDatabase() {
+    abstract fun taskCategoryDao(): TaskCategoryDao
     abstract fun groceryDao(): GroceryDao
     abstract fun choreDao(): ChoreDao
     abstract fun familyEventDao(): FamilyEventDao

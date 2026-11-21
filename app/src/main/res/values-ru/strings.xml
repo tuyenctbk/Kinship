@@ -1,19 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brand & Splash -->
     <string name="app_name">Kinship</string>
-    <string name="app_title">РОДСТВО</string>
-    <string name="kitchen_command">Центр Управления</string>
-    <string name="pocket_pulse">Карманный Пульс</string>
-    <string name="ambient_mural">Мурал Атмосферы</string>
-    <string name="scribble_board">Доска Заметок</string>
-    <string name="grocery_radar">Радар Покупок</string>
-    <string name="chore_ledger">Книга Задач</string>
-    <string name="kid_safe">Детский Режим</string>
-    <string name="dinner_bell">Обеденный Звонок</string>
+    <string name="app_title">KINSHIP</string>
+    <string name="splash_tagline">ПРИВАТНЫЙ СЕМЕЙНЫЙ ХАБ</string>
+    <string name="splash_tap_hint">Нажмите в любом месте, чтобы войти</string>
+
+    <!-- Top Experience Bar & Navigation -->
+    <string name="kitchen_command">Кухонный центр</string>
+    <string name="pocket_pulse">Карманный пульс</string>
+    <string name="ambient_mural">Семейное панно</string>
+    <string name="scribble_board">Доска заметок</string>
+    <string name="grocery_radar">Радар покупок</string>
+    <string name="chore_ledger">Журнал дел</string>
+    <string name="kid_safe">Детский режим</string>
+    <string name="dinner_bell">Звонок к ужину</string>
+    <string name="privacy_sync">Приватность и синхр.</string>
+    <string name="kin_sync_active">Kin-Sync активен</string>
+    <string name="kin_sync_subtitle_tv">Режим Android TV • Без рекламы • Приватно</string>
+    <string name="kin_sync_subtitle_desktop">Kin-Sync активен • Без рекламы • Приватно</string>
+    <string name="voice_short">Голос</string>
+    <string name="voice_ready">Голос готов</string>
+    <string name="tab_pulse_short">Пульс</string>
+    <string name="tab_kitchen_short">Кухня</string>
+    <string name="tab_mural_short">Панно</string>
+    <string name="tab_sync_short">Синхр.</string>
+    <string name="tab_recipes">Рецепты</string>
+    <string name="time_label">Время:</string>
+    <string name="time_morning">Утро</string>
+    <string name="time_afternoon">День</string>
+    <string name="time_evening">Вечер</string>
+    <string name="on_suffix">ВКЛ</string>
+
+    <!-- Common Actions & Labels -->
     <string name="search">Поиск</string>
-    <string name="undo">Отмена</string>
-    <string name="record">Записать</string>
-    <string name="broadcast">Передать на кухню</string>
-    <string name="clear_done">Очистить готовое</string>
+    <string name="undo">Отменить</string>
+    <string name="record">Запись</string>
+    <string name="broadcast">Отправить на кухню</string>
+    <string name="clear_done">Очистить готовые</string>
     <string name="add">Добавить</string>
     <string name="delete">Удалить</string>
     <string name="high">Высокий</string>
@@ -22,21 +46,251 @@
     <string name="priority">Приоритет</string>
     <string name="needed">Нужно</string>
     <string name="pending">Ожидает</string>
-    <string name="clear_completed">Очистить готовые</string>
-    <string name="sort_priority">Сортировка</string>
-    <string name="assigned_to">Назначено</string>
+    <string name="clear_completed">Очистить выполненные</string>
+    <string name="sort_priority">Сортировать по приоритету</string>
+    <string name="assigned_to">Исполнитель</string>
     <string name="added_by">Добавил</string>
-    <string name="quick_voice">Голосовая заметка</string>
+    <string name="quick_voice">Быстрая голосовая</string>
     <string name="language">Язык</string>
-    <string name="select_language">Выбрать Язык</string>
+    <string name="select_language">Выберите язык</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="btn_close">Закрыть</string>
+    <string name="btn_clear">Очистить</string>
+    <string name="btn_save">Сохранить</string>
+    <string name="btn_copy">Копировать</string>
+    <string name="btn_rotate">Чередовать</string>
+
+    <!-- Smart Engagement -->
     <string name="share_app">Поделиться</string>
     <string name="rate_app">Оценить</string>
     <string name="rate_prompt_title">Нравится Kinship?</string>
-    <string name="rate_prompt_desc">Вы отлично организуете домашние дела! Пожалуйста, поставьте нам 5 звезд в Google Play.</string>
-    <string name="rate_prompt_positive">Оценить на 5 ⭐</string>
+    <string name="rate_prompt_desc">Ваша семья отлично справляется! Уделите минутку, чтобы оценить нас в Google Play?</string>
+    <string name="rate_prompt_positive">Оценить на 5 звёзд ⭐</string>
     <string name="rate_prompt_negative">Позже</string>
-    <string name="share_prompt_title">Поделитесь с близкими</string>
-    <string name="share_prompt_desc">Пригласите семью и друзей координировать дела без облачных серверов.</string>
-    <string name="share_prompt_positive">Поделиться 🚀</string>
+    <string name="share_prompt_title">Поделитесь гармонией</string>
+    <string name="share_prompt_desc">Пригласите друзей и близких попробовать приватную организацию дома без облака.</string>
+    <string name="share_prompt_positive">Поделиться с семьёй 🚀</string>
     <string name="share_prompt_negative">Не сейчас</string>
+    <string name="share_app_message">Попробуйте Kinship — приватный семейный хаб с офлайн-делами, покупками и локальной Wi-Fi синхронизацией! %1$s</string>
+    <string name="share_app_chooser">Поделиться Kinship</string>
+
+    <!-- Pocket Pulse -->
+    <string name="pocket_pulse_header">КАРМАННЫЙ ПУЛЬС</string>
+    <string name="pocket_pulse_subtitle">Быстрый обзор и мгновенные обновления в течение дня.</string>
+    <string name="next_move_label">СЛЕДУЮЩИЙ ШАГ</string>
+    <string name="next_move_morning">Утреннее расписание и ближайшие дела</string>
+    <string name="next_move_afternoon">Дневной радар покупок</string>
+    <string name="next_move_evening">Меню на ужин</string>
+    <string name="no_morning_events">Утром событий нет</string>
+    <string name="rest_of_morning">Остаток утра</string>
+    <string name="groceries_all_complete">Список покупок полностью выполнен!</string>
+    <string name="top_needed_items">Топ-3 нужных товара для дома:</string>
+    <string name="for_member_fmt">Для %1$s</string>
+    <string name="tonights_dinner_menu">МЕНЮ НА СЕГОДНЯШНИЙ УЖИН</string>
+    <string name="prep_time_fmt">Приготовление: %1$s</string>
+    <string name="household_tasks">ДОМАШНИЕ ЗАДАЧИ</string>
+    <string name="tasks_pending_hint_fmt">%1$d в работе • Нажмите на метку для смены категории</string>
+    <string name="btn_task">Задача</string>
+    <string name="all_tasks_complete">Все домашние задачи выполнены!</string>
+    <string name="no_tasks_in_category">В этой категории пока нет задач. Нажмите + Задача.</string>
+    <string name="homing_label">СЕМЕЙНЫЙ РАДАР</string>
+    <string name="homing_title">Приватный радар статусов</string>
+    <string name="tap_to_update">Нажмите, чтобы обновить</string>
+    <string name="quick_actions_label">БЫСТРЫЕ ДЕЙСТВИЯ</string>
+    <string name="quick_actions_title">Мгновенные семейные оповещения</string>
+    <string name="btn_blast_note">Отправить заметку</string>
+    <string name="btn_add_grocery_short">+ Покупка</string>
+    <string name="no_groceries_listed">Список покупок пуст.</string>
+    <string name="quick_voice_label">БЫСТРАЯ ГОЛОСОВАЯ ЗАМЕТКА</string>
+    <string name="recording_audio">Идёт запись аудио…</string>
+    <string name="broadcast_audio_memo">Отправить аудио на кухню</string>
+    <string name="record_voice_note">Записать быструю голосовую</string>
+    <string name="select_sender">Выберите отправителя:</string>
+    <string name="voice_caption_hint">Подпись к аудио (напр. «Разморозить курицу»)</string>
+
+    <!-- Smart Quick-Capture -->
+    <string name="smart_capture_label">УМНЫЙ БЫСТРЫЙ ВВОД</string>
+    <string name="smart_capture_subtitle">Говорите или пишите свободно — 100% офлайн</string>
+    <string name="badge_on_device">НА УСТРОЙСТВЕ</string>
+    <string name="smart_capture_hint">напр.: Купить овсяное молоко, напомнить Maya выгулять Milo</string>
+    <string name="smart_capture_voice_prompt">Назовите покупки или семейные задачи…</string>
+    <string name="smart_capture_voice_unavailable">Голосовой ввод недоступен на этом устройстве — введите текст выше.</string>
+    <string name="smart_capture_detected_fmt">Распознано %1$d пункт(ов):</string>
+    <string name="smart_capture_add_all_fmt">Добавить все (%1$d) в дом</string>
+    <string name="sample_capture_1">Купить овсяное молоко и яйца</string>
+    <string name="sample_capture_2">Напомнить Maya выгулять Milo ежедневно по очереди</string>
+    <string name="sample_capture_3">Оплатить интернет для Папы срочно</string>
+
+    <!-- Family Streaks & Leaderboard -->
+    <string name="family_streaks_title">СЕМЕЙНЫЕ СЕРИИ И НАГРАДЫ</string>
+    <string name="recurring_active_fmt">Активно %1$d регулярных дел</string>
+    <string name="weekly_family_goal">ЦЕЛЬ СЕМЬИ НА НЕДЕЛЮ</string>
+    <string name="goal_unlocked_banner">Цель достигнута! Время праздновать!</string>
+    <string name="points_earned_fmt">Набрано %1$d / %2$d баллов</string>
+    <string name="done_streak_fmt">%1$d сделано • серия %2$d</string>
+    <string name="done_ready_fmt">%1$d сделано • Готов к старту</string>
+    <string name="pts_fmt">%1$d б.</string>
+    <string name="edit_goal_title">Настроить семейную награду</string>
+    <string name="edit_goal_reward_label">Награда (напр., Пятничная пицца и кино)</string>
+    <string name="edit_goal_points_label">Цель в баллах (напр., 100)</string>
+    <string name="btn_save_goal">Сохранить цель</string>
+
+    <!-- Dialogs & Categories -->
+    <string name="add_task_title">Добавить домашнюю задачу</string>
+    <string name="task_name_label">Название задачи (напр., Оплатить воду)</string>
+    <string name="category_label">Категория</string>
+    <string name="assign_to_label">Назначить</string>
+    <string name="repeat_schedule_label">Повторение</string>
+    <string name="repeat_once">Один раз</string>
+    <string name="repeat_daily">Ежедневно</string>
+    <string name="repeat_weekly">Еженедельно</string>
+    <string name="auto_rotate_title">Автоматически чередовать участников</string>
+    <string name="auto_rotate_subtitle">При каждом сбросе переходит к следующему члену семьи</string>
+    <string name="btn_add_task">Добавить задачу</string>
+    <string name="blast_note_title">Отправить заметку семье</string>
+    <string name="note_message_label">Сообщение (напр. «Ключи на столе!»)</string>
+    <string name="emergency_alert_label">Высокий приоритет / Срочное уведомление</string>
+    <string name="add_grocery_title">Добавить покупку</string>
+    <string name="grocery_name_label">Название товара (напр., «Миндальное молоко»)</string>
+    <string name="btn_add_to_list">В список</string>
+    <string name="update_location_title_fmt">Обновить статус: %1$s</string>
+    <string name="select_status_icon">Выберите иконку статуса:</string>
+    <string name="location_label_hint">Место / текст статуса</string>
+    <string name="btn_save_status">Сохранить статус</string>
+    <string name="cat_all">Все</string>
+    <string name="cat_new">Новая</string>
+    <string name="cat_custom">Своя</string>
+    <string name="cat_uncategorized">Без категории</string>
+    <string name="create_category_title">Новая категория задач</string>
+    <string name="badge_preview_label">Предпросмотр:</string>
+    <string name="category_name_hint">Название (напр., Счета, Сад)</string>
+    <string name="badge_color_label">Цвет метки</string>
+    <string name="icon_label">Иконка</string>
+    <string name="btn_create_category">Создать категорию</string>
+    <string name="assign_category_title">Назначить категорию</string>
+    <string name="btn_create_custom_category">Создать свою категорию</string>
+
+    <!-- Kitchen Command Center -->
+    <string name="kitchen_command_header">КУХОННЫЙ ЦЕНТР</string>
+    <string name="kitchen_command_subtitle_mobile">Информативный центр координации семьи</string>
+    <string name="kitchen_command_subtitle_tablet">Информативный семейный центр для кухонного дисплея.</string>
+    <string name="search_placeholder">Поиск дел и покупок…</string>
+    <string name="shared_groceries">ОБЩИЕ ПОКУПКИ</string>
+    <string name="add_grocery_placeholder">Добавить покупку…</string>
+    <string name="household_chores">ДОМАШНИЕ ДЕЛА</string>
+    <string name="add_task_for_fmt">Добавить задачу для %1$s…</string>
+    <string name="tab_tasks_count_fmt">Задачи (%1$d)</string>
+    <string name="tab_groceries_count_fmt">Покупки (%1$d)</string>
+    <string name="smart_pantry_label">УМНАЯ КЛАДОВАЯ • ЧТО ПРИГОТОВИТЬ?</string>
+    <string name="pantry_ranked_fmt">Подбор по %1$d имеющимся продуктам</string>
+    <string name="pantry_hint_mobile">Отметьте имеющиеся продукты — добавляйте в список только недостающие в 1 нажатие.</string>
+    <string name="pantry_hint_tablet">Кнопка «Добавить недостающее» пропускает уже отмеченные продукты!</string>
+    <string name="ready_to_cook">Можно готовить!</string>
+    <string name="match_percent_fmt">Совпадение %1$d%%</string>
+    <string name="btn_add_missing_fmt">Добавить недостающее (%1$d)</string>
+    <string name="btn_added_to_week">В меню недели</string>
+    <string name="btn_add_to_week">Добавить на неделю</string>
+
+    <!-- Ambient Mural -->
+    <string name="mural_title">ЖИВОЕ ПАННО KINSHIP</string>
+    <string name="mural_subtitle_mobile">Семейная лента • Мобильный режим ожидания</string>
+    <string name="mural_subtitle_tablet">Семейная лента • Кухонный режим ожидания</string>
+    <string name="btn_cycle_wallpaper_short">Сменить фон</string>
+    <string name="btn_cycle_wallpaper_long">Сменить семейные обои</string>
+    <string name="estimated_commute">ВРЕМЯ В ПУТИ</string>
+    <string name="commute_sample_route">15 мин • Школа и центр города</string>
+    <string name="whats_for_dinner">ЧТО НА УЖИН?</string>
+    <string name="todays_schedule">РАСПИСАНИЕ НА СЕГОДНЯ</string>
+    <string name="todays_schedule_ticker">ЛЕНТА РАСПИСАНИЯ НА СЕГОДНЯ</string>
+    <string name="no_events_today">На сегодня событий не запланировано.</string>
+    <string name="btn_dinner_bell_call">Позвонить к ужину</string>
+
+    <!-- Dinner Bell Overlay -->
+    <string name="dinner_bell_ring_from_fmt">ЗВОНОК ОТ %1$s</string>
+    <string name="dinner_bell_ready_title">Ужин готов!</string>
+    <string name="dinner_bell_ready_desc">Собирайтесь за столом! Громкость медиа снижена, домашние экраны оповещены.</string>
+    <string name="dinner_bell_coming_btn">Уже иду к столу!</string>
+
+    <!-- Kid-Safe Mode -->
+    <string name="kid_safe_active">Детский режим активен</string>
+    <string name="kid_safe_desc_short">Показаны только детские задачи. Без внешних ссылок и рекламы.</string>
+    <string name="kid_zone_fmt">Детская зона %1$s</string>
+    <string name="kid_safe_admin_hidden">Настройки скрыты • Безопасно для детей</string>
+    <string name="kid_label">Ребёнок:</string>
+    <string name="btn_call_parents_short">ПОЗВАТЬ РОДИТЕЛЕЙ</string>
+    <string name="btn_call_parents_long">ПОЗВАТЬ РОДИТЕЛЕЙ (ЗВОНОК К УЖИНУ)</string>
+    <string name="my_chores_fmt">Мои дела (%1$d)</string>
+    <string name="my_chore_assignments_fmt">Назначенные мне дела (%1$d)</string>
+    <string name="stars_fmt">%1$d звёзд</string>
+    <string name="stars_earned_fmt">Заработано звёзд: %1$d</string>
+    <string name="kid_all_caught_up_fmt">Всё выполнено! У %1$s сейчас нет незавершённых дел.</string>
+
+    <!-- Privacy, Home Key & Local Backup -->
+    <string name="privacy_banner_title">ПРИВАТНАЯ СЕМЕЙНАЯ ИНФРАСТРУКТУРА</string>
+    <string name="privacy_banner_subtitle">Без слежки и рекламы — прямой Kin-Sync по локальному Wi-Fi.</string>
+    <string name="home_key_qr_title">QR домашнего ключа Kinship</string>
+    <string name="home_key_scan_hint">Отсканируйте или введите на другом устройстве для подключения</string>
+    <string name="btn_pair_key">Привязать ключ</string>
+    <string name="p2p_label">P2P KIN-SYNC</string>
+    <string name="p2p_title">Локальная Wi-Fi сеть Socket и UDP</string>
+    <string name="p2p_active">P2P АКТИВЕН</string>
+    <string name="p2p_ready">P2P ГОТОВ</string>
+    <string name="p2p_listening_default">Локальный P2P-сокет слушает порт 8829</string>
+    <string name="this_household_hub">Этот семейный хаб</string>
+    <string name="local_listener">Локальный приём</string>
+    <string name="listening_port_8829">Порт 8829 открыт</string>
+    <string name="starting_socket">Запуск сокета…</string>
+    <string name="scanning_lan">Поиск в локальном Wi-Fi…</string>
+    <string name="udp_beacon_8830">UDP-маяк 8830</string>
+    <string name="open_kinship_another">Откройте Kinship на другом устройстве</string>
+    <string name="verified_lan_peer">Проверенный LAN-узел</string>
+    <string name="synced_at_fmt">Синхр. %1$s</string>
+    <string name="btn_trigger_p2p_sync">ЗАПУСТИТЬ P2P СИНХРОНИЗАЦИЮ</string>
+    <string name="local_backup_label">ЛОКАЛЬНЫЙ БЭКАП И ВОССТАНОВЛЕНИЕ</string>
+    <string name="local_backup_title">100% офлайн-перенос без API-ключей</string>
+    <string name="local_backup_desc">Экспортируйте обычный JSON или зашифрованный AES-256-GCM PIN-файл для хранения в облаке, почте или мессенджере — без аккаунтов и ключей API.</string>
+    <string name="btn_export_encrypted">Зашифрованный экспорт (AES-256 PIN)</string>
+    <string name="btn_plain_json">Обычный JSON</string>
+    <string name="btn_restore_file">Восстановить файл</string>
+    <string name="kid_safe_manager_title">УПРАВЛЕНИЕ ДЕТСКИМ РЕЖИМОМ</string>
+    <string name="kid_safe_manager_desc">Скрывает панели настроек, внешние ссылки и рецепты. Оставляет детские дела и кнопку «Позвать родителей».</string>
+    <string name="community_title">СООБЩЕСТВО И СЕМЬЯ</string>
+    <string name="community_desc">Нравится Kinship? Поделитесь с другими семьями или оцените нас в Google Play.</string>
+    <string name="pair_key_dialog_title">Привязать домашний ключ</string>
+    <string name="pair_key_dialog_desc">Введите домашний ключ с кухонного планшета или ТВ для прямой синхронизации по локальному Wi-Fi.</string>
+    <string name="pair_key_input_label">Домашний ключ (напр., KIN-8829-HEARTH)</string>
+    <string name="btn_pair_device">Привязать устройство</string>
+    <string name="encrypt_dialog_title">Зашифровать семейный бэкап</string>
+    <string name="encrypt_dialog_desc">Задайте семейный PIN (минимум 4 символа). Данные шифруются на устройстве по стандарту AES-256-GCM перед сохранением.</string>
+    <string name="pin_input_label">Семейный PIN / пароль</string>
+    <string name="confirm_pin_label">Подтвердите PIN</string>
+    <string name="btn_choose_save_location">Выбрать место сохранения</string>
+    <string name="unlock_dialog_title">Расшифровать бэкап</string>
+    <string name="unlock_dialog_desc">Эта резервная копия защищена AES-256-GCM. Введите семейный PIN для восстановления.</string>
+    <string name="btn_decrypt_restore">Расшифровать и восстановить</string>
+
+    <!-- Home Screen Widget -->
+    <string name="widget_kinship_description">Домашние задачи и список покупок Kinship прямо на главном экране</string>
+    <string name="widget_title_hearth">ОЧАГ KINSHIP</string>
+    <string name="widget_btn_sync">↻ Синхр.</string>
+    <string name="widget_tasks_pending_fmt">Осталось задач: %1$d</string>
+    <string name="widget_groceries_needed_fmt">Покупок: %1$d</string>
+    <string name="widget_all_complete">Все домашние задачи выполнены!</string>
+
+    <!-- Calendar Heat-Map & Scribble Wall -->
+    <string name="heatmap_events_count_fmt">Событий: %1$d</string>
+    <string name="heatmap_header">ТЕПЛОВАЯ КАРТА КАЛЕНДАРЯ</string>
+    <string name="heatmap_title">Пики загруженности недели</string>
+    <string name="heatmap_high_crunch">Очень плотно</string>
+    <string name="scribble_header">ДОСКА ДЛЯ РИСОВАНИЯ</string>
+    <string name="scribble_title">Рисование пальцем или стилусом</string>
+    <string name="scribble_clear_canvas">Очистить доску</string>
+    <string name="scribble_canvas_hint">🎨 Рисуйте пальцем или стилусом наброски и быстрые заметки…</string>
+    <string name="scribble_pin_drawing">Закрепить рисунок как заметку</string>
+    <string name="scribble_canvas_memo_default">🎨 Рукописная заметка с доски</string>
+    <string name="postit_header">СТЕНА СТИКЕРОВ</string>
+    <string name="postit_title">Заметки на холодильник</string>
+    <string name="postit_placeholder">Прикрепить заметку…</string>
+    <string name="btn_pin">Прикрепить</string>
+    <string name="kitchen_tablet_author">Кухонный планшет</string>
 </resources>

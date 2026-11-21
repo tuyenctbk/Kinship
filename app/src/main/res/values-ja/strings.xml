@@ -1,19 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brand & Splash -->
     <string name="app_name">Kinship</string>
-    <string name="app_title">絆ハブ</string>
-    <string name="kitchen_command">キッチン指令センター</string>
+    <string name="app_title">KINSHIP</string>
+    <string name="splash_tagline">プライベート家族ハブ</string>
+    <string name="splash_tap_hint">画面をタップして開始</string>
+
+    <!-- Top Experience Bar & Navigation -->
+    <string name="kitchen_command">キッチン司令室</string>
     <string name="pocket_pulse">ポケットパルス</string>
     <string name="ambient_mural">アンビエント壁画</string>
-    <string name="scribble_board">落書きボード</string>
-    <string name="grocery_radar">お買い物レーダー</string>
-    <string name="chore_ledger">家事帳簿</string>
-    <string name="kid_safe">キッズ安全モード</string>
+    <string name="scribble_board">メモボード</string>
+    <string name="grocery_radar">買い物レーダー</string>
+    <string name="chore_ledger">家事マスター台帳</string>
+    <string name="kid_safe">キッズモード</string>
     <string name="dinner_bell">ディナーベル</string>
+    <string name="privacy_sync">プライバシーと同期</string>
+    <string name="kin_sync_active">Kin-Sync 稼働中</string>
+    <string name="kin_sync_subtitle_tv">Android TV モード • 広告なし • プライベート</string>
+    <string name="kin_sync_subtitle_desktop">Kin-Sync 稼働中 • 広告なし • プライベート</string>
+    <string name="voice_short">音声</string>
+    <string name="voice_ready">音声待機中</string>
+    <string name="tab_pulse_short">パルス</string>
+    <string name="tab_kitchen_short">キッチン</string>
+    <string name="tab_mural_short">壁画</string>
+    <string name="tab_sync_short">同期</string>
+    <string name="tab_recipes">レシピ</string>
+    <string name="time_label">時間帯:</string>
+    <string name="time_morning">朝</string>
+    <string name="time_afternoon">昼</string>
+    <string name="time_evening">夜</string>
+    <string name="on_suffix">ON</string>
+
+    <!-- Common Actions & Labels -->
     <string name="search">検索</string>
     <string name="undo">元に戻す</string>
     <string name="record">録音</string>
-    <string name="broadcast">キッチンへ送信</string>
-    <string name="clear_done">完了をクリア</string>
+    <string name="broadcast">キッチンへ配信</string>
+    <string name="clear_done">完了を消去</string>
     <string name="add">追加</string>
     <string name="delete">削除</string>
     <string name="high">高</string>
@@ -21,22 +45,252 @@
     <string name="low">低</string>
     <string name="priority">優先度</string>
     <string name="needed">必要</string>
-    <string name="pending">保留中</string>
-    <string name="clear_completed">完了をすべてクリア</string>
-    <string name="sort_priority">優先度順ソート</string>
+    <string name="pending">未完了</string>
+    <string name="clear_completed">完了済みをクリア</string>
+    <string name="sort_priority">優先度で並べ替え</string>
     <string name="assigned_to">担当</string>
     <string name="added_by">追加者</string>
     <string name="quick_voice">クイック音声メモ</string>
     <string name="language">言語</string>
     <string name="select_language">言語を選択</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="btn_close">閉じる</string>
+    <string name="btn_clear">クリア</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_copy">コピー</string>
+    <string name="btn_rotate">ローテーション</string>
+
+    <!-- Smart Engagement -->
     <string name="share_app">アプリを共有</string>
     <string name="rate_app">アプリを評価</string>
-    <string name="rate_prompt_title">Kinshipを気に入っていただけましたか？</string>
-    <string name="rate_prompt_desc">ご家族での連携がさらにスムーズに！Google Playで星5つの評価をお願いできますか？</string>
-    <string name="rate_prompt_positive">星5つで評価 ⭐</string>
-    <string name="rate_prompt_negative">後で</string>
-    <string name="share_prompt_title">家族の絆を共有</string>
-    <string name="share_prompt_desc">プライバシー重視でクラウド不要の家庭内同期アプリをご友人やご家族に紹介しましょう。</string>
-    <string name="share_prompt_positive">家族に共有する 🚀</string>
+    <string name="rate_prompt_title">Kinship をお楽しみですか？</string>
+    <string name="rate_prompt_desc">ご家族とたくさんのタスクを達成しましたね！Google Play で評価していただけますか？</string>
+    <string name="rate_prompt_positive">5つ星で評価 ⭐</string>
+    <string name="rate_prompt_negative">あとで</string>
+    <string name="share_prompt_title">調和をシェアしよう</string>
+    <string name="share_prompt_desc">クラウド不要・プライバシー重視の家族ハブをご友人やご家族にも紹介しませんか？</string>
+    <string name="share_prompt_positive">家族に共有 🚀</string>
     <string name="share_prompt_negative">今はしない</string>
+    <string name="share_app_message">オフライン家事・買い物リスト・ローカルWi-Fi同期対応のプライベート家族ハブ Kinship をチェック！ %1$s</string>
+    <string name="share_app_chooser">Kinship を共有</string>
+
+    <!-- Pocket Pulse -->
+    <string name="pocket_pulse_header">ポケットパルス</string>
+    <string name="pocket_pulse_subtitle">すき間時間に素早く確認・即時アップデート。</string>
+    <string name="next_move_label">次のアクション</string>
+    <string name="next_move_morning">朝の予定と次のスケジュール</string>
+    <string name="next_move_afternoon">午後の買い物レーダー</string>
+    <string name="next_move_evening">今夜の夕食メニュー</string>
+    <string name="no_morning_events">午前の予定はありません</string>
+    <string name="rest_of_morning">午前中の残り予定</string>
+    <string name="groceries_all_complete">買い物リストはすべて完了しています！</string>
+    <string name="top_needed_items">今すぐ必要な上位3アイテム:</string>
+    <string name="for_member_fmt">%1$s 担当</string>
+    <string name="tonights_dinner_menu">今夜の夕食メニュー</string>
+    <string name="prep_time_fmt">調理時間: %1$s</string>
+    <string name="household_tasks">家庭のタスク</string>
+    <string name="tasks_pending_hint_fmt">未完了 %1$d 件 • バッジをタップしてカテゴリ変更</string>
+    <string name="btn_task">タスク</string>
+    <string name="all_tasks_complete">すべての家庭タスクが完了しました！</string>
+    <string name="no_tasks_in_category">このカテゴリにタスクはありません。+ タスク から追加してください。</string>
+    <string name="homing_label">家族レーダー</string>
+    <string name="homing_title">プライバシー保護ステータス</string>
+    <string name="tap_to_update">タップして更新</string>
+    <string name="quick_actions_label">クイックアクション</string>
+    <string name="quick_actions_title">家族への即時お知らせ</string>
+    <string name="btn_blast_note">メモ送信</string>
+    <string name="btn_add_grocery_short">+ 買い物</string>
+    <string name="no_groceries_listed">買い物アイテムはありません。</string>
+    <string name="quick_voice_label">クイック音声メモ</string>
+    <string name="recording_audio">音声クリップを録音中…</string>
+    <string name="broadcast_audio_memo">キッチンへ音声メモを送信</string>
+    <string name="record_voice_note">クイック音声メモを録音</string>
+    <string name="select_sender">送信者を選択:</string>
+    <string name="voice_caption_hint">音声のメモを追加（例：鶏肉を解凍して）</string>
+
+    <!-- Smart Quick-Capture -->
+    <string name="smart_capture_label">スマートクイック入力</string>
+    <string name="smart_capture_subtitle">自然な言葉で入力・音声登録 — 完全オフライン</string>
+    <string name="badge_on_device">端末内処理</string>
+    <string name="smart_capture_hint">例：オーツミルクを買う、Mayaに毎日Miloの散歩</string>
+    <string name="smart_capture_voice_prompt">買い物や家族のタスクを話してください…</string>
+    <string name="smart_capture_voice_unavailable">音声入力が利用できません。上の欄に入力してください。</string>
+    <string name="smart_capture_detected_fmt">%1$d 件を検出:</string>
+    <string name="smart_capture_add_all_fmt">すべて (%1$d 件) を追加</string>
+    <string name="sample_capture_1">オーツミルクと卵を買う</string>
+    <string name="sample_capture_2">Maya に毎日 Milo の散歩をローテーション</string>
+    <string name="sample_capture_3">パパのネット料金支払い 緊急</string>
+
+    <!-- Family Streaks & Leaderboard -->
+    <string name="family_streaks_title">家族ストリークとご褒美</string>
+    <string name="recurring_active_fmt">繰り返し家事 %1$d 件が有効</string>
+    <string name="weekly_family_goal">今週の家族ゴール</string>
+    <string name="goal_unlocked_banner">ゴール達成！みんなでお祝いしよう！</string>
+    <string name="points_earned_fmt">%1$d / %2$d pt 獲得</string>
+    <string name="done_streak_fmt">%1$d 完了 • %2$d 連続</string>
+    <string name="done_ready_fmt">%1$d 完了 • 準備OK</string>
+    <string name="pts_fmt">%1$d pt</string>
+    <string name="edit_goal_title">家族のご褒美ゴールを編集</string>
+    <string name="edit_goal_reward_label">ご褒美（例：金曜ピザ＆映画ナイト）</string>
+    <string name="edit_goal_points_label">目標ポイント（例：100）</string>
+    <string name="btn_save_goal">ゴールを保存</string>
+
+    <!-- Dialogs & Categories -->
+    <string name="add_task_title">家庭タスクを追加</string>
+    <string name="task_name_label">タスク名（例：水道代の支払い）</string>
+    <string name="category_label">カテゴリ</string>
+    <string name="assign_to_label">担当者</string>
+    <string name="repeat_schedule_label">繰り返し設定</string>
+    <string name="repeat_once">1回のみ</string>
+    <string name="repeat_daily">毎日</string>
+    <string name="repeat_weekly">毎週</string>
+    <string name="auto_rotate_title">担当メンバーを自動ローテーション</string>
+    <string name="auto_rotate_subtitle">リセットごとに次の家族へ自動で担当を引き継ぎます</string>
+    <string name="btn_add_task">タスクを追加</string>
+    <string name="blast_note_title">家族へメモを送信</string>
+    <string name="note_message_label">メッセージ（例：鍵はカウンターに置いたよ！）</string>
+    <string name="emergency_alert_label">高優先度 / 緊急アラート</string>
+    <string name="add_grocery_title">買い物アイテムを追加</string>
+    <string name="grocery_name_label">品名（例：アーモンドミルク）</string>
+    <string name="btn_add_to_list">リストに追加</string>
+    <string name="update_location_title_fmt">現在地ステータス更新: %1$s</string>
+    <string name="select_status_icon">アイコンを選択:</string>
+    <string name="location_label_hint">場所 / ステータス名</string>
+    <string name="btn_save_status">ステータスを保存</string>
+    <string name="cat_all">すべて</string>
+    <string name="cat_new">新規</string>
+    <string name="cat_custom">カスタム</string>
+    <string name="cat_uncategorized">未分類</string>
+    <string name="create_category_title">新しいタスクカテゴリ</string>
+    <string name="badge_preview_label">バッジプレビュー:</string>
+    <string name="category_name_hint">カテゴリ名（例：請求書、庭仕事）</string>
+    <string name="badge_color_label">バッジの色</string>
+    <string name="icon_label">アイコン</string>
+    <string name="btn_create_category">カテゴリを作成</string>
+    <string name="assign_category_title">タスクカテゴリを割り当て</string>
+    <string name="btn_create_custom_category">カスタムカテゴリを作成</string>
+
+    <!-- Kitchen Command Center -->
+    <string name="kitchen_command_header">キッチン司令室</string>
+    <string name="kitchen_command_subtitle_mobile">高密度な家族の連携ハブ</string>
+    <string name="kitchen_command_subtitle_tablet">キッチンカウンター常設ディスプレイ向けの高密度連携ハブ。</string>
+    <string name="search_placeholder">家事や買い物を検索…</string>
+    <string name="shared_groceries">共有買い物リスト</string>
+    <string name="add_grocery_placeholder">買い物アイテムを追加…</string>
+    <string name="household_chores">家庭の家事</string>
+    <string name="add_task_for_fmt">%1$s のタスクを追加…</string>
+    <string name="tab_tasks_count_fmt">タスク (%1$d)</string>
+    <string name="tab_groceries_count_fmt">買い物 (%1$d)</string>
+    <string name="smart_pantry_label">スマートパントリー • 今ある食材で作れる料理</string>
+    <string name="pantry_ranked_fmt">手元の食材 %1$d 品でランキング</string>
+    <string name="pantry_hint_mobile">家にある食材をチェックすると、足りない分だけ1タップで追加できます。</string>
+    <string name="pantry_hint_tablet">1タップ「不足を追加」でチェック済み食材をスキップ！</string>
+    <string name="ready_to_cook">すぐ作れる！</string>
+    <string name="match_percent_fmt">一致率 %1$d%%</string>
+    <string name="btn_add_missing_fmt">不足を追加 (%1$d)</string>
+    <string name="btn_added_to_week">今週に追加済み</string>
+    <string name="btn_add_to_week">今週に追加</string>
+
+    <!-- Ambient Mural -->
+    <string name="mural_title">KINSHIP リビング壁画</string>
+    <string name="mural_subtitle_mobile">家族ストリーム • モバイル待機モード</string>
+    <string name="mural_subtitle_tablet">家族ストリーム • キッチン待機ディスプレイ</string>
+    <string name="btn_cycle_wallpaper_short">背景を切替</string>
+    <string name="btn_cycle_wallpaper_long">家族の背景写真を切り替え</string>
+    <string name="estimated_commute">予想所要時間</string>
+    <string name="commute_sample_route">15分 • 学校・市街地方面</string>
+    <string name="whats_for_dinner">今夜の夕食は？</string>
+    <string name="todays_schedule">今日の予定</string>
+    <string name="todays_schedule_ticker">今日の予定ティッカー</string>
+    <string name="no_events_today">今日の予定はありません。</string>
+    <string name="btn_dinner_bell_call">ディナーベルを鳴らす</string>
+
+    <!-- Dinner Bell Overlay -->
+    <string name="dinner_bell_ring_from_fmt">%1$s からの呼び出し</string>
+    <string name="dinner_bell_ready_title">ごはんができました！</string>
+    <string name="dinner_bell_ready_desc">テーブルに集まりましょう！再生中の音量を下げ、家中の画面に通知しました。</string>
+    <string name="dinner_bell_coming_btn">今すぐ食卓へ行きます！</string>
+
+    <!-- Kid-Safe Mode -->
+    <string name="kid_safe_active">キッズモード稼働中</string>
+    <string name="kid_safe_desc_short">担当のキッズ家事のみ表示。外部リンク・広告なし。</string>
+    <string name="kid_zone_fmt">%1$s のキッズ安全ゾーン</string>
+    <string name="kid_safe_admin_hidden">管理画面非表示 • キッズ向け</string>
+    <string name="kid_label">お子さま:</string>
+    <string name="btn_call_parents_short">パパ・ママを呼ぶ</string>
+    <string name="btn_call_parents_long">パパ・ママを呼ぶ（ディナーベル）</string>
+    <string name="my_chores_fmt">わたしの家事 (%1$d)</string>
+    <string name="my_chore_assignments_fmt">担当の家事 (%1$d)</string>
+    <string name="stars_fmt">★ %1$d 個</string>
+    <string name="stars_earned_fmt">獲得スター %1$d 個</string>
+    <string name="kid_all_caught_up_fmt">全部クリア！いま %1$s の家事はありません。</string>
+
+    <!-- Privacy, Home Key & Local Backup -->
+    <string name="privacy_banner_title">プライバシー最優先の家族インフラ</string>
+    <string name="privacy_banner_subtitle">トラッキングなし・広告なし・ローカルWi-Fiで直接 Kin-Sync。</string>
+    <string name="home_key_qr_title">Kinship ホームキー QR</string>
+    <string name="home_key_scan_hint">別の端末からスキャンまたはペアリングして参加</string>
+    <string name="btn_pair_key">キーをペアリング</string>
+    <string name="p2p_label">ピアツーピア KIN-SYNC</string>
+    <string name="p2p_title">ソケット &amp; UDP ローカルWi-Fiメッシュ</string>
+    <string name="p2p_active">P2P 接続中</string>
+    <string name="p2p_ready">P2P 待機中</string>
+    <string name="p2p_listening_default">ポート 8829 でローカル P2P ソケット待機中</string>
+    <string name="this_household_hub">この家庭ハブ</string>
+    <string name="local_listener">ローカルリスナー</string>
+    <string name="listening_port_8829">ポート 8829 で待機中</string>
+    <string name="starting_socket">ソケット起動中…</string>
+    <string name="scanning_lan">ローカルWi-Fiをスキャン中…</string>
+    <string name="udp_beacon_8830">UDP ビーコン 8830</string>
+    <string name="open_kinship_another">別の端末で Kinship を開いてください</string>
+    <string name="verified_lan_peer">認証済み LAN ピア</string>
+    <string name="synced_at_fmt">同期時刻 %1$s</string>
+    <string name="btn_trigger_p2p_sync">P2P ネットワーク同期パルスを送信</string>
+    <string name="local_backup_label">ローカルバックアップと復元</string>
+    <string name="local_backup_title">APIキー不要の完全オフライン移行</string>
+    <string name="local_backup_desc">通常のJSONまたはAES-256-GCM PIN暗号化ファイルとして書き出し可能。クラウドアカウントやAPIキーは不要です。</string>
+    <string name="btn_export_encrypted">暗号化エクスポート (AES-256 PIN)</string>
+    <string name="btn_plain_json">通常 JSON</string>
+    <string name="btn_restore_file">ファイルから復元</string>
+    <string name="kid_safe_manager_title">キッズモード管理</string>
+    <string name="kid_safe_manager_desc">管理画面・外部リンク・レシピ設定を隠し、担当家事と大きな「パパ・ママを呼ぶ」ボタンのみを表示します。</string>
+    <string name="community_title">コミュニティと家族シェア</string>
+    <string name="community_desc">Kinship を気に入っていただけましたか？他のご家族に共有したり、Google Play で評価してください。</string>
+    <string name="pair_key_dialog_title">家庭ホームキーをペアリング</string>
+    <string name="pair_key_dialog_desc">キッチンタブレットやTVに表示されているホームキーを入力すると、ローカルWi-Fi経由で直接同期します。</string>
+    <string name="pair_key_input_label">ホームキー（例：KIN-8829-HEARTH）</string>
+    <string name="btn_pair_device">端末をペアリング</string>
+    <string name="encrypt_dialog_title">家族バックアップを暗号化</string>
+    <string name="encrypt_dialog_desc">4文字以上の家庭PINを設定してください。保存前に端末内で AES-256-GCM 暗号化されます。</string>
+    <string name="pin_input_label">家庭 PIN / パスフレーズ</string>
+    <string name="confirm_pin_label">PIN を再入力</string>
+    <string name="btn_choose_save_location">保存先を選択</string>
+    <string name="unlock_dialog_title">暗号化バックアップを解除</string>
+    <string name="unlock_dialog_desc">このバックアップは AES-256-GCM で保護されています。復元するには家庭PINを入力してください。</string>
+    <string name="btn_decrypt_restore">復号して復元</string>
+
+    <!-- Home Screen Widget -->
+    <string name="widget_kinship_description">Kinship の家庭タスクと買い物リストをホーム画面でひと目確認</string>
+    <string name="widget_title_hearth">KINSHIP ハース</string>
+    <string name="widget_btn_sync">↻ 同期</string>
+    <string name="widget_tasks_pending_fmt">未完了タスク %1$d 件</string>
+    <string name="widget_groceries_needed_fmt">買い物 %1$d 件</string>
+    <string name="widget_all_complete">すべてのタスクが完了！</string>
+
+    <!-- Calendar Heat-Map & Scribble Wall -->
+    <string name="heatmap_events_count_fmt">%1$d 件の予定</string>
+    <string name="heatmap_header">カレンダー・ヒートマップ</string>
+    <string name="heatmap_title">週間スケジュール混雑度</string>
+    <string name="heatmap_high_crunch">過密</string>
+    <string name="scribble_header">お絵かきホワイトボード</string>
+    <string name="scribble_title">指・スタイラス手書きスペース</string>
+    <string name="scribble_clear_canvas">ボードを消去</string>
+    <string name="scribble_canvas_hint">🎨 指やスタイラスでイラストやメモを描けます…</string>
+    <string name="scribble_pin_drawing">手書きメモを貼る</string>
+    <string name="scribble_canvas_memo_default">🎨 手書きボードメモ</string>
+    <string name="postit_header">付箋メモウォール</string>
+    <string name="postit_title">冷蔵庫マグネットメモ</string>
+    <string name="postit_placeholder">冷蔵庫メモを貼る…</string>
+    <string name="btn_pin">貼る</string>
+    <string name="kitchen_tablet_author">キッチンタブレット</string>
 </resources>

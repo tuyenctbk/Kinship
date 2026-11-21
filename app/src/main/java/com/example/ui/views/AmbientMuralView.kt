@@ -1,6 +1,7 @@
 package com.example.ui.views
 
 import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.layout.*
@@ -16,9 +17,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.FamilyEvent
 import com.example.data.Recipe
 import com.example.ui.theme.*
@@ -60,22 +63,34 @@ fun AmbientMuralView(
         Brush.verticalGradient(colors = listOf(Color(0xFF064E3B), Color(0xFF022C22), Color(0xFF0F172A)))
     )
 
-    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
-    val isMobile = configuration.screenWidthDp < 600
     val dinnerRecipe = recipes.firstOrNull { it.isAddedToWeek } ?: recipes.firstOrNull()
 
-    Box(
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .background(photoBackdrops[photoIndex % photoBackdrops.size])
             .testTag("ambient_mural_view")
     ) {
+        val isMobile = maxWidth < 600.dp
+
+        // Smooth ambient wallpaper crossfade transition
+        Crossfade(
+            targetState = photoIndex % photoBackdrops.size,
+            animationSpec = tween(durationMillis = 700),
+            label = "ambientMuralWallpaperCrossfade",
+            modifier = Modifier.fillMaxSize()
+        ) { bgIndex ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(photoBackdrops[bgIndex])
+            )
+        }
+
         if (isMobile) {
             // Mobile optimized view: Stack items vertically inside a scrollable column to prevent overlap
             LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 32.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -121,14 +136,14 @@ fun AmbientMuralView(
                         Spacer(modifier = Modifier.height(8.dp))
 
                         Text(
-                            text = "KINSHIP LIVING MURAL",
+                            text = stringResource(R.string.mural_title),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Black,
                             color = Color.White.copy(alpha = 0.8f),
                             letterSpacing = 1.5.sp
                         )
                         Text(
-                            text = "Oakridge Household Stream • Mobile Idle Mode",
+                            text = stringResource(R.string.mural_subtitle_mobile),
                             style = MaterialTheme.typography.labelSmall,
                             color = Color.White.copy(alpha = 0.5f)
                         )
@@ -143,7 +158,7 @@ fun AmbientMuralView(
                         ) {
                             Icon(imageVector = Icons.Default.PhotoLibrary, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Cycle Wallpaper", color = Color.White, fontSize = 11.sp)
+                            Text(stringResource(R.string.btn_cycle_wallpaper_short), color = Color.White, fontSize = 11.sp)
                         }
                     }
                 }
@@ -169,7 +184,7 @@ fun AmbientMuralView(
                                 Text("Oakridge", style = MaterialTheme.typography.labelSmall, color = HearthWarmGold)
                             }
 
-                            Divider(
+                            HorizontalDivider(
                                 color = Color.White.copy(alpha = 0.2f),
                                 modifier = Modifier.padding(vertical = 8.dp)
                             )
@@ -178,8 +193,8 @@ fun AmbientMuralView(
                                 Icon(imageVector = Icons.Default.DirectionsCar, contentDescription = null, tint = HearthWarmGold, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Column {
-                                    Text("ESTIMATED COMMUTE", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = Color.LightGray)
-                                    Text("15 mins to Oakridge Middle", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+                                    Text(stringResource(R.string.estimated_commute), fontSize = 9.sp, fontWeight = FontWeight.Bold, color = Color.LightGray)
+                                    Text(stringResource(R.string.commute_sample_route), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
                                 }
                             }
                         }
@@ -212,7 +227,7 @@ fun AmbientMuralView(
                             }
                             Spacer(modifier = Modifier.width(12.dp))
                             Column {
-                                Text("WHAT'S FOR DINNER?", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = HearthWarmGold, letterSpacing = 1.sp)
+                                Text(stringResource(R.string.whats_for_dinner), fontSize = 9.sp, fontWeight = FontWeight.Bold, color = HearthWarmGold, letterSpacing = 1.sp)
                                 Text(
                                     text = dinnerRecipe?.title ?: "Tuscan Pasta",
                                     style = MaterialTheme.typography.titleSmall,
@@ -220,7 +235,7 @@ fun AmbientMuralView(
                                     color = Color.White
                                 )
                                 Text(
-                                    text = "Prep: ${dinnerRecipe?.prepTime ?: "20m"}",
+                                    text = stringResource(R.string.prep_time_fmt, dinnerRecipe?.prepTime ?: "20m"),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = Color.LightGray
                                 )
@@ -244,7 +259,7 @@ fun AmbientMuralView(
                                 shape = RoundedCornerShape(6.dp)
                             ) {
                                 Text(
-                                    text = "TODAY'S SCHEDULE",
+                                    text = stringResource(R.string.todays_schedule),
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Black,
                                     color = Color.White,
@@ -256,7 +271,7 @@ fun AmbientMuralView(
 
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 if (events.isEmpty()) {
-                                    Text("No events scheduled for today.", color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp)
+                                    Text(stringResource(R.string.no_events_today), color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp)
                                 } else {
                                     events.take(3).forEach { ev ->
                                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -281,7 +296,7 @@ fun AmbientMuralView(
                             ) {
                                 Icon(imageVector = Icons.Default.Restaurant, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Dinner Bell Call", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                Text(stringResource(R.string.btn_dinner_bell_call), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                             }
                         }
                     }
@@ -331,14 +346,14 @@ fun AmbientMuralView(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = "KINSHIP LIVING MURAL",
+                    text = stringResource(R.string.mural_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Black,
                     color = Color.White.copy(alpha = 0.8f),
                     letterSpacing = 2.sp
                 )
                 Text(
-                    text = "Oakridge Household Stream • Kitchen Counter Idle Mode",
+                    text = stringResource(R.string.mural_subtitle_tablet),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.White.copy(alpha = 0.5f)
                 )
@@ -352,7 +367,7 @@ fun AmbientMuralView(
                 ) {
                     Icon(imageVector = Icons.Default.PhotoLibrary, contentDescription = null, tint = Color.White)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Cycle Family Photo Wallpaper", color = Color.White, fontSize = 12.sp)
+                    Text(stringResource(R.string.btn_cycle_wallpaper_long), color = Color.White, fontSize = 12.sp)
                 }
             }
 
@@ -377,10 +392,10 @@ fun AmbientMuralView(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("☀️ 72°F", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Color.White)
                         }
-                        Text("Oakridge", style = MaterialTheme.typography.labelMedium, color = HearthWarmGold)
+                        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.labelMedium, color = HearthWarmGold)
                     }
 
-                    Divider(
+                    HorizontalDivider(
                         color = Color.White.copy(alpha = 0.2f),
                         modifier = Modifier.padding(vertical = 10.dp)
                     )
@@ -389,8 +404,8 @@ fun AmbientMuralView(
                         Icon(imageVector = Icons.Default.DirectionsCar, contentDescription = null, tint = HearthWarmGold, modifier = Modifier.size(20.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Column {
-                            Text("ESTIMATED COMMUTE", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.LightGray)
-                            Text("15 mins to Oakridge Middle", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+                            Text(stringResource(R.string.estimated_commute), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.LightGray)
+                            Text(stringResource(R.string.commute_sample_route), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
                         }
                     }
                 }
@@ -423,7 +438,7 @@ fun AmbientMuralView(
                     }
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
-                        Text("WHAT'S FOR DINNER?", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = HearthWarmGold, letterSpacing = 1.sp)
+                        Text(stringResource(R.string.whats_for_dinner), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = HearthWarmGold, letterSpacing = 1.sp)
                         Text(
                             text = dinnerRecipe?.title ?: "Tuscan Pasta",
                             style = MaterialTheme.typography.titleSmall,
@@ -431,7 +446,7 @@ fun AmbientMuralView(
                             color = Color.White
                         )
                         Text(
-                            text = "Prep: ${dinnerRecipe?.prepTime ?: "20m"}",
+                            text = stringResource(R.string.prep_time_fmt, dinnerRecipe?.prepTime ?: "20m"),
                             style = MaterialTheme.typography.labelSmall,
                             color = Color.LightGray
                         )
@@ -459,7 +474,7 @@ fun AmbientMuralView(
                         shape = RoundedCornerShape(8.dp)
                     ) {
                         Text(
-                            text = "TODAY'S SCHEDULE TICKER",
+                            text = stringResource(R.string.todays_schedule_ticker),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Black,
                             color = Color.White,
@@ -491,7 +506,7 @@ fun AmbientMuralView(
                     ) {
                         Icon(imageVector = Icons.Default.Restaurant, contentDescription = null)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Dinner Bell Call", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                        Text(stringResource(R.string.btn_dinner_bell_call), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                     }
                 }
             }

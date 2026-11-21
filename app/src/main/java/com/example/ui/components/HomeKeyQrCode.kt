@@ -78,7 +78,7 @@ fun HomeKeyQrCodeCard(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Kinship Home Key QR",
+                    text = androidx.compose.ui.res.stringResource(com.example.R.string.home_key_qr_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.Bold
@@ -157,7 +157,7 @@ fun HomeKeyQrCodeCard(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "Scan from Pocket Pulse to join Kinship Network",
+                    text = androidx.compose.ui.res.stringResource(com.example.R.string.home_key_scan_hint),
                     style = MaterialTheme.typography.bodySmall,
                     fontSize = 11.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant

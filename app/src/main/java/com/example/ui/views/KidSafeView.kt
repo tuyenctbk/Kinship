@@ -6,7 +6,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -31,31 +34,32 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.R
 import com.example.data.ChoreItem
+import com.example.data.TaskCategory
 import com.example.kid.KidSafeModeManager
 import com.example.ui.KinshipViewModel
+import com.example.ui.components.TaskCategoryBadge
 import com.example.util.HapticFeedbackUtility
 import com.example.util.dpadFocusHighlight
 import com.example.util.dpadListItemFocus
@@ -68,20 +72,25 @@ fun KidSafeView(
 ) {
     val context = LocalContext.current
     val haptic = remember { HapticFeedbackUtility(context) }
-    val chores by viewModel.chores.collectAsState()
-    val selectedChild by kidSafeManager.selectedChildName.collectAsState()
-    val alertMessage by kidSafeManager.parentAlertTriggered.collectAsState()
+    val chores by viewModel.chores.collectAsStateWithLifecycle()
+    val members by viewModel.members.collectAsStateWithLifecycle()
+    val taskCategories by viewModel.taskCategories.collectAsStateWithLifecycle()
+    val selectedChild by kidSafeManager.selectedChildName.collectAsStateWithLifecycle()
+    val alertMessage by kidSafeManager.parentAlertTriggered.collectAsStateWithLifecycle()
 
+    val kidNames = remember(members) {
+        members.filter { it.role.equals("Kid", ignoreCase = true) }
+            .map { it.name }
+            .ifEmpty { listOf("Maya", "Leo") }
+    }
+    val categoryMap = remember(taskCategories) { taskCategories.associateBy { it.id } }
     val filteredChores = remember(chores, selectedChild) {
         kidSafeManager.filterChoresForKid(chores, selectedChild)
     }
 
     val totalPoints = filteredChores.filter { it.isCompleted }.sumOf { it.points }
 
-    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
-    val isMobile = configuration.screenWidthDp < 600
-
-    Column(
+    BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
             .background(
@@ -93,8 +102,14 @@ fun KidSafeView(
                     )
                 )
             )
-            .padding(16.dp)
     ) {
+        val isMobile = maxWidth < 600.dp
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp)
+        ) {
         // Top Kid-Safe Header
         Surface(
             modifier = Modifier.fillMaxWidth(),
@@ -132,7 +147,7 @@ fun KidSafeView(
 
                         Column {
                             Text(
-                                text = "$selectedChild's Kid Zone",
+                                text = stringResource(R.string.kid_zone_fmt, selectedChild),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF0F172A)
@@ -146,7 +161,7 @@ fun KidSafeView(
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = "Admin Hidden • Kid Friendly",
+                                    text = stringResource(R.string.kid_safe_admin_hidden),
                                     style = MaterialTheme.typography.bodySmall,
                                     fontSize = 10.sp,
                                     color = Color(0xFF475569)
@@ -155,34 +170,38 @@ fun KidSafeView(
                         }
                     }
 
-                    // Child Selector Chips in a full-width row at bottom of card
+                    // Child Selector Chips in a scrollable row at bottom of card
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Kid:",
+                            text = stringResource(R.string.kid_label),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
-                            color = Color(0xFF475569),
-                            modifier = Modifier.weight(1f)
+                            color = Color(0xFF475569)
                         )
-                        listOf("Maya", "Leo").forEach { childName ->
-                            val isSelected = childName.equals(selectedChild, ignoreCase = true)
-                            Surface(
-                                onClick = { kidSafeManager.setSelectedChild(childName) },
-                                shape = RoundedCornerShape(16.dp),
-                                color = if (isSelected) MaterialTheme.colorScheme.primary else Color(0xFFE2E8F0),
-                                modifier = Modifier.dpadFocusHighlight()
-                            ) {
-                                Text(
-                                    text = childName,
-                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (isSelected) Color.White else Color(0xFF334155)
-                                )
+                        LazyRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            items(kidNames) { childName ->
+                                val isSelected = childName.equals(selectedChild, ignoreCase = true)
+                                Surface(
+                                    onClick = { kidSafeManager.setSelectedChild(childName) },
+                                    shape = RoundedCornerShape(16.dp),
+                                    color = if (isSelected) MaterialTheme.colorScheme.primary else Color(0xFFE2E8F0),
+                                    modifier = Modifier.dpadFocusHighlight()
+                                ) {
+                                    Text(
+                                        text = childName,
+                                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = if (isSelected) Color.White else Color(0xFF334155)
+                                    )
+                                }
                             }
                         }
                     }
@@ -215,7 +234,7 @@ fun KidSafeView(
 
                         Column {
                             Text(
-                                text = "$selectedChild's Kid-Safe Zone",
+                                text = stringResource(R.string.kid_zone_fmt, selectedChild),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF0F172A)
@@ -229,7 +248,7 @@ fun KidSafeView(
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = "Admin Features Hidden • Kid Friendly",
+                                    text = stringResource(R.string.kid_safe_admin_hidden),
                                     style = MaterialTheme.typography.bodySmall,
                                     fontSize = 11.sp,
                                     color = Color(0xFF475569)
@@ -239,8 +258,8 @@ fun KidSafeView(
                     }
 
                     // Child Selector Chips
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        listOf("Maya", "Leo").forEach { childName ->
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        items(kidNames) { childName ->
                             val isSelected = childName.equals(selectedChild, ignoreCase = true)
                             Surface(
                                 onClick = { kidSafeManager.setSelectedChild(childName) },
@@ -299,7 +318,11 @@ fun KidSafeView(
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = if (isMobile) "CALL PARENTS" else "CALL PARENTS (DINNER BELL)",
+                        text = if (isMobile) {
+                            stringResource(R.string.btn_call_parents_short)
+                        } else {
+                            stringResource(R.string.btn_call_parents_long)
+                        },
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
@@ -357,7 +380,7 @@ fun KidSafeView(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "My Chores (${filteredChores.size})",
+                    text = stringResource(R.string.my_chores_fmt, filteredChores.size),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF0F172A)
@@ -373,13 +396,13 @@ fun KidSafeView(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Star,
-                            contentDescription = "Points",
+                            contentDescription = null,
                             tint = Color(0xFFD97706),
                             modifier = Modifier.size(14.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = "$totalPoints Stars",
+                            text = stringResource(R.string.stars_fmt, totalPoints),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF854D0E)
@@ -394,7 +417,7 @@ fun KidSafeView(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "My Chore Assignments (${filteredChores.size})",
+                    text = stringResource(R.string.my_chore_assignments_fmt, filteredChores.size),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF0F172A)
@@ -410,13 +433,13 @@ fun KidSafeView(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Star,
-                            contentDescription = "Points",
+                            contentDescription = null,
                             tint = Color(0xFFD97706),
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = "$totalPoints Stars Earned",
+                            text = stringResource(R.string.stars_earned_fmt, totalPoints),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF854D0E)
@@ -437,7 +460,7 @@ fun KidSafeView(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "All caught up! No chores assigned to $selectedChild right now. 🎉",
+                    text = stringResource(R.string.kid_all_caught_up_fmt, selectedChild) + " 🎉",
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color(0xFF64748B)
                 )
@@ -445,18 +468,18 @@ fun KidSafeView(
         } else {
             LazyColumn(
                 modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 items(filteredChores, key = { it.id }) { chore ->
                     KidChoreCard(
                         chore = chore,
-                        onToggleComplete = { updated ->
-                            viewModel.toggleChore(updated)
-                            haptic.playTaskUpdatedHaptic()
-                        }
+                        category = chore.categoryId?.let { categoryMap[it] },
+                        onToggleComplete = { viewModel.toggleChore(chore) }
                     )
                 }
             }
+        }
         }
     }
 }
@@ -464,14 +487,15 @@ fun KidSafeView(
 @Composable
 private fun KidChoreCard(
     chore: ChoreItem,
-    onToggleComplete: (ChoreItem) -> Unit
+    category: TaskCategory?,
+    onToggleComplete: () -> Unit
 ) {
     val isDone = chore.isCompleted
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .dpadListItemFocus(onItemClick = { onToggleComplete(chore.copy(isCompleted = !isDone)) }),
+            .dpadListItemFocus(onItemClick = onToggleComplete),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (isDone) Color(0xFFF0FDF4) else Color.White
@@ -489,7 +513,7 @@ private fun KidChoreCard(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.weight(1f)
             ) {
-                IconButton(onClick = { onToggleComplete(chore.copy(isCompleted = !isDone)) }) {
+                IconButton(onClick = onToggleComplete) {
                     Icon(
                         imageVector = if (isDone) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
                         contentDescription = "Toggle Complete",
@@ -505,13 +529,21 @@ private fun KidChoreCard(
                         text = chore.title,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
+                        textDecoration = if (isDone) TextDecoration.LineThrough else TextDecoration.None,
                         color = if (isDone) Color(0xFF64748B) else Color(0xFF0F172A)
                     )
-                    Text(
-                        text = "Assigned: ${chore.assignedTo} • ${chore.dayOfWeek}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF64748B)
-                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        TaskCategoryBadge(category = category)
+                        Text(
+                            text = "${chore.assignedTo} • ${chore.dayOfWeek}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color(0xFF64748B)
+                        )
+                    }
                 }
             }
 

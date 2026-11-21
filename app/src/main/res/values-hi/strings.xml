@@ -1,42 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brand & Splash -->
     <string name="app_name">Kinship</string>
-    <string name="app_title">सम्बन्ध</string>
-    <string name="kitchen_command">रसोई नियंत्रण केंद्र</string>
+    <string name="app_title">KINSHIP</string>
+    <string name="splash_tagline">निजी पारिवारिक हब</string>
+    <string name="splash_tap_hint">प्रवेश करने के लिए कहीं भी टैप करें</string>
+
+    <!-- Top Experience Bar & Navigation -->
+    <string name="kitchen_command">किचन कमांड सेंटर</string>
     <string name="pocket_pulse">पॉकेट पल्स</string>
-    <string name="ambient_mural">परिवेशी भित्तिचित्र</string>
+    <string name="ambient_mural">एम्बिएंट म्यूरल</string>
     <string name="scribble_board">नोट्स बोर्ड</string>
-    <string name="grocery_radar">राशन रडार</string>
-    <string name="chore_ledger">काम बहीखाता</string>
-    <string name="kid_safe">बाल सुरक्षा मोड</string>
-    <string name="dinner_bell">भोजन घंटी</string>
+    <string name="grocery_radar">किराना रडार</string>
+    <string name="chore_ledger">घर के कामों की सूची</string>
+    <string name="kid_safe">किड-सेफ मोड</string>
+    <string name="dinner_bell">डिनर बेल</string>
+    <string name="privacy_sync">गोपनीयता और सिंक</string>
+    <string name="kin_sync_active">Kin-Sync सक्रिय</string>
+    <string name="kin_sync_subtitle_tv">Android TV मोड • शून्य विज्ञापन • निजी</string>
+    <string name="kin_sync_subtitle_desktop">Kin-Sync सक्रिय • शून्य विज्ञापन • निजी</string>
+    <string name="voice_short">वॉइस</string>
+    <string name="voice_ready">वॉइस तैयार</string>
+    <string name="tab_pulse_short">पल्स</string>
+    <string name="tab_kitchen_short">किचन</string>
+    <string name="tab_mural_short">म्यूरल</string>
+    <string name="tab_sync_short">सिंक</string>
+    <string name="tab_recipes">रेसिपी</string>
+    <string name="time_label">समय:</string>
+    <string name="time_morning">सुबह</string>
+    <string name="time_afternoon">दोपहर</string>
+    <string name="time_evening">शाम</string>
+    <string name="on_suffix">चालू</string>
+
+    <!-- Common Actions & Labels -->
     <string name="search">खोजें</string>
     <string name="undo">पूर्ववत करें</string>
-    <string name="record">रिकॉर्ड करें</string>
-    <string name="broadcast">रसोई में प्रसारित करें</string>
-    <string name="clear_done">पूरा हुआ हटाएं</string>
+    <string name="record">रिकॉर्ड</string>
+    <string name="broadcast">किचन में भेजें</string>
+    <string name="clear_done">पूर्ण हटाएँ</string>
     <string name="add">जोड़ें</string>
-    <string name="delete">हटाएं</string>
+    <string name="delete">हटाएँ</string>
     <string name="high">उच्च</string>
     <string name="medium">मध्यम</string>
-    <string name="low">निम्न</string>
+    <string name="low">कम</string>
     <string name="priority">प्राथमिकता</string>
     <string name="needed">आवश्यक</string>
-    <string name="pending">लंबित</string>
-    <string name="clear_completed">पूर्ण हटाएं</string>
+    <string name="pending">बाकी</string>
+    <string name="clear_completed">पूर्ण किए गए हटाएँ</string>
     <string name="sort_priority">प्राथमिकता से क्रमबद्ध करें</string>
-    <string name="assigned_to">सौंपा गया</string>
+    <string name="assigned_to">जिम्मेदारी</string>
     <string name="added_by">द्वारा जोड़ा गया</string>
-    <string name="quick_voice">त्वरित ध्वनि संदेश</string>
+    <string name="quick_voice">त्वरित वॉइस नोट</string>
     <string name="language">भाषा</string>
     <string name="select_language">भाषा चुनें</string>
+    <string name="btn_cancel">रद्द करें</string>
+    <string name="btn_close">बंद करें</string>
+    <string name="btn_clear">साफ़ करें</string>
+    <string name="btn_save">सहेजें</string>
+    <string name="btn_copy">कॉपी करें</string>
+    <string name="btn_rotate">बारी बदलें</string>
+
+    <!-- Smart Engagement -->
     <string name="share_app">ऐप साझा करें</string>
-    <string name="rate_app">ऐप को रेट करें</string>
+    <string name="rate_app">ऐप रेट करें</string>
     <string name="rate_prompt_title">क्या आपको Kinship पसंद आ रहा है?</string>
-    <string name="rate_prompt_desc">परिवार के साथ बढ़िया तालमेल! कृपया हमें गूगल प्ले पर 5 स्टार रेटिंग दें।</string>
-    <string name="rate_prompt_positive">5 स्टार रेटिंग दें ⭐</string>
-    <string name="rate_prompt_negative">बाद में</string>
-    <string name="share_prompt_title">खुशियाँ साझा करें</string>
-    <string name="share_prompt_desc">दोस्तों और परिवार को बिना क्लाउड के सुरक्षित समन्वय के लिए आमंत्रित करें।</string>
+    <string name="rate_prompt_desc">आपने अपने परिवार के साथ शानदार काम किया है! क्या आप Google Play पर हमें रेटिंग देंगे?</string>
+    <string name="rate_prompt_positive">5 स्टार रेट करें ⭐</string>
+    <string name="rate_prompt_negative">शायद बाद में</string>
+    <string name="share_prompt_title">सद्भाव साझा करें</string>
+    <string name="share_prompt_desc">मित्रों और परिवार को बिना क्लाउड वाले निजी पारिवारिक तालमेल का अनुभव करने के लिए आमंत्रित करें।</string>
     <string name="share_prompt_positive">परिवार के साथ साझा करें 🚀</string>
     <string name="share_prompt_negative">अभी नहीं</string>
+    <string name="share_app_message">Kinship आज़माएँ — ऑफ़लाइन घरेलू कार्यों, किराना सूची और स्थानीय Wi-Fi सिंक के साथ निजी पारिवारिक हब! %1$s</string>
+    <string name="share_app_chooser">Kinship साझा करें</string>
+
+    <!-- Pocket Pulse -->
+    <string name="pocket_pulse_header">पॉकेट पल्स</string>
+    <string name="pocket_pulse_subtitle">त्वरित जाँच और तुरंत अपडेट के लिए।</string>
+    <string name="next_move_label">अगला कदम</string>
+    <string name="next_move_morning">सुबह का शेड्यूल और अगली मुलाक़ात</string>
+    <string name="next_move_afternoon">दोपहर का किराना रडार</string>
+    <string name="next_move_evening">शाम का डिनर मेन्यू</string>
+    <string name="no_morning_events">सुबह कोई कार्यक्रम नहीं है</string>
+    <string name="rest_of_morning">सुबह के बाकी कार्यक्रम</string>
+    <string name="groceries_all_complete">किराना सूची पूरी हो गई है!</string>
+    <string name="top_needed_items">घर के शीर्ष 3 आवश्यक सामान:</string>
+    <string name="for_member_fmt">%1$s के लिए</string>
+    <string name="tonights_dinner_menu">आज रात का डिनर मेन्यू</string>
+    <string name="prep_time_fmt">तैयारी समय: %1$s</string>
+    <string name="household_tasks">घर के कार्य</string>
+    <string name="tasks_pending_hint_fmt">%1$d बाकी • श्रेणी बदलने के लिए बैज टैप करें</string>
+    <string name="btn_task">कार्य</string>
+    <string name="all_tasks_complete">घर के सभी कार्य पूरे हो गए हैं!</string>
+    <string name="no_tasks_in_category">इस श्रेणी में अभी कोई कार्य नहीं है। जोड़ने के लिए + कार्य टैप करें।</string>
+    <string name="homing_label">होमिंग रडार</string>
+    <string name="homing_title">गोपनीयता-सुरक्षित स्थिति रडार</string>
+    <string name="tap_to_update">अपडेट करने के लिए टैप करें</string>
+    <string name="quick_actions_label">त्वरित क्रियाएँ</string>
+    <string name="quick_actions_title">तुरंत पारिवारिक सूचनाएँ</string>
+    <string name="btn_blast_note">नोट भेजें</string>
+    <string name="btn_add_grocery_short">+ किराना</string>
+    <string name="no_groceries_listed">कोई किराना आइटम सूचीबद्ध नहीं है।</string>
+    <string name="quick_voice_label">त्वरित वॉइस नोट</string>
+    <string name="recording_audio">ऑडियो क्लिप रिकॉर्ड हो रहा है…</string>
+    <string name="broadcast_audio_memo">किचन में ऑडियो मेमो भेजें</string>
+    <string name="record_voice_note">त्वरित वॉइस नोट रिकॉर्ड करें</string>
+    <string name="select_sender">प्रेषक चुनें:</string>
+    <string name="voice_caption_hint">ऑडियो कैप्शन जोड़ें (जैसे \'दूध उबालें\')</string>
+
+    <!-- Smart Quick-Capture -->
+    <string name="smart_capture_label">स्मार्ट क्विक-कैप्चर</string>
+    <string name="smart_capture_subtitle">स्वाभाविक रूप से बोलें या लिखें — 100% ऑफ़लाइन</string>
+    <string name="badge_on_device">ऑन-डिवाइस</string>
+    <string name="smart_capture_hint">जैसे: ओट मिल्क खरीदें, Maya को रोज़ Milo घुमाने की याद दिलाएँ</string>
+    <string name="smart_capture_voice_prompt">किराना या घर के काम बोलें…</string>
+    <string name="smart_capture_voice_unavailable">इस डिवाइस पर वॉइस कीबोर्ड उपलब्ध नहीं है — ऊपर टाइप करें।</string>
+    <string name="smart_capture_detected_fmt">%1$d आइटम मिले:</string>
+    <string name="smart_capture_add_all_fmt">सभी (%1$d) घर की सूची में जोड़ें</string>
+    <string name="sample_capture_1">ओट मिल्क और अंडे खरीदें</string>
+    <string name="sample_capture_2">Maya को रोज़ Milo घुमाने की बारी बदलें</string>
+    <string name="sample_capture_3">पापा का इंटरनेट बिल भरें ज़रूरी</string>
+
+    <!-- Family Streaks & Leaderboard -->
+    <string name="family_streaks_title">पारिवारिक स्ट्रीक्स और पुरस्कार</string>
+    <string name="recurring_active_fmt">%1$d नियमित कार्य सक्रिय</string>
+    <string name="weekly_family_goal">साप्ताहिक पारिवारिक लक्ष्य</string>
+    <string name="goal_unlocked_banner">लक्ष्य पूरा हुआ! जश्न मनाने का समय!</string>
+    <string name="points_earned_fmt">%1$d / %2$d अंक अर्जित</string>
+    <string name="done_streak_fmt">%1$d पूर्ण • %2$d स्ट्रीक</string>
+    <string name="done_ready_fmt">%1$d पूर्ण • शुरू करने को तैयार</string>
+    <string name="pts_fmt">%1$d अंक</string>
+    <string name="edit_goal_title">पारिवारिक पुरस्कार लक्ष्य बदलें</string>
+    <string name="edit_goal_reward_label">पुरस्कार (जैसे: शुक्रवार पिज़्ज़ा और मूवी)</string>
+    <string name="edit_goal_points_label">लक्ष्य अंक (जैसे: 100)</string>
+    <string name="btn_save_goal">लक्ष्य सहेजें</string>
+
+    <!-- Dialogs & Categories -->
+    <string name="add_task_title">घरेलू कार्य जोड़ें</string>
+    <string name="task_name_label">कार्य का नाम (जैसे: पानी का बिल भरें)</string>
+    <string name="category_label">श्रेणी</string>
+    <string name="assign_to_label">किसे सौंपें</string>
+    <string name="repeat_schedule_label">दोहराने का समय</string>
+    <string name="repeat_once">एक बार</string>
+    <string name="repeat_daily">दैनिक</string>
+    <string name="repeat_weekly">साप्ताहिक</string>
+    <string name="auto_rotate_title">सदस्य की बारी अपने-आप बदलें</string>
+    <string name="auto_rotate_subtitle">हर रीसेट पर अगले सदस्य को कार्य स्वतः मिल जाएगा</string>
+    <string name="btn_add_task">कार्य जोड़ें</string>
+    <string name="blast_note_title">परिवार को नोट भेजें</string>
+    <string name="note_message_label">संदेश (जैसे \'चाबियाँ काउंटर पर रखी हैं!\')</string>
+    <string name="emergency_alert_label">उच्च प्राथमिकता / आपातकालीन अलर्ट</string>
+    <string name="add_grocery_title">किराना आइटम जोड़ें</string>
+    <string name="grocery_name_label">आइटम का नाम (जैसे \'बादाम दूध\')</string>
+    <string name="btn_add_to_list">सूची में जोड़ें</string>
+    <string name="update_location_title_fmt">स्थान स्थिति अपडेट करें: %1$s</string>
+    <string name="select_status_icon">स्थिति आइकन चुनें:</string>
+    <string name="location_label_hint">स्थान / स्थिति लेबल</string>
+    <string name="btn_save_status">स्थिति सहेजें</string>
+    <string name="cat_all">सभी</string>
+    <string name="cat_new">नया</string>
+    <string name="cat_custom">कस्टम</string>
+    <string name="cat_uncategorized">अवर्गीकृत</string>
+    <string name="create_category_title">नई कार्य श्रेणी</string>
+    <string name="badge_preview_label">बैज पूर्वावलोकन:</string>
+    <string name="category_name_hint">श्रेणी का नाम (जैसे: बिल, बगीचा)</string>
+    <string name="badge_color_label">बैज का रंग</string>
+    <string name="icon_label">आइकन</string>
+    <string name="btn_create_category">श्रेणी बनाएँ</string>
+    <string name="assign_category_title">कार्य श्रेणी चुनें</string>
+    <string name="btn_create_custom_category">कस्टम श्रेणी बनाएँ</string>
+
+    <!-- Kitchen Command Center -->
+    <string name="kitchen_command_header">किचन कमांड सेंटर</string>
+    <string name="kitchen_command_subtitle_mobile">पारिवारिक तालमेल का उच्च-घनत्व केंद्र</string>
+    <string name="kitchen_command_subtitle_tablet">किचन काउंटर डिस्प्ले के लिए पारिवारिक तालमेल केंद्र।</string>
+    <string name="search_placeholder">कार्य और किराना खोजें…</string>
+    <string name="shared_groceries">साझा किराना सूची</string>
+    <string name="add_grocery_placeholder">किराना आइटम जोड़ें…</string>
+    <string name="household_chores">घर के काम</string>
+    <string name="add_task_for_fmt">%1$s के लिए कार्य जोड़ें…</string>
+    <string name="tab_tasks_count_fmt">कार्य (%1$d)</string>
+    <string name="tab_groceries_count_fmt">किराना (%1$d)</string>
+    <string name="smart_pantry_label">स्मार्ट पैंट्री • आज क्या बनाएँ?</string>
+    <string name="pantry_ranked_fmt">उपलब्ध %1$d सामग्री के आधार पर क्रमबद्ध</string>
+    <string name="pantry_hint_mobile">जो सामान घर में है उसे टिक करें — केवल कमी वाला सामान 1 टैप में जोड़ें।</string>
+    <string name="pantry_hint_tablet">1-टैप \'कम सामान जोड़ें\' पहले से मौजूद चीज़ों को छोड़ देता है!</string>
+    <string name="ready_to_cook">पकाने के लिए तैयार!</string>
+    <string name="match_percent_fmt">%1$d%% मिलान</string>
+    <string name="btn_add_missing_fmt">कम सामान जोड़ें (%1$d)</string>
+    <string name="btn_added_to_week">सप्ताह में जोड़ा गया</string>
+    <string name="btn_add_to_week">सप्ताह में जोड़ें</string>
+
+    <!-- Ambient Mural -->
+    <string name="mural_title">KINSHIP लिविंग म्यूरल</string>
+    <string name="mural_subtitle_mobile">पारिवारिक स्ट्रीम • मोबाइल आइडल मोड</string>
+    <string name="mural_subtitle_tablet">पारिवारिक स्ट्रीम • किचन काउंटर आइडल मोड</string>
+    <string name="btn_cycle_wallpaper_short">वॉलपेपर बदलें</string>
+    <string name="btn_cycle_wallpaper_long">पारिवारिक फ़ोटो वॉलपेपर बदलें</string>
+    <string name="estimated_commute">अनुमानित यात्रा समय</string>
+    <string name="commute_sample_route">15 मिनट • स्कूल और मुख्य बाज़ार</string>
+    <string name="whats_for_dinner">आज डिनर में क्या है?</string>
+    <string name="todays_schedule">आज का शेड्यूल</string>
+    <string name="todays_schedule_ticker">आज के कार्यक्रम</string>
+    <string name="no_events_today">आज कोई कार्यक्रम निर्धारित नहीं है।</string>
+    <string name="btn_dinner_bell_call">डिनर बेल बजाएँ</string>
+
+    <!-- Dinner Bell Overlay -->
+    <string name="dinner_bell_ring_from_fmt">%1$s से कॉल</string>
+    <string name="dinner_bell_ready_title">डिनर तैयार है!</string>
+    <string name="dinner_bell_ready_desc">मेज़ पर इकट्ठा हो जाइए! मीडिया आवाज़ धीमी कर दी गई और घर की सभी स्क्रीन पर सूचना भेजी गई।</string>
+    <string name="dinner_bell_coming_btn">मैं मेज़ पर आ रहा हूँ!</string>
+
+    <!-- Kid-Safe Mode -->
+    <string name="kid_safe_active">किड-सेफ मोड सक्रिय</string>
+    <string name="kid_safe_desc_short">केवल बच्चों के काम दिख रहे हैं। कोई बाहरी लिंक या विज्ञापन नहीं।</string>
+    <string name="kid_zone_fmt">%1$s का किड-सेफ ज़ोन</string>
+    <string name="kid_safe_admin_hidden">एडमिन छिपा है • बच्चों के अनुकूल</string>
+    <string name="kid_label">बच्चा:</string>
+    <string name="btn_call_parents_short">माता-पिता को बुलाएँ</string>
+    <string name="btn_call_parents_long">माता-पिता को बुलाएँ (डिनर बेल)</string>
+    <string name="my_chores_fmt">मेरे काम (%1$d)</string>
+    <string name="my_chore_assignments_fmt">मेरे सौंपे गए काम (%1$d)</string>
+    <string name="stars_fmt">%1$d स्टार</string>
+    <string name="stars_earned_fmt">%1$d स्टार अर्जित</string>
+    <string name="kid_all_caught_up_fmt">शाबाश! अभी %1$s के लिए कोई काम बाकी नहीं है।</string>
+
+    <!-- Privacy, Home Key & Local Backup -->
+    <string name="privacy_banner_title">गोपनीयता-प्रथम पारिवारिक प्रणाली</string>
+    <string name="privacy_banner_subtitle">शून्य ट्रैकिंग, कोई विज्ञापन नहीं, स्थानीय Wi-Fi पर सीधा Kin-Sync।</string>
+    <string name="home_key_qr_title">Kinship होम की QR</string>
+    <string name="home_key_scan_hint">Kinship नेटवर्क से जुड़ने के लिए दूसरे डिवाइस से स्कैन या पेयर करें</string>
+    <string name="btn_pair_key">की पेयर करें</string>
+    <string name="p2p_label">पीयर-टू-पीयर KIN-SYNC</string>
+    <string name="p2p_title">सॉकेट और UDP स्थानीय Wi-Fi मेश</string>
+    <string name="p2p_active">P2P सक्रिय</string>
+    <string name="p2p_ready">P2P तैयार</string>
+    <string name="p2p_listening_default">स्थानीय P2P सॉकेट पोर्ट 8829 पर सुन रहा है</string>
+    <string name="this_household_hub">यह पारिवारिक हब</string>
+    <string name="local_listener">स्थानीय लिसनर</string>
+    <string name="listening_port_8829">पोर्ट 8829 पर सुन रहा है</string>
+    <string name="starting_socket">सॉकेट शुरू हो रहा है…</string>
+    <string name="scanning_lan">स्थानीय Wi-Fi स्कैन हो रहा है…</string>
+    <string name="udp_beacon_8830">UDP बीकन 8830</string>
+    <string name="open_kinship_another">दूसरे डिवाइस पर Kinship खोलें</string>
+    <string name="verified_lan_peer">सत्यापित LAN पीयर</string>
+    <string name="synced_at_fmt">सिंक समय %1$s</string>
+    <string name="btn_trigger_p2p_sync">P2P नेटवर्क सिंक पल्स चलाएँ</string>
+    <string name="local_backup_label">स्थानीय बैकअप और रिस्टोर</string>
+    <string name="local_backup_title">100% बिना API-की ऑफ़लाइन ट्रांसफ़र</string>
+    <string name="local_backup_desc">साधारण JSON या AES-256-GCM PIN-एन्क्रिप्टेड फ़ाइल एक्सपोर्ट करें जिसे Drive, ईमेल या मैसेजिंग में सुरक्षित रखा जा सके — कोई क्लाउड खाता या API की नहीं।</string>
+    <string name="btn_export_encrypted">एन्क्रिप्टेड एक्सपोर्ट (AES-256 PIN)</string>
+    <string name="btn_plain_json">साधारण JSON</string>
+    <string name="btn_restore_file">फ़ाइल रिस्टोर करें</string>
+    <string name="kid_safe_manager_title">किड-सेफ मोड मैनेजर</string>
+    <string name="kid_safe_manager_desc">एडमिन पैनल, बाहरी लिंक और रेसिपी सेटिंग छिपाता है। बच्चों के कार्य और \'माता-पिता को बुलाएँ\' बटन दिखाता है।</string>
+    <string name="community_title">समुदाय और परिवार साझाकरण</string>
+    <string name="community_desc">क्या आपको Kinship पसंद आया? इसे अन्य परिवारों से साझा करें या Google Play पर रेट करें।</string>
+    <string name="pair_key_dialog_title">पारिवारिक होम की पेयर करें</string>
+    <string name="pair_key_dialog_desc">अपने किचन टैबलेट या टीवी पर दिखने वाली होम की दर्ज करें ताकि डिवाइस स्थानीय Wi-Fi पर सीधे सिंक हो सकें।</string>
+    <string name="pair_key_input_label">होम की (जैसे: KIN-8829-HEARTH)</string>
+    <string name="btn_pair_device">डिवाइस पेयर करें</string>
+    <string name="encrypt_dialog_title">पारिवारिक बैकअप एन्क्रिप्ट करें</string>
+    <string name="encrypt_dialog_desc">कम से कम 4 अक्षरों का पारिवारिक PIN चुनें। सहेजने से पहले आपका डेटा डिवाइस पर AES-256-GCM से एन्क्रिप्ट होता है।</string>
+    <string name="pin_input_label">पारिवारिक PIN / पासफ़्रेज़</string>
+    <string name="confirm_pin_label">PIN की पुष्टि करें</string>
+    <string name="btn_choose_save_location">सहेजने का स्थान चुनें</string>
+    <string name="unlock_dialog_title">एन्क्रिप्टेड बैकअप अनलॉक करें</string>
+    <string name="unlock_dialog_desc">यह Kinship बैकअप AES-256-GCM एन्क्रिप्शन से सुरक्षित है। रिस्टोर करने के लिए अपना पारिवारिक PIN दर्ज करें।</string>
+    <string name="btn_decrypt_restore">डिक्रिप्ट और रिस्टोर करें</string>
+
+    <!-- Home Screen Widget -->
+    <string name="widget_kinship_description">होम स्क्रीन पर Kinship के घर के कार्य और किराना सूची एक नज़र में</string>
+    <string name="widget_title_hearth">KINSHIP हार्थ</string>
+    <string name="widget_btn_sync">↻ सिंक</string>
+    <string name="widget_tasks_pending_fmt">%1$d कार्य बाकी</string>
+    <string name="widget_groceries_needed_fmt">%1$d आवश्यक</string>
+    <string name="widget_all_complete">घर के सभी कार्य पूर्ण!</string>
+
+    <!-- Calendar Heat-Map & Scribble Wall -->
+    <string name="heatmap_events_count_fmt">%1$d कार्यक्रम</string>
+    <string name="heatmap_header">विजुअल कैलेंडर हीट-मैप</string>
+    <string name="heatmap_title">साप्ताहिक व्यस्तता बिंदु</string>
+    <string name="heatmap_high_crunch">अत्यधिक व्यस्त</string>
+    <string name="scribble_header">स्क्रिबल वॉल व्हाइटबोर्ड</string>
+    <string name="scribble_title">उंगली / स्टाइलस डूडल स्पेस</string>
+    <string name="scribble_clear_canvas">कैनवास साफ करें</string>
+    <string name="scribble_canvas_hint">🎨 डूडल व त्वरित नोट्स बनाने के लिए यहाँ स्पर्श करें या स्टाइलस उपयोग करें…</string>
+    <string name="scribble_pin_drawing">चित्र को मेमो के रूप में पिन करें</string>
+    <string name="scribble_canvas_memo_default">🎨 हस्तलिखित कैनवास नोट</string>
+    <string name="postit_header">पोस्ट-इट मेमो वॉल</string>
+    <string name="postit_title">फ्रिज मैग्नेट नोट्स</string>
+    <string name="postit_placeholder">फ्रिज नोट पिन करें…</string>
+    <string name="btn_pin">पिन</string>
+    <string name="kitchen_tablet_author">किचन टैबलेट</string>
 </resources>

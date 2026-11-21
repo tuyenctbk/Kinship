@@ -1,18 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brand & Splash -->
     <string name="app_name">Kinship</string>
-    <string name="app_title">킨십</string>
-    <string name="kitchen_command">주방 제어 센터</string>
+    <string name="app_title">KINSHIP</string>
+    <string name="splash_tagline">프라이빗 가족 허브</string>
+    <string name="splash_tap_hint">아무 곳이나 탭하여 시작</string>
+
+    <!-- Top Experience Bar & Navigation -->
+    <string name="kitchen_command">주방 커맨드 센터</string>
     <string name="pocket_pulse">포켓 펄스</string>
-    <string name="ambient_mural">엠비언트 벽화</string>
-    <string name="scribble_board">낙서판</string>
-    <string name="grocery_radar">식료품 레이더</string>
-    <string name="chore_ledger">가사 정리부</string>
-    <string name="kid_safe">키즈 세이프</string>
-    <string name="dinner_bell">저녁 종</string>
+    <string name="ambient_mural">앰비언트 월</string>
+    <string name="scribble_board">메모 보드</string>
+    <string name="grocery_radar">장보기 레이더</string>
+    <string name="chore_ledger">집안일 마스터 보드</string>
+    <string name="kid_safe">키즈 안심 모드</string>
+    <string name="dinner_bell">저녁 식사 벨</string>
+    <string name="privacy_sync">프라이버시 및 동기화</string>
+    <string name="kin_sync_active">Kin-Sync 활성</string>
+    <string name="kin_sync_subtitle_tv">Android TV 모드 • 광고 없음 • 프라이빗</string>
+    <string name="kin_sync_subtitle_desktop">Kin-Sync 활성 • 광고 없음 • 프라이빗</string>
+    <string name="voice_short">음성</string>
+    <string name="voice_ready">음성 대기</string>
+    <string name="tab_pulse_short">펄스</string>
+    <string name="tab_kitchen_short">주방</string>
+    <string name="tab_mural_short">월</string>
+    <string name="tab_sync_short">동기화</string>
+    <string name="tab_recipes">레시피</string>
+    <string name="time_label">시간대:</string>
+    <string name="time_morning">아침</string>
+    <string name="time_afternoon">오후</string>
+    <string name="time_evening">저녁</string>
+    <string name="on_suffix">켜짐</string>
+
+    <!-- Common Actions & Labels -->
     <string name="search">검색</string>
-    <string name="undo">되돌리기</string>
+    <string name="undo">실행 취소</string>
     <string name="record">녹음</string>
-    <string name="broadcast">주방으로 방송</string>
+    <string name="broadcast">주방으로 전송</string>
     <string name="clear_done">완료 지우기</string>
     <string name="add">추가</string>
     <string name="delete">삭제</string>
@@ -21,22 +45,252 @@
     <string name="low">낮음</string>
     <string name="priority">우선순위</string>
     <string name="needed">필요함</string>
-    <string name="pending">대기중</string>
-    <string name="clear_completed">완료 목록 삭제</string>
-    <string name="sort_priority">우선순위 정렬</string>
+    <string name="pending">대기 중</string>
+    <string name="clear_completed">완료 항목 지우기</string>
+    <string name="sort_priority">우선순위순 정렬</string>
     <string name="assigned_to">담당자</string>
-    <string name="added_by">등록자</string>
+    <string name="added_by">추가한 사람</string>
     <string name="quick_voice">빠른 음성 메모</string>
     <string name="language">언어</string>
     <string name="select_language">언어 선택</string>
-    <string name="share_app">앱 공유하기</string>
-    <string name="rate_app">앱 평가하기</string>
+    <string name="btn_cancel">취소</string>
+    <string name="btn_close">닫기</string>
+    <string name="btn_clear">지우기</string>
+    <string name="btn_save">저장</string>
+    <string name="btn_copy">복사</string>
+    <string name="btn_rotate">순환</string>
+
+    <!-- Smart Engagement -->
+    <string name="share_app">앱 공유</string>
+    <string name="rate_app">앱 평가</string>
     <string name="rate_prompt_title">Kinship이 마음에 드시나요?</string>
-    <string name="rate_prompt_desc">가족들과 함께 멋진 하루를 관리하고 계시네요! Google Play에 별 5개 평점을 남겨주시겠어요?</string>
-    <string name="rate_prompt_positive">별 5개 남기기 ⭐</string>
+    <string name="rate_prompt_desc">가족과 함께 멋진 일들을 해내셨어요! Google Play에서 잠시 별점을 남겨주시겠어요?</string>
+    <string name="rate_prompt_positive">별 5개 평가 ⭐</string>
     <string name="rate_prompt_negative">나중에</string>
-    <string name="share_prompt_title">따뜻한 연결 공유하기</string>
-    <string name="share_prompt_desc">외부 클라우드 서버 없이 안전하게 가족 일상을 공유하는 앱을 지인에게 추천해보세요.</string>
-    <string name="share_prompt_positive">가족과 공유하기 🚀</string>
-    <string name="share_prompt_negative">지금은 안 함</string>
+    <string name="share_prompt_title">화목한 일상 공유하기</string>
+    <string name="share_prompt_desc">클라우드 없이 안전하게 가족 일상을 정리하는 경험을 주변에도 소개해 보세요.</string>
+    <string name="share_prompt_positive">가족에게 공유 🚀</string>
+    <string name="share_prompt_negative">지금 안 함</string>
+    <string name="share_app_message">오프라인 집안일, 장보기, 로컬 Wi-Fi 동기화를 지원하는 프라이빗 가족 허브 Kinship을 만나보세요! %1$s</string>
+    <string name="share_app_chooser">Kinship 공유</string>
+
+    <!-- Pocket Pulse -->
+    <string name="pocket_pulse_header">포켓 펄스</string>
+    <string name="pocket_pulse_subtitle">잠깐의 틈새 시간에 빠른 확인과 즉시 업데이트.</string>
+    <string name="next_move_label">다음 할 일</string>
+    <string name="next_move_morning">아침 일정 및 다음 약속</string>
+    <string name="next_move_afternoon">오후 장보기 레이더</string>
+    <string name="next_move_evening">오늘 저녁 식사 메뉴</string>
+    <string name="no_morning_events">오전 일정이 없습니다</string>
+    <string name="rest_of_morning">남은 오전 일정</string>
+    <string name="groceries_all_complete">장보기 목록이 모두 완료되었습니다!</string>
+    <string name="top_needed_items">가장 필요한 품목 3가지:</string>
+    <string name="for_member_fmt">%1$s 담당</string>
+    <string name="tonights_dinner_menu">오늘의 저녁 메뉴</string>
+    <string name="prep_time_fmt">조리 시간: %1$s</string>
+    <string name="household_tasks">가족 할 일</string>
+    <string name="tasks_pending_hint_fmt">%1$d개 남음 • 배지를 탭해 카테고리 변경</string>
+    <string name="btn_task">할 일</string>
+    <string name="all_tasks_complete">모든 집안일이 완료되었습니다!</string>
+    <string name="no_tasks_in_category">이 카테고리에 할 일이 없습니다. + 할 일을 눌러 추가하세요.</string>
+    <string name="homing_label">가족 레이더</string>
+    <string name="homing_title">프라이버시 안전 위치 상태</string>
+    <string name="tap_to_update">탭하여 업데이트</string>
+    <string name="quick_actions_label">빠른 실행</string>
+    <string name="quick_actions_title">즉시 가족 알림 전송</string>
+    <string name="btn_blast_note">메모 보내기</string>
+    <string name="btn_add_grocery_short">+ 장보기</string>
+    <string name="no_groceries_listed">장보기 항목이 없습니다.</string>
+    <string name="quick_voice_label">빠른 음성 메모</string>
+    <string name="recording_audio">오디오 클립 녹음 중…</string>
+    <string name="broadcast_audio_memo">주방으로 음성 메모 전송</string>
+    <string name="record_voice_note">빠른 음성 메모 녹음</string>
+    <string name="select_sender">보내는 사람 선택:</string>
+    <string name="voice_caption_hint">음성 메모 제목 (예: \'닭고기 해동해 줘\')</string>
+
+    <!-- Smart Quick-Capture -->
+    <string name="smart_capture_label">스마트 빠른 입력</string>
+    <string name="smart_capture_subtitle">자연스럽게 말하거나 입력하세요 — 100% 오프라인</string>
+    <string name="badge_on_device">온디바이스</string>
+    <string name="smart_capture_hint">예: 귀리우유 사기, Maya 매일 Milo 산책</string>
+    <string name="smart_capture_voice_prompt">장보기 품목이나 가족 할 일을 말씀하세요…</string>
+    <string name="smart_capture_voice_unavailable">이 기기에서 음성 입력을 사용할 수 없습니다. 위에 직접 입력해 주세요.</string>
+    <string name="smart_capture_detected_fmt">%1$d개 항목 인식됨:</string>
+    <string name="smart_capture_add_all_fmt">모두 (%1$d개) 가족 허브에 추가</string>
+    <string name="sample_capture_1">귀리우유와 달걀 사기</string>
+    <string name="sample_capture_2">Maya 매일 Milo 산책 순환 알림</string>
+    <string name="sample_capture_3">아빠 인터넷 요금 납부 긴급</string>
+
+    <!-- Family Streaks & Leaderboard -->
+    <string name="family_streaks_title">가족 연속 기록 및 보상</string>
+    <string name="recurring_active_fmt">반복 집안일 %1$d개 활성</string>
+    <string name="weekly_family_goal">주간 가족 목표</string>
+    <string name="goal_unlocked_banner">목표 달성! 함께 축하해요!</string>
+    <string name="points_earned_fmt">%1$d / %2$d점 달성</string>
+    <string name="done_streak_fmt">%1$d 완료 • %2$d 연속</string>
+    <string name="done_ready_fmt">%1$d 완료 • 시작 준비</string>
+    <string name="pts_fmt">%1$d점</string>
+    <string name="edit_goal_title">가족 보상 목표 설정</string>
+    <string name="edit_goal_reward_label">보상 (예: 금요일 피자 &amp; 영화)</string>
+    <string name="edit_goal_points_label">목표 점수 (예: 100)</string>
+    <string name="btn_save_goal">목표 저장</string>
+
+    <!-- Dialogs & Categories -->
+    <string name="add_task_title">가족 할 일 추가</string>
+    <string name="task_name_label">할 일 이름 (예: 수도요금 납부)</string>
+    <string name="category_label">카테고리</string>
+    <string name="assign_to_label">담당자 지정</string>
+    <string name="repeat_schedule_label">반복 주기</string>
+    <string name="repeat_once">한 번</string>
+    <string name="repeat_daily">매일</string>
+    <string name="repeat_weekly">매주</string>
+    <string name="auto_rotate_title">가족 구성원 자동 순환</string>
+    <string name="auto_rotate_subtitle">주기마다 다음 가족에게 자동으로 담당이 넘어갑니다</string>
+    <string name="btn_add_task">할 일 추가</string>
+    <string name="blast_note_title">가족에게 메모 보내기</string>
+    <string name="note_message_label">메모 내용 (예: \'열쇠 식탁 위에 뒀어!\')</string>
+    <string name="emergency_alert_label">높은 우선순위 / 긴급 알림</string>
+    <string name="add_grocery_title">장보기 항목 추가</string>
+    <string name="grocery_name_label">품목명 (예: \'아몬드 우유\')</string>
+    <string name="btn_add_to_list">목록에 추가</string>
+    <string name="update_location_title_fmt">위치 상태 변경: %1$s</string>
+    <string name="select_status_icon">상태 아이콘 선택:</string>
+    <string name="location_label_hint">장소 / 상태 텍스트</string>
+    <string name="btn_save_status">상태 저장</string>
+    <string name="cat_all">전체</string>
+    <string name="cat_new">추가</string>
+    <string name="cat_custom">사용자 지정</string>
+    <string name="cat_uncategorized">미분류</string>
+    <string name="create_category_title">새 할 일 카테고리</string>
+    <string name="badge_preview_label">배지 미리보기:</string>
+    <string name="category_name_hint">카테고리 이름 (예: 공과금, 정원)</string>
+    <string name="badge_color_label">배지 색상</string>
+    <string name="icon_label">아이콘</string>
+    <string name="btn_create_category">카테고리 만들기</string>
+    <string name="assign_category_title">할 일 카테고리 지정</string>
+    <string name="btn_create_custom_category">새 카테고리 만들기</string>
+
+    <!-- Kitchen Command Center -->
+    <string name="kitchen_command_header">주방 커맨드 센터</string>
+    <string name="kitchen_command_subtitle_mobile">고밀도 가족 일정·할 일 조율 허브</string>
+    <string name="kitchen_command_subtitle_tablet">주방 거치형 디스플레이를 위한 고밀도 가족 허브.</string>
+    <string name="search_placeholder">집안일 및 장보기 검색…</string>
+    <string name="shared_groceries">공유 장보기</string>
+    <string name="add_grocery_placeholder">장보기 품목 추가…</string>
+    <string name="household_chores">가족 집안일</string>
+    <string name="add_task_for_fmt">%1$s의 할 일 추가…</string>
+    <string name="tab_tasks_count_fmt">할 일 (%1$d)</string>
+    <string name="tab_groceries_count_fmt">장보기 (%1$d)</string>
+    <string name="smart_pantry_label">스마트 팬트리 • 오늘 뭐 해 먹을까?</string>
+    <string name="pantry_ranked_fmt">보유 재료 %1$d개 기준 추천 순위</string>
+    <string name="pantry_hint_mobile">이미 있는 재료를 체크하고 부족한 재료만 원탭으로 추가하세요.</string>
+    <string name="pantry_hint_tablet">원탭 \'부족한 재료 추가\'로 이미 있는 항목은 건너뜁니다!</string>
+    <string name="ready_to_cook">바로 요리 가능!</string>
+    <string name="match_percent_fmt">%1$d%% 일치</string>
+    <string name="btn_add_missing_fmt">부족한 재료 추가 (%1$d)</string>
+    <string name="btn_added_to_week">이번 주에 추가됨</string>
+    <string name="btn_add_to_week">이번 주에 추가</string>
+
+    <!-- Ambient Mural -->
+    <string name="mural_title">KINSHIP 리빙 월</string>
+    <string name="mural_subtitle_mobile">가족 스트림 • 모바일 대기 모드</string>
+    <string name="mural_subtitle_tablet">가족 스트림 • 주방 대기 디스플레이</string>
+    <string name="btn_cycle_wallpaper_short">배경 전환</string>
+    <string name="btn_cycle_wallpaper_long">가족 배경화면 전환</string>
+    <string name="estimated_commute">예상 이동 시간</string>
+    <string name="commute_sample_route">15분 • 학교 및 시내 중심가</string>
+    <string name="whats_for_dinner">오늘 저녁은 뭐예요?</string>
+    <string name="todays_schedule">오늘의 일정</string>
+    <string name="todays_schedule_ticker">오늘의 일정 티커</string>
+    <string name="no_events_today">오늘 예정된 일정이 없습니다.</string>
+    <string name="btn_dinner_bell_call">저녁 식사 벨 울리기</string>
+
+    <!-- Dinner Bell Overlay -->
+    <string name="dinner_bell_ring_from_fmt">%1$s의 호출</string>
+    <string name="dinner_bell_ready_title">저녁 식사가 준비됐어요!</string>
+    <string name="dinner_bell_ready_desc">식탁으로 모여주세요! 재생 중인 미디어 소리를 줄이고 집 안 화면에 알렸습니다.</string>
+    <string name="dinner_bell_coming_btn">지금 식탁으로 갈게요!</string>
+
+    <!-- Kid-Safe Mode -->
+    <string name="kid_safe_active">키즈 안심 모드 활성</string>
+    <string name="kid_safe_desc_short">어린이 담당 집안일만 표시됩니다. 외부 링크나 광고 없음.</string>
+    <string name="kid_zone_fmt">%1$s의 키즈 안심 존</string>
+    <string name="kid_safe_admin_hidden">관리자 숨김 • 어린이 친화적</string>
+    <string name="kid_label">어린이:</string>
+    <string name="btn_call_parents_short">부모님 호출</string>
+    <string name="btn_call_parents_long">부모님 호출 (식사 벨)</string>
+    <string name="my_chores_fmt">내 집안일 (%1$d)</string>
+    <string name="my_chore_assignments_fmt">내가 맡은 집안일 (%1$d)</string>
+    <string name="stars_fmt">별 %1$d개</string>
+    <string name="stars_earned_fmt">획득한 별 %1$d개</string>
+    <string name="kid_all_caught_up_fmt">모두 완료! 지금 %1$s에게 배정된 집안일이 없습니다.</string>
+
+    <!-- Privacy, Home Key & Local Backup -->
+    <string name="privacy_banner_title">프라이버시 우선 가족 인프라</string>
+    <string name="privacy_banner_subtitle">추적 없음, 광고 없음, 로컬 Wi-Fi 직접 Kin-Sync.</string>
+    <string name="home_key_qr_title">Kinship 홈 키 QR</string>
+    <string name="home_key_scan_hint">다른 기기에서 스캔하거나 페어링해 가족 네트워크에 연결</string>
+    <string name="btn_pair_key">키 페어링</string>
+    <string name="p2p_label">P2P KIN-SYNC</string>
+    <string name="p2p_title">소켓 및 UDP 로컬 Wi-Fi 메시</string>
+    <string name="p2p_active">P2P 활성</string>
+    <string name="p2p_ready">P2P 대기</string>
+    <string name="p2p_listening_default">포트 8829에서 로컬 P2P 소켓 수신 대기 중</string>
+    <string name="this_household_hub">이 가족 허브</string>
+    <string name="local_listener">로컬 리스너</string>
+    <string name="listening_port_8829">포트 8829 수신 중</string>
+    <string name="starting_socket">소켓 시작 중…</string>
+    <string name="scanning_lan">로컬 Wi-Fi 스캔 중…</string>
+    <string name="udp_beacon_8830">UDP 비콘 8830</string>
+    <string name="open_kinship_another">다른 기기에서 Kinship을 열어주세요</string>
+    <string name="verified_lan_peer">인증된 LAN 피어</string>
+    <string name="synced_at_fmt">동기화 %1$s</string>
+    <string name="btn_trigger_p2p_sync">P2P 네트워크 동기화 펄스 실행</string>
+    <string name="local_backup_label">로컬 백업 및 복원</string>
+    <string name="local_backup_title">API 키 없는 100% 오프라인 전송</string>
+    <string name="local_backup_desc">일반 JSON 또는 AES-256-GCM PIN 암호화 파일로 내보내 드라이브나 메신저에 안전하게 보관하세요 — 클라우드 계정이나 API 키 불필요.</string>
+    <string name="btn_export_encrypted">암호화 내보내기 (AES-256 PIN)</string>
+    <string name="btn_plain_json">일반 JSON</string>
+    <string name="btn_restore_file">파일 복원</string>
+    <string name="kid_safe_manager_title">키즈 안심 모드 관리</string>
+    <string name="kid_safe_manager_desc">관리자 패널, 외부 링크, 레시피 설정을 숨기고 배정된 집안일과 \'부모님 호출\' 버튼만 표시합니다.</string>
+    <string name="community_title">커뮤니티 및 가족 공유</string>
+    <string name="community_desc">Kinship이 도움이 되었나요? 다른 가족과 공유하거나 Google Play에 평가를 남겨주세요.</string>
+    <string name="pair_key_dialog_title">가족 홈 키 페어링</string>
+    <string name="pair_key_dialog_desc">주방 태블릿이나 TV에 표시된 홈 키를 입력하면 로컬 Wi-Fi로 기기가 직접 동기화됩니다.</string>
+    <string name="pair_key_input_label">홈 키 (예: KIN-8829-HEARTH)</string>
+    <string name="btn_pair_device">기기 페어링</string>
+    <string name="encrypt_dialog_title">가족 백업 암호화</string>
+    <string name="encrypt_dialog_desc">4자리 이상의 가족 PIN을 설정하세요. 저장 전에 기기 내에서 AES-256-GCM으로 암호화됩니다.</string>
+    <string name="pin_input_label">가족 PIN / 암호</string>
+    <string name="confirm_pin_label">PIN 확인</string>
+    <string name="btn_choose_save_location">저장 위치 선택</string>
+    <string name="unlock_dialog_title">암호화된 백업 잠금 해제</string>
+    <string name="unlock_dialog_desc">이 Kinship 백업은 AES-256-GCM으로 보호되어 있습니다. 복원하려면 가족 PIN을 입력하세요.</string>
+    <string name="btn_decrypt_restore">복호화 및 복원</string>
+
+    <!-- Home Screen Widget -->
+    <string name="widget_kinship_description">Kinship 가족 할 일과 장보기 목록을 홈 화면에서 한눈에 확인</string>
+    <string name="widget_title_hearth">KINSHIP 하스</string>
+    <string name="widget_btn_sync">↻ 동기화</string>
+    <string name="widget_tasks_pending_fmt">할 일 %1$d개 남음</string>
+    <string name="widget_groceries_needed_fmt">장보기 %1$d개</string>
+    <string name="widget_all_complete">모든 집안일 완료!</string>
+
+    <!-- Calendar Heat-Map & Scribble Wall -->
+    <string name="heatmap_events_count_fmt">일정 %1$d개</string>
+    <string name="heatmap_header">시각적 일정 히트맵</string>
+    <string name="heatmap_title">주간 일정 혼잡도</string>
+    <string name="heatmap_high_crunch">매우 바쁨</string>
+    <string name="scribble_header">낙서 화이트보드</string>
+    <string name="scribble_title">손가락 / 스타일러스 드로잉 공간</string>
+    <string name="scribble_clear_canvas">보드 지우기</string>
+    <string name="scribble_canvas_hint">🎨 손가락이나 스타일러스로 그림과 빠른 메모를 그려보세요…</string>
+    <string name="scribble_pin_drawing">그림을 메모로 고정</string>
+    <string name="scribble_canvas_memo_default">🎨 손그림 보드 메모</string>
+    <string name="postit_header">포스트잇 메모판</string>
+    <string name="postit_title">냉장고 자석 메모</string>
+    <string name="postit_placeholder">냉장고 메모 고정…</string>
+    <string name="btn_pin">고정</string>
+    <string name="kitchen_tablet_author">주방 태블릿</string>
 </resources>

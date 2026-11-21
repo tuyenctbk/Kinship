@@ -1,6 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brand & Splash -->
     <string name="app_name">Kinship</string>
-    <string name="app_title">KẾT NỐI GIA ĐÌNH</string>
+    <string name="app_title">KINSHIP</string>
+    <string name="splash_tagline">TRUNG TÂM GIA ĐÌNH RIÊNG TƯ</string>
+    <string name="splash_tap_hint">Chạm bất kỳ đâu để vào</string>
+
+    <!-- Top Experience Bar & Navigation -->
     <string name="kitchen_command">Trung Tâm Điều Khiển Bếp</string>
     <string name="pocket_pulse">Mạch Nhịp Cá Nhân</string>
     <string name="ambient_mural">Bảng Tranh Ảnh</string>
@@ -8,7 +14,25 @@
     <string name="grocery_radar">Giỏ Đi Chợ</string>
     <string name="chore_ledger">Sổ Việc Nhà</string>
     <string name="kid_safe">Chế Độ Trẻ Em</string>
-    <string name="dinner_bell">Chuông Báo Bữa Ăn</string>
+    <string name="dinner_bell">Chuông Bữa Ăn</string>
+    <string name="privacy_sync">Bảo Mật &amp; Đồng Bộ</string>
+    <string name="kin_sync_active">Kin-Sync Hoạt Động</string>
+    <string name="kin_sync_subtitle_tv">Chế Độ Android TV • Không Quảng Cáo • Riêng Tư</string>
+    <string name="kin_sync_subtitle_desktop">Kin-Sync Hoạt Động • Không Quảng Cáo • Riêng Tư</string>
+    <string name="voice_short">Thoại</string>
+    <string name="voice_ready">Sẵn Sàng Thoại</string>
+    <string name="tab_pulse_short">Nhịp</string>
+    <string name="tab_kitchen_short">Bếp</string>
+    <string name="tab_mural_short">Tranh</string>
+    <string name="tab_sync_short">Đồng Bộ</string>
+    <string name="tab_recipes">Món Ăn</string>
+    <string name="time_label">Buổi:</string>
+    <string name="time_morning">Sáng</string>
+    <string name="time_afternoon">Chiều</string>
+    <string name="time_evening">Tối</string>
+    <string name="on_suffix">BẬT</string>
+
+    <!-- Common Actions & Labels -->
     <string name="search">Tìm Kiếm</string>
     <string name="undo">Hoàn Tác</string>
     <string name="record">Ghi Âm</string>
@@ -29,6 +53,14 @@
     <string name="quick_voice">Tin Nhắn Thoại</string>
     <string name="language">Ngôn Ngữ</string>
     <string name="select_language">Chọn Ngôn Ngữ</string>
+    <string name="btn_cancel">Hủy</string>
+    <string name="btn_close">Đóng</string>
+    <string name="btn_clear">Dọn</string>
+    <string name="btn_save">Lưu</string>
+    <string name="btn_copy">Sao chép</string>
+    <string name="btn_rotate">Xoay tua</string>
+
+    <!-- Smart Engagement -->
     <string name="share_app">Chia Sẻ Ứng Dụng</string>
     <string name="rate_app">Đánh Giá Ứng Dụng</string>
     <string name="rate_prompt_title">Bạn thấy Kinship thế nào?</string>
@@ -39,4 +71,226 @@
     <string name="share_prompt_desc">Mời người thân và bạn bè trải nghiệm ứng dụng gắn kết gia đình bảo mật, không cần máy chủ đám mây.</string>
     <string name="share_prompt_positive">Chia sẻ với người thân 🚀</string>
     <string name="share_prompt_negative">Lúc khác</string>
+    <string name="share_app_message">Khám phá Kinship — trung tâm tổ chức gia đình riêng tư với việc nhà, đi chợ &amp; đồng bộ Wi-Fi nội bộ! %1$s</string>
+    <string name="share_app_chooser">Chia sẻ Kinship</string>
+
+    <!-- Pocket Pulse -->
+    <string name="pocket_pulse_header">MẠCH NHỊP GIA ĐÌNH</string>
+    <string name="pocket_pulse_subtitle">Kiểm tra nhanh và cập nhật tức thì mọi lúc.</string>
+    <string name="next_move_label">VIỆC TIẾP THEO</string>
+    <string name="next_move_morning">Lịch Trình Sáng &amp; Cuộc Hẹn Tiếp Theo</string>
+    <string name="next_move_afternoon">Giỏ Đi Chợ Buổi Chiều</string>
+    <string name="next_move_evening">Thực Đơn Bữa Tối</string>
+    <string name="no_morning_events">Không có lịch hẹn buổi sáng</string>
+    <string name="rest_of_morning">Phần Còn Lại Buổi Sáng</string>
+    <string name="groceries_all_complete">Đã mua xong toàn bộ danh sách!</string>
+    <string name="top_needed_items">3 Món Cần Mua Hàng Đầu:</string>
+    <string name="for_member_fmt">Cho %1$s</string>
+    <string name="tonights_dinner_menu">THỰC ĐƠN TỐI NAY</string>
+    <string name="prep_time_fmt">Chuẩn bị: %1$s</string>
+    <string name="household_tasks">VIỆC NHÀ GIA ĐÌNH</string>
+    <string name="tasks_pending_hint_fmt">Còn %1$d việc • Chạm nhãn để đổi danh mục</string>
+    <string name="btn_task">Việc mới</string>
+    <string name="all_tasks_complete">Đã hoàn thành tất cả việc nhà!</string>
+    <string name="no_tasks_in_category">Chưa có việc nào trong danh mục này. Nhấn + Việc mới để thêm.</string>
+    <string name="homing_label">VỊ TRÍ AN TOÀN</string>
+    <string name="homing_title">Trạng Thái Thành Viên</string>
+    <string name="tap_to_update">Chạm để cập nhật</string>
+    <string name="quick_actions_label">THAO TÁC NHANH</string>
+    <string name="quick_actions_title">Thông Báo Gia Đình Tức Thì</string>
+    <string name="btn_blast_note">Gửi Ghi Chú</string>
+    <string name="btn_add_grocery_short">+ Đi Chợ</string>
+    <string name="no_groceries_listed">Chưa có món cần mua nào.</string>
+    <string name="quick_voice_label">TIN NHẮN THOẠI NHANH</string>
+    <string name="recording_audio">Đang ghi âm…</string>
+    <string name="broadcast_audio_memo">Phát Ghi Âm Tới Nhà Bếp</string>
+    <string name="record_voice_note">Ghi Tin Nhắn Thoại Nhanh</string>
+    <string name="select_sender">Chọn Người Gửi:</string>
+    <string name="voice_caption_hint">Thêm mô tả (VD: \'Rã đông thịt gà\')</string>
+
+    <!-- Smart Quick-Capture -->
+    <string name="smart_capture_label">NHẬP NHANH THÔNG MINH</string>
+    <string name="smart_capture_subtitle">Nói hoặc gõ tự nhiên — 100% ngoại tuyến</string>
+    <string name="badge_on_device">TRÊN MÁY</string>
+    <string name="smart_capture_hint">VD: Mua sữa yến mạch, nhắc Maya dắt Milo mỗi ngày</string>
+    <string name="smart_capture_voice_prompt">Nói món cần mua hoặc việc nhà…</string>
+    <string name="smart_capture_voice_unavailable">Thiết bị chưa có nhập liệu giọng nói — vui lòng gõ phía trên.</string>
+    <string name="smart_capture_detected_fmt">Phát hiện %1$d mục:</string>
+    <string name="smart_capture_add_all_fmt">Thêm Tất Cả (%1$d) Vào Gia Đình</string>
+    <string name="sample_capture_1">Mua sữa yến mạch và trứng</string>
+    <string name="sample_capture_2">Nhắc Maya dắt Milo đi dạo hàng ngày xoay tua</string>
+    <string name="sample_capture_3">Đóng tiền mạng cho Bố khẩn cấp</string>
+
+    <!-- Family Streaks & Leaderboard -->
+    <string name="family_streaks_title">CHUỖI NGÀY &amp; PHẦN THƯỞNG</string>
+    <string name="recurring_active_fmt">%1$d việc định kỳ đang hoạt động</string>
+    <string name="weekly_family_goal">MỤC TIÊU TUẦN CỦA GIA ĐÌNH</string>
+    <string name="goal_unlocked_banner">Đã Đạt Mục Tiêu! Cùng ăn mừng nào!</string>
+    <string name="points_earned_fmt">Đã đạt %1$d / %2$d điểm</string>
+    <string name="done_streak_fmt">Xong %1$d • Chuỗi %2$d</string>
+    <string name="done_ready_fmt">Xong %1$d • Sẵn sàng bắt đầu</string>
+    <string name="pts_fmt">%1$d điểm</string>
+    <string name="edit_goal_title">Tùy Chỉnh Mục Tiêu Phần Thưởng</string>
+    <string name="edit_goal_reward_label">Phần thưởng (VD: Tiệc Pizza Thứ Sáu)</string>
+    <string name="edit_goal_points_label">Điểm mục tiêu (VD: 100)</string>
+    <string name="btn_save_goal">Lưu Mục Tiêu</string>
+
+    <!-- Dialogs & Categories -->
+    <string name="add_task_title">Thêm Việc Nhà</string>
+    <string name="task_name_label">Tên công việc (VD: Đóng tiền nước)</string>
+    <string name="category_label">Danh Mục</string>
+    <string name="assign_to_label">Giao Cho</string>
+    <string name="repeat_schedule_label">Lịch Lặp Lại</string>
+    <string name="repeat_once">Một lần</string>
+    <string name="repeat_daily">Hàng ngày</string>
+    <string name="repeat_weekly">Hàng tuần</string>
+    <string name="auto_rotate_title">Tự động xoay tua thành viên</string>
+    <string name="auto_rotate_subtitle">Tự động chuyển sang người tiếp theo mỗi chu kỳ</string>
+    <string name="btn_add_task">Thêm Việc</string>
+    <string name="blast_note_title">Gửi Ghi Chú Cho Gia Đình</string>
+    <string name="note_message_label">Nội dung (VD: \'Chìa khóa để trên bàn!\')</string>
+    <string name="emergency_alert_label">Ưu Tiên Cao / Thông Báo Khẩn</string>
+    <string name="add_grocery_title">Thêm Món Cần Mua</string>
+    <string name="grocery_name_label">Tên món (VD: \'Sữa hạnh nhân\')</string>
+    <string name="btn_add_to_list">Thêm Vào Giỏ</string>
+    <string name="update_location_title_fmt">Cập Nhật Trạng Thái: %1$s</string>
+    <string name="select_status_icon">Chọn Biểu Tượng:</string>
+    <string name="location_label_hint">Vị trí / Trạng thái</string>
+    <string name="btn_save_status">Lưu Trạng Thái</string>
+    <string name="cat_all">Tất cả</string>
+    <string name="cat_new">Mới</string>
+    <string name="cat_custom">Tùy chỉnh</string>
+    <string name="cat_uncategorized">Chưa phân loại</string>
+    <string name="create_category_title">Tạo Danh Mục Mới</string>
+    <string name="badge_preview_label">Xem Trước Nhãn:</string>
+    <string name="category_name_hint">Tên danh mục (VD: Hóa đơn, Vườn)</string>
+    <string name="badge_color_label">Màu Nhãn</string>
+    <string name="icon_label">Biểu Tượng</string>
+    <string name="btn_create_category">Tạo Danh Mục</string>
+    <string name="assign_category_title">Chọn Danh Mục Công Việc</string>
+    <string name="btn_create_custom_category">Tạo Danh Mục Riêng</string>
+
+    <!-- Kitchen Command Center -->
+    <string name="kitchen_command_header">TRUNG TÂM ĐIỀU KHIỂN BẾP</string>
+    <string name="kitchen_command_subtitle_mobile">Trung tâm điều phối gia đình thông minh</string>
+    <string name="kitchen_command_subtitle_tablet">Trung tâm điều phối gia đình dành cho màn hình nhà bếp.</string>
+    <string name="search_placeholder">Tìm việc nhà &amp; đồ đi chợ…</string>
+    <string name="shared_groceries">GIỎ ĐI CHỢ CHUNG</string>
+    <string name="add_grocery_placeholder">Thêm món cần mua…</string>
+    <string name="household_chores">DANH SÁCH VIỆC NHÀ</string>
+    <string name="add_task_for_fmt">Thêm việc cho %1$s…</string>
+    <string name="tab_tasks_count_fmt">Việc nhà (%1$d)</string>
+    <string name="tab_groceries_count_fmt">Đi chợ (%1$d)</string>
+    <string name="smart_pantry_label">TỦ BẾP THÔNG MINH • NẤU MÓN GÌ?</string>
+    <string name="pantry_ranked_fmt">Xếp hạng theo %1$d nguyên liệu sẵn có</string>
+    <string name="pantry_hint_mobile">Đánh dấu món đã có sẵn — thêm nguyên liệu còn thiếu chỉ với 1 chạm.</string>
+    <string name="pantry_hint_tablet">1 chạm \'Thêm Đồ Thiếu\' tự động bỏ qua món đã có!</string>
+    <string name="ready_to_cook">Đủ Nguyên Liệu!</string>
+    <string name="match_percent_fmt">Khớp %1$d%%</string>
+    <string name="btn_add_missing_fmt">Thêm Thiếu (%1$d)</string>
+    <string name="btn_added_to_week">Đã Thêm Vào Tuần</string>
+    <string name="btn_add_to_week">Thêm Vào Tuần</string>
+
+    <!-- Ambient Mural -->
+    <string name="mural_title">BẢNG TRANH GIA ĐÌNH KINSHIP</string>
+    <string name="mural_subtitle_mobile">Luồng Gia Đình • Chế Độ Chờ Di Động</string>
+    <string name="mural_subtitle_tablet">Luồng Gia Đình • Chế Độ Chờ Nhà Bếp</string>
+    <string name="btn_cycle_wallpaper_short">Đổi Hình Nền</string>
+    <string name="btn_cycle_wallpaper_long">Đổi Hình Nền Gia Đình</string>
+    <string name="estimated_commute">THỜI GIAN DI CHUYỂN</string>
+    <string name="commute_sample_route">15 phút • Trường học &amp; Trung tâm</string>
+    <string name="whats_for_dinner">TỐI NAY ĂN GÌ?</string>
+    <string name="todays_schedule">LỊCH TRÌNH HÔM NAY</string>
+    <string name="todays_schedule_ticker">LỊCH TRÌNH TRONG NGÀY</string>
+    <string name="no_events_today">Hôm nay chưa có sự kiện nào.</string>
+    <string name="btn_dinner_bell_call">Rung Chuông Bữa Ăn</string>
+
+    <!-- Dinner Bell Overlay -->
+    <string name="dinner_bell_ring_from_fmt">CHUÔNG TỪ %1$s</string>
+    <string name="dinner_bell_ready_title">Cơm Đã Sẵn Sàng!</string>
+    <string name="dinner_bell_ready_desc">Cả nhà cùng vào bàn ăn nào! Đã giảm âm lượng thiết bị và thông báo tới các màn hình.</string>
+    <string name="dinner_bell_coming_btn">Mình Ra Bàn Ăn Ngay!</string>
+
+    <!-- Kid-Safe Mode -->
+    <string name="kid_safe_active">Chế Độ Trẻ Em Đang Bật</string>
+    <string name="kid_safe_desc_short">Chỉ hiển thị việc của bé. Không quảng cáo hay liên kết ngoài.</string>
+    <string name="kid_zone_fmt">Góc Của Bé %1$s</string>
+    <string name="kid_safe_admin_hidden">Đã Ẩn Cài Đặt • An Toàn Cho Bé</string>
+    <string name="kid_label">Bé:</string>
+    <string name="btn_call_parents_short">GỌI BA MẸ</string>
+    <string name="btn_call_parents_long">GỌI BA MẸ (CHUÔNG NHÀ)</string>
+    <string name="my_chores_fmt">Việc Của Con (%1$d)</string>
+    <string name="my_chore_assignments_fmt">Nhiệm Vụ Của Con (%1$d)</string>
+    <string name="stars_fmt">%1$d Sao</string>
+    <string name="stars_earned_fmt">Đạt %1$d Sao</string>
+    <string name="kid_all_caught_up_fmt">Tuyệt vời! %1$s đã hoàn thành hết việc rồi.</string>
+
+    <!-- Privacy, Home Key & Local Backup -->
+    <string name="privacy_banner_title">HẠ TẦNG GIA ĐÌNH BẢO MẬT TUYỆT ĐỐI</string>
+    <string name="privacy_banner_subtitle">Không theo dõi, không quảng cáo, đồng bộ trực tiếp qua Wi-Fi nội bộ.</string>
+    <string name="home_key_qr_title">Mã QR Khóa Nhà Kinship</string>
+    <string name="home_key_scan_hint">Quét hoặc nhập mã từ thiết bị khác để tham gia mạng gia đình</string>
+    <string name="btn_pair_key">Ghép Mã</string>
+    <string name="p2p_label">ĐỒNG BỘ NỘI BỘ KIN-SYNC</string>
+    <string name="p2p_title">Mạng Lưới Wi-Fi Trực Tiếp (Socket &amp; UDP)</string>
+    <string name="p2p_active">P2P HOẠT ĐỘNG</string>
+    <string name="p2p_ready">P2P SẴN SÀNG</string>
+    <string name="p2p_listening_default">Đang lắng nghe P2P nội bộ trên cổng 8829</string>
+    <string name="this_household_hub">Thiết Bị Trung Tâm Này</string>
+    <string name="local_listener">Cổng Nghe Nội Bộ</string>
+    <string name="listening_port_8829">Đang nghe cổng 8829</string>
+    <string name="starting_socket">Đang khởi động…</string>
+    <string name="scanning_lan">Đang quét Wi-Fi nội bộ…</string>
+    <string name="udp_beacon_8830">Tín Hiệu UDP 8830</string>
+    <string name="open_kinship_another">Mở Kinship trên thiết bị khác</string>
+    <string name="verified_lan_peer">Thiết Bị LAN Đã Xác Thực</string>
+    <string name="synced_at_fmt">Đã đồng bộ lúc %1$s</string>
+    <string name="btn_trigger_p2p_sync">ĐỒNG BỘ MẠNG NỘI BỘ NGAY</string>
+    <string name="local_backup_label">SAO LƯU &amp; KHÔI PHỤC NỘI BỘ</string>
+    <string name="local_backup_title">Chuyển Dữ Liệu Ngoại Tuyến 100%</string>
+    <string name="local_backup_desc">Xuất tệp JSON hoặc tệp mã hóa AES-256-GCM bằng mã PIN để lưu trữ an toàn — không cần tài khoản đám mây hay khóa API.</string>
+    <string name="btn_export_encrypted">Xuất Mã Hóa (AES-256 PIN)</string>
+    <string name="btn_plain_json">Xuất JSON</string>
+    <string name="btn_restore_file">Khôi Phục Tệp</string>
+    <string name="kid_safe_manager_title">QUẢN LÝ CHẾ ĐỘ TRẺ EM</string>
+    <string name="kid_safe_manager_desc">Ẩn cài đặt quản trị và liên kết ngoài. Hiển thị danh sách việc của bé và nút \'Gọi Ba Mẹ\' nổi bật.</string>
+    <string name="community_title">CỘNG ĐỒNG &amp; CHIA SẺ</string>
+    <string name="community_desc">Yêu thích Kinship? Hãy chia sẻ với các gia đình khác hoặc đánh giá trên Google Play.</string>
+    <string name="pair_key_dialog_title">Ghép Nối Khóa Nhà</string>
+    <string name="pair_key_dialog_desc">Nhập Khóa Nhà hiển thị trên máy tính bảng hoặc TV nhà bếp để đồng bộ trực tiếp qua Wi-Fi nội bộ.</string>
+    <string name="pair_key_input_label">Khóa Nhà (VD: KIN-8829-HEARTH)</string>
+    <string name="btn_pair_device">Ghép Thiết Bị</string>
+    <string name="encrypt_dialog_title">Mã Hóa Bản Sao Lưu</string>
+    <string name="encrypt_dialog_desc">Chọn mã PIN Gia Đình (tối thiểu 4 ký tự). Dữ liệu được mã hóa AES-256-GCM ngay trên thiết bị.</string>
+    <string name="pin_input_label">Mã PIN / Mật khẩu Gia Đình</string>
+    <string name="confirm_pin_label">Xác nhận mã PIN</string>
+    <string name="btn_choose_save_location">Chọn Vị Trí Lưu</string>
+    <string name="unlock_dialog_title">Mở Khóa Bản Sao Lưu</string>
+    <string name="unlock_dialog_desc">Bản sao lưu Kinship này được bảo vệ bằng mã hóa AES-256-GCM. Nhập mã PIN Gia Đình để khôi phục.</string>
+    <string name="btn_decrypt_restore">Giải Mã &amp; Khôi Phục</string>
+
+    <!-- Home Screen Widget -->
+    <string name="widget_kinship_description">Xem nhanh việc nhà và giỏ đi chợ Kinship ngay trên màn hình chính</string>
+    <string name="widget_title_hearth">KINSHIP GIA ĐÌNH</string>
+    <string name="widget_btn_sync">↻ Làm mới</string>
+    <string name="widget_tasks_pending_fmt">Còn %1$d việc nhà</string>
+    <string name="widget_groceries_needed_fmt">Cần mua %1$d</string>
+    <string name="widget_all_complete">Đã hoàn thành mọi việc nhà!</string>
+
+    <!-- Calendar Heat-Map & Scribble Wall -->
+    <string name="heatmap_events_count_fmt">%1$d sự kiện</string>
+    <string name="heatmap_header">BẢN ĐỒ NHIỆT LỊCH TUẦN</string>
+    <string name="heatmap_title">Điểm Cao Điểm Trong Tuần</string>
+    <string name="heatmap_high_crunch">Rất Bận</string>
+    <string name="scribble_header">BẢNG VẼ TƯỜNG NHÀ BẾP</string>
+    <string name="scribble_title">Vẽ Tay / Bút Cảm Ứng</string>
+    <string name="scribble_clear_canvas">Xóa Bảng Vẽ</string>
+    <string name="scribble_canvas_hint">🎨 Chạm hoặc dùng bút để vẽ phác thảo và ghi chú nhanh…</string>
+    <string name="scribble_pin_drawing">Ghim Hình Vẽ Thành Ghi Chú</string>
+    <string name="scribble_canvas_memo_default">🎨 Ghi Chú Viết Tay Trên Bảng</string>
+    <string name="postit_header">BẢNG GHI CHÚ DÁN TỦ LẠNH</string>
+    <string name="postit_title">Ghi Chú Nam Châm Tủ Lạnh</string>
+    <string name="postit_placeholder">Ghim ghi chú tủ lạnh…</string>
+    <string name="btn_pin">Ghim</string>
+    <string name="kitchen_tablet_author">Bảng Nhà Bếp</string>
 </resources>

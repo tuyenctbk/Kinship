@@ -1,42 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brand & Splash -->
     <string name="app_name">Kinship</string>
-    <string name="app_title">PARENTESCO</string>
-    <string name="kitchen_command">Centro de Comando</string>
+    <string name="app_title">KINSHIP</string>
+    <string name="splash_tagline">CENTRAL FAMILIAR PRIVADA</string>
+    <string name="splash_tap_hint">Toque em qualquer lugar para entrar</string>
+
+    <!-- Top Experience Bar & Navigation -->
+    <string name="kitchen_command">Central da Cozinha</string>
     <string name="pocket_pulse">Pulso de Bolso</string>
-    <string name="ambient_mural">Mural Ambiental</string>
-    <string name="scribble_board">Quadro de Notas</string>
-    <string name="grocery_radar">Radar de Compras</string>
-    <string name="chore_ledger">Livro de Tarefas</string>
-    <string name="kid_safe">Modo Criança</string>
+    <string name="ambient_mural">Mural Ambiente</string>
+    <string name="scribble_board">Quadro de Recados</string>
+    <string name="grocery_radar">Radar de Mercado</string>
+    <string name="chore_ledger">Registro de Tarefas</string>
+    <string name="kid_safe">Modo Infantil</string>
     <string name="dinner_bell">Sino do Jantar</string>
+    <string name="privacy_sync">Privacidade e Sinc.</string>
+    <string name="kin_sync_active">Kin-Sync Ativo</string>
+    <string name="kin_sync_subtitle_tv">Modo Android TV • Sem Anúncios • Privado</string>
+    <string name="kin_sync_subtitle_desktop">Kin-Sync Ativo • Sem Anúncios • Privado</string>
+    <string name="voice_short">Voz</string>
+    <string name="voice_ready">Voz Pronta</string>
+    <string name="tab_pulse_short">Pulso</string>
+    <string name="tab_kitchen_short">Cozinha</string>
+    <string name="tab_mural_short">Mural</string>
+    <string name="tab_sync_short">Sinc.</string>
+    <string name="tab_recipes">Receitas</string>
+    <string name="time_label">Horário:</string>
+    <string name="time_morning">Manhã</string>
+    <string name="time_afternoon">Tarde</string>
+    <string name="time_evening">Noite</string>
+    <string name="on_suffix">ATIVO</string>
+
+    <!-- Common Actions & Labels -->
     <string name="search">Buscar</string>
     <string name="undo">Desfazer</string>
     <string name="record">Gravar</string>
-    <string name="broadcast">Enviar para Cozinha</string>
+    <string name="broadcast">Transmitir para a Cozinha</string>
     <string name="clear_done">Limpar Feitos</string>
     <string name="add">Adicionar</string>
     <string name="delete">Excluir</string>
-    <string name="high">Alto</string>
-    <string name="medium">Médio</string>
-    <string name="low">Baixo</string>
+    <string name="high">Alta</string>
+    <string name="medium">Média</string>
+    <string name="low">Baixa</string>
     <string name="priority">Prioridade</string>
     <string name="needed">Necessário</string>
-    <string name="pending">Pendente</string>
-    <string name="clear_completed">Limpar Completos</string>
+    <string name="pending">Pendentes</string>
+    <string name="clear_completed">Limpar Concluídos</string>
     <string name="sort_priority">Ordenar por Prioridade</string>
     <string name="assigned_to">Atribuído a</string>
     <string name="added_by">Adicionado por</string>
-    <string name="quick_voice">Nota de Voz Rápida</string>
+    <string name="quick_voice">Recado de Voz Rápido</string>
     <string name="language">Idioma</string>
     <string name="select_language">Selecionar Idioma</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_close">Fechar</string>
+    <string name="btn_clear">Limpar</string>
+    <string name="btn_save">Salvar</string>
+    <string name="btn_copy">Copiar</string>
+    <string name="btn_rotate">Alternar</string>
+
+    <!-- Smart Engagement -->
     <string name="share_app">Compartilhar App</string>
     <string name="rate_app">Avaliar App</string>
     <string name="rate_prompt_title">Gostando do Kinship?</string>
-    <string name="rate_prompt_desc">Você tem feito ótimos progressos com sua família! Que tal nos dar 5 estrelas no Google Play?</string>
+    <string name="rate_prompt_desc">Sua família está mandando muito bem! Poderia tirar um momento para nos avaliar no Google Play?</string>
     <string name="rate_prompt_positive">Avaliar 5 Estrelas ⭐</string>
-    <string name="rate_prompt_negative">Mais tarde</string>
+    <string name="rate_prompt_negative">Talvez Depois</string>
     <string name="share_prompt_title">Compartilhe a Harmonia</string>
-    <string name="share_prompt_desc">Convide amigos e familiares para organizar a rotina doméstica com privacidade total.</string>
+    <string name="share_prompt_desc">Convide amigos e familiares para experimentar uma organização doméstica privada e sem nuvem.</string>
     <string name="share_prompt_positive">Compartilhar com a Família 🚀</string>
-    <string name="share_prompt_negative">Agora não</string>
+    <string name="share_prompt_negative">Agora Não</string>
+    <string name="share_app_message">Conheça o Kinship — uma central familiar privada com tarefas offline, compras e sincronização Wi-Fi local! %1$s</string>
+    <string name="share_app_chooser">Compartilhar Kinship</string>
+
+    <!-- Pocket Pulse -->
+    <string name="pocket_pulse_header">PULSO DE BOLSO</string>
+    <string name="pocket_pulse_subtitle">Checagens rápidas e atualizações instantâneas para a rotina.</string>
+    <string name="next_move_label">PRÓXIMO PASSO</string>
+    <string name="next_move_morning">Agenda da Manhã e Próximo Compromisso</string>
+    <string name="next_move_afternoon">Radar de Mercado da Tarde</string>
+    <string name="next_move_evening">Cardápio do Jantar</string>
+    <string name="no_morning_events">Nenhum compromisso pela manhã</string>
+    <string name="rest_of_morning">Resto da Manhã</string>
+    <string name="groceries_all_complete">A lista de compras está completa!</string>
+    <string name="top_needed_items">3 Itens Mais Necessários da Casa:</string>
+    <string name="for_member_fmt">Para %1$s</string>
+    <string name="tonights_dinner_menu">CARDÁPIO DE HOJE À NOITE</string>
+    <string name="prep_time_fmt">Preparo: %1$s</string>
+    <string name="household_tasks">TAREFAS DA CASA</string>
+    <string name="tasks_pending_hint_fmt">%1$d pendentes • Toque no selo para mudar a categoria</string>
+    <string name="btn_task">Tarefa</string>
+    <string name="all_tasks_complete">Todas as tarefas da casa foram concluídas!</string>
+    <string name="no_tasks_in_category">Nenhuma tarefa nesta categoria ainda. Toque em + Tarefa.</string>
+    <string name="homing_label">RADAR FAMILIAR</string>
+    <string name="homing_title">Status Privado da Família</string>
+    <string name="tap_to_update">Toque para atualizar</string>
+    <string name="quick_actions_label">AÇÕES RÁPIDAS</string>
+    <string name="quick_actions_title">Avisos Instantâneos da Casa</string>
+    <string name="btn_blast_note">Enviar Recado</string>
+    <string name="btn_add_grocery_short">+ Compra</string>
+    <string name="no_groceries_listed">Nenhum item na lista de compras.</string>
+    <string name="quick_voice_label">RECADO DE VOZ RÁPIDO</string>
+    <string name="recording_audio">Gravando Clipe de Áudio…</string>
+    <string name="broadcast_audio_memo">Transmitir Áudio para a Cozinha</string>
+    <string name="record_voice_note">Gravar Recado de Voz Rápido</string>
+    <string name="select_sender">Selecionar Remetente:</string>
+    <string name="voice_caption_hint">Legenda do áudio (ex.: \'Descongelar frango\')</string>
+
+    <!-- Smart Quick-Capture -->
+    <string name="smart_capture_label">CAPTURA RÁPIDA INTELIGENTE</string>
+    <string name="smart_capture_subtitle">Fale ou digite naturalmente — 100% offline</string>
+    <string name="badge_on_device">NO DISPOSITIVO</string>
+    <string name="smart_capture_hint">ex.: Comprar leite de aveia, lembrar Maya de passear com Milo</string>
+    <string name="smart_capture_voice_prompt">Diga compras ou tarefas da família…</string>
+    <string name="smart_capture_voice_unavailable">Teclado por voz indisponível — digite acima.</string>
+    <string name="smart_capture_detected_fmt">%1$d item(ns) detectado(s):</string>
+    <string name="smart_capture_add_all_fmt">Adicionar Todos (%1$d) à Casa</string>
+    <string name="sample_capture_1">Comprar leite de aveia e ovos</string>
+    <string name="sample_capture_2">Lembrar Maya de passear com Milo diariamente</string>
+    <string name="sample_capture_3">Pagar conta de internet para Papai urgente</string>
+
+    <!-- Family Streaks & Leaderboard -->
+    <string name="family_streaks_title">SEQUÊNCIAS E RECOMPENSAS</string>
+    <string name="recurring_active_fmt">%1$d tarefa(s) recorrente(s) ativa(s)</string>
+    <string name="weekly_family_goal">META SEMANAL DA FAMÍLIA</string>
+    <string name="goal_unlocked_banner">Meta Desbloqueada! Hora de comemorar!</string>
+    <string name="points_earned_fmt">%1$d / %2$d pts conquistados</string>
+    <string name="done_streak_fmt">%1$d feitas • %2$d seguidas</string>
+    <string name="done_ready_fmt">%1$d feitas • Pronto para começar</string>
+    <string name="pts_fmt">%1$d pts</string>
+    <string name="edit_goal_title">Personalizar Meta de Recompensa</string>
+    <string name="edit_goal_reward_label">Recompensa (ex.: Pizza e Filme na Sexta)</string>
+    <string name="edit_goal_points_label">Meta de Pontos (ex.: 100)</string>
+    <string name="btn_save_goal">Salvar Meta</string>
+
+    <!-- Dialogs & Categories -->
+    <string name="add_task_title">Adicionar Tarefa Doméstica</string>
+    <string name="task_name_label">Nome da Tarefa (ex.: Pagar Conta de Água)</string>
+    <string name="category_label">Categoria</string>
+    <string name="assign_to_label">Atribuir a</string>
+    <string name="repeat_schedule_label">Repetição</string>
+    <string name="repeat_once">Uma vez</string>
+    <string name="repeat_daily">Diária</string>
+    <string name="repeat_weekly">Semanal</string>
+    <string name="auto_rotate_title">Alternar membro automaticamente</string>
+    <string name="auto_rotate_subtitle">Passa automaticamente ao próximo membro a cada ciclo</string>
+    <string name="btn_add_task">Adicionar Tarefa</string>
+    <string name="blast_note_title">Enviar Recado para a Casa</string>
+    <string name="note_message_label">Mensagem (ex.: \'Deixei as chaves no balcão!\')</string>
+    <string name="emergency_alert_label">Alta Prioridade / Alerta de Emergência</string>
+    <string name="add_grocery_title">Adicionar Item de Mercado</string>
+    <string name="grocery_name_label">Nome do Item (ex.: \'Leite de Amêndoas\')</string>
+    <string name="btn_add_to_list">Adicionar à Lista</string>
+    <string name="update_location_title_fmt">Atualizar Status de Local: %1$s</string>
+    <string name="select_status_icon">Escolher Ícone de Status:</string>
+    <string name="location_label_hint">Local / Descrição do Status</string>
+    <string name="btn_save_status">Salvar Status</string>
+    <string name="cat_all">Todas</string>
+    <string name="cat_new">Nova</string>
+    <string name="cat_custom">Personalizar</string>
+    <string name="cat_uncategorized">Sem categoria</string>
+    <string name="create_category_title">Nova Categoria de Tarefa</string>
+    <string name="badge_preview_label">Prévia do Selo:</string>
+    <string name="category_name_hint">Nome da Categoria (ex.: Contas, Jardim)</string>
+    <string name="badge_color_label">Cor do Selo</string>
+    <string name="icon_label">Ícone</string>
+    <string name="btn_create_category">Criar Categoria</string>
+    <string name="assign_category_title">Atribuir Categoria da Tarefa</string>
+    <string name="btn_create_custom_category">Criar Categoria Personalizada</string>
+
+    <!-- Kitchen Command Center -->
+    <string name="kitchen_command_header">CENTRAL DA COZINHA</string>
+    <string name="kitchen_command_subtitle_mobile">Central familiar de coordenação em alta densidade</string>
+    <string name="kitchen_command_subtitle_tablet">Central familiar de alta densidade para tablets na bancada.</string>
+    <string name="search_placeholder">Buscar tarefas e compras…</string>
+    <string name="shared_groceries">COMPRAS COMPARTILHADAS</string>
+    <string name="add_grocery_placeholder">Adicionar item de mercado…</string>
+    <string name="household_chores">TAREFAS DA CASA</string>
+    <string name="add_task_for_fmt">Adicionar tarefa para %1$s…</string>
+    <string name="tab_tasks_count_fmt">Tarefas (%1$d)</string>
+    <string name="tab_groceries_count_fmt">Compras (%1$d)</string>
+    <string name="smart_pantry_label">DESPENSA INTELIGENTE • O QUE COZINHAR?</string>
+    <string name="pantry_ranked_fmt">Ordenado por %1$d item(ns) na despensa</string>
+    <string name="pantry_hint_mobile">Marque os ingredientes que já tem — adicione só o que falta em 1 toque.</string>
+    <string name="pantry_hint_tablet">\'Adicionar Faltantes\' ignora itens já marcados!</string>
+    <string name="ready_to_cook">Pronto para Cozinhar!</string>
+    <string name="match_percent_fmt">%1$d%% Compatível</string>
+    <string name="btn_add_missing_fmt">Adicionar Faltantes (%1$d)</string>
+    <string name="btn_added_to_week">Na Semana</string>
+    <string name="btn_add_to_week">Adicionar à Semana</string>
+
+    <!-- Ambient Mural -->
+    <string name="mural_title">MURAL VIVO KINSHIP</string>
+    <string name="mural_subtitle_mobile">Fluxo Familiar • Modo Repouso Móvel</string>
+    <string name="mural_subtitle_tablet">Fluxo Familiar • Modo Repouso na Cozinha</string>
+    <string name="btn_cycle_wallpaper_short">Trocar Fundo</string>
+    <string name="btn_cycle_wallpaper_long">Trocar Papel de Parede Familiar</string>
+    <string name="estimated_commute">TRAJETO ESTIMADO</string>
+    <string name="commute_sample_route">15 min • Escola e Centro</string>
+    <string name="whats_for_dinner">O QUE TEM PARA O JANTAR?</string>
+    <string name="todays_schedule">AGENDA DE HOJE</string>
+    <string name="todays_schedule_ticker">DESTAQUES DA AGENDA DE HOJE</string>
+    <string name="no_events_today">Nenhum evento agendado para hoje.</string>
+    <string name="btn_dinner_bell_call">Tocar Sino do Jantar</string>
+
+    <!-- Dinner Bell Overlay -->
+    <string name="dinner_bell_ring_from_fmt">CHAMADA DE %1$s</string>
+    <string name="dinner_bell_ready_title">O Jantar Está Pronto!</string>
+    <string name="dinner_bell_ready_desc">Venham para a mesa! Mídias reduzidas e telas da casa notificadas.</string>
+    <string name="dinner_bell_coming_btn">Estou Indo para a Mesa!</string>
+
+    <!-- Kid-Safe Mode -->
+    <string name="kid_safe_active">Modo Infantil Ativo</string>
+    <string name="kid_safe_desc_short">Exibindo apenas tarefas infantis. Sem links externos ou anúncios.</string>
+    <string name="kid_zone_fmt">Espaço Infantil de %1$s</string>
+    <string name="kid_safe_admin_hidden">Admin Oculto • Seguro para Crianças</string>
+    <string name="kid_label">Criança:</string>
+    <string name="btn_call_parents_short">CHAMAR OS PAIS</string>
+    <string name="btn_call_parents_long">CHAMAR OS PAIS (SINO DO JANTAR)</string>
+    <string name="my_chores_fmt">Minhas Tarefas (%1$d)</string>
+    <string name="my_chore_assignments_fmt">Minhas Tarefas Atribuídas (%1$d)</string>
+    <string name="stars_fmt">%1$d Estrelas</string>
+    <string name="stars_earned_fmt">%1$d Estrelas Conquistadas</string>
+    <string name="kid_all_caught_up_fmt">Tudo em dia! Nenhuma tarefa atribuída para %1$s agora.</string>
+
+    <!-- Privacy, Home Key & Local Backup -->
+    <string name="privacy_banner_title">INFRAESTRUTURA FAMILIAR PRIVADA</string>
+    <string name="privacy_banner_subtitle">Zero rastreamento, sem anúncios, Kin-Sync direto via Wi-Fi local.</string>
+    <string name="home_key_qr_title">QR da Chave Doméstica</string>
+    <string name="home_key_scan_hint">Escaneie ou pareie outro dispositivo na rede Kinship</string>
+    <string name="btn_pair_key">Parear Chave</string>
+    <string name="p2p_label">KIN-SYNC PONTO A PONTO</string>
+    <string name="p2p_title">Malha Wi-Fi Local Socket e UDP</string>
+    <string name="p2p_active">P2P ATIVO</string>
+    <string name="p2p_ready">P2P PRONTO</string>
+    <string name="p2p_listening_default">Socket P2P local ouvindo na porta 8829</string>
+    <string name="this_household_hub">Esta Central Doméstica</string>
+    <string name="local_listener">Ouvinte Local</string>
+    <string name="listening_port_8829">Ouvindo na Porta 8829</string>
+    <string name="starting_socket">Iniciando Socket…</string>
+    <string name="scanning_lan">Buscando no Wi-Fi Local…</string>
+    <string name="udp_beacon_8830">Sinal UDP 8830</string>
+    <string name="open_kinship_another">Abra o Kinship em outro dispositivo</string>
+    <string name="verified_lan_peer">Par LAN Verificado</string>
+    <string name="synced_at_fmt">Sincronizado %1$s</string>
+    <string name="btn_trigger_p2p_sync">DISPARAR PULSO DE SINCRONIZAÇÃO P2P</string>
+    <string name="local_backup_label">BACKUP E RESTAURAÇÃO LOCAL</string>
+    <string name="local_backup_title">Transferência 100% Offline e Sem Chaves</string>
+    <string name="local_backup_desc">Exporte JSON simples ou arquivos criptografados AES-256-GCM com PIN para salvar no Drive, e-mail ou mensageiros — sem conta na nuvem ou chave de API.</string>
+    <string name="btn_export_encrypted">Exportar Criptografado (PIN AES-256)</string>
+    <string name="btn_plain_json">JSON Simples</string>
+    <string name="btn_restore_file">Restaurar Arquivo</string>
+    <string name="kid_safe_manager_title">GERENCIADOR DO MODO INFANTIL</string>
+    <string name="kid_safe_manager_desc">Oculta painéis administrativos, links externos e receitas. Exibe tarefas atribuídas e o botão \'Chamar os Pais\'.</string>
+    <string name="community_title">COMUNIDADE E COMPARTILHAMENTO</string>
+    <string name="community_desc">Gostou do Kinship? Compartilhe com outras famílias ou avalie no Google Play.</string>
+    <string name="pair_key_dialog_title">Parear Chave Doméstica</string>
+    <string name="pair_key_dialog_desc">Digite a Chave Doméstica exibida no tablet da cozinha ou TV para sincronizar via Wi-Fi local.</string>
+    <string name="pair_key_input_label">Chave Doméstica (ex.: KIN-8829-HEARTH)</string>
+    <string name="btn_pair_device">Parear Dispositivo</string>
+    <string name="encrypt_dialog_title">Criptografar Backup da Casa</string>
+    <string name="encrypt_dialog_desc">Escolha um PIN familiar (mínimo 4 caracteres). Seus dados são criptografados no dispositivo com AES-256-GCM antes de salvar.</string>
+    <string name="pin_input_label">PIN / Senha da Família</string>
+    <string name="confirm_pin_label">Confirmar PIN</string>
+    <string name="btn_choose_save_location">Escolher Local para Salvar</string>
+    <string name="unlock_dialog_title">Desbloquear Backup Criptografado</string>
+    <string name="unlock_dialog_desc">Este backup do Kinship está protegido com criptografia AES-256-GCM. Digite seu PIN familiar para restaurar.</string>
+    <string name="btn_decrypt_restore">Descriptografar e Restaurar</string>
+
+    <!-- Home Screen Widget -->
+    <string name="widget_kinship_description">Tarefas domésticas e lista de compras do Kinship em tempo real</string>
+    <string name="widget_title_hearth">LAR KINSHIP</string>
+    <string name="widget_btn_sync">↻ Sinc.</string>
+    <string name="widget_tasks_pending_fmt">%1$d tarefa(s) pendente(s)</string>
+    <string name="widget_groceries_needed_fmt">%1$d necessário(s)</string>
+    <string name="widget_all_complete">Todas as tarefas concluídas!</string>
+
+    <!-- Calendar Heat-Map & Scribble Wall -->
+    <string name="heatmap_events_count_fmt">%1$d eventos</string>
+    <string name="heatmap_header">MAPA DE CALOR DA AGENDA</string>
+    <string name="heatmap_title">Picos da Semana</string>
+    <string name="heatmap_high_crunch">Muito Cheio</string>
+    <string name="scribble_header">QUADRO DE RABISCOS</string>
+    <string name="scribble_title">Espaço de Desenho com Dedo / Caneta</string>
+    <string name="scribble_clear_canvas">Limpar Quadro</string>
+    <string name="scribble_canvas_hint">🎨 Toque ou use a caneta aqui para desenhar rabiscos e recados…</string>
+    <string name="scribble_pin_drawing">Fixar Desenho como Recado</string>
+    <string name="scribble_canvas_memo_default">🎨 Recado Desenhado à Mão</string>
+    <string name="postit_header">MURAL DE POST-ITS</string>
+    <string name="postit_title">Recados de Imã de Geladeira</string>
+    <string name="postit_placeholder">Fixar um recado na geladeira…</string>
+    <string name="btn_pin">Fixar</string>
+    <string name="kitchen_tablet_author">Tablet da Cozinha</string>
 </resources>

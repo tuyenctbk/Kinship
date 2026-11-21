@@ -1,7 +1,18 @@
 package com.example.data
 
 import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
 import androidx.room.PrimaryKey
+
+@Entity(tableName = "task_categories")
+data class TaskCategory(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,
+    val colorHex: String,
+    val iconName: String = "check_circle",
+    val isDefault: Boolean = false
+)
 
 @Entity(tableName = "groceries")
 data class GroceryItem(
@@ -16,7 +27,18 @@ data class GroceryItem(
     val displayOrder: Int = 0
 )
 
-@Entity(tableName = "chores")
+@Entity(
+    tableName = "chores",
+    foreignKeys = [
+        ForeignKey(
+            entity = TaskCategory::class,
+            parentColumns = ["id"],
+            childColumns = ["categoryId"],
+            onDelete = ForeignKey.SET_NULL
+        )
+    ],
+    indices = [Index(value = ["categoryId"])]
+)
 data class ChoreItem(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val title: String,
@@ -27,7 +49,12 @@ data class ChoreItem(
     val priority: String = "Medium", // "High", "Medium", "Low"
     val isDragging: Boolean = false,
     val statusStage: String = "TODO", // "TODO", "IN_PROGRESS", "REVIEW", "DONE"
-    val displayOrder: Int = 0
+    val displayOrder: Int = 0,
+    val categoryId: Long? = null,
+    val recurrence: String = "NONE", // "NONE", "DAILY", "WEEKLY"
+    val rotateAssignee: Boolean = false,
+    val streakCount: Int = 0,
+    val lastCompletedAt: Long = 0L
 )
 
 @Entity(tableName = "calendar_events")
@@ -72,4 +99,3 @@ data class FamilyMember(
     val colorHex: String,
     val isSyncActive: Boolean = true
 )
-
