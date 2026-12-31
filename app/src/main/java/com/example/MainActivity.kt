@@ -1,5 +1,7 @@
 package com.example
 
+import com.example.review.InAppReviewAndShareManager
+
 import androidx.activity.result.contract.ActivityResultContracts
 import com.example.update.InAppUpdateController
 import com.example.update.InAppUpdateHost
@@ -49,6 +51,8 @@ import com.example.util.LocalTvScaleFactor
 import com.example.util.isTvDevice
 
 class MainActivity : ComponentActivity() {
+    private lateinit var inAppReviewAndShareManager: InAppReviewAndShareManager
+
     private lateinit var inAppUpdateController: InAppUpdateController
 
     private val inAppUpdateLauncher = registerForActivityResult(
@@ -61,6 +65,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        inAppReviewAndShareManager = InAppReviewAndShareManager(this).also {
+            it.recordAppLaunch()
+        }
         inAppUpdateController = InAppUpdateController(this).also {
             it.attach(inAppUpdateLauncher)
         }
