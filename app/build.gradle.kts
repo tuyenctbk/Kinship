@@ -19,8 +19,8 @@ android {
     applicationId = "com.soloprono.kinship"
     minSdk = 24
     targetSdk = 36
-    versionCode = 10
-    versionName = "1.3.3"
+    versionCode = 11
+    versionName = "1.3.4"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -84,6 +84,7 @@ secrets {
 // Some unused dependencies are commented out below instead of being removed.
 // This makes it easy to add them back in the future if needed.
 dependencies {
+    implementation(libs.android.billing.ktx)
     implementation(libs.play.review)
     implementation(libs.play.review.ktx)
     implementation(libs.play.app.update)
