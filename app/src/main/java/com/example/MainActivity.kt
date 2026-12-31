@@ -1,5 +1,9 @@
 package com.example
 
+import androidx.activity.result.contract.ActivityResultContracts
+import com.example.update.InAppUpdateController
+import com.example.update.InAppUpdateHost
+
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -45,13 +49,27 @@ import com.example.util.LocalTvScaleFactor
 import com.example.util.isTvDevice
 
 class MainActivity : ComponentActivity() {
+    private lateinit var inAppUpdateController: InAppUpdateController
+
+    private val inAppUpdateLauncher = registerForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        inAppUpdateController.handleActivityResult(result.resultCode)
+    }
+
     private val viewModel: KinshipViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        inAppUpdateController = InAppUpdateController(this).also {
+            it.attach(inAppUpdateLauncher)
+        }
+        inAppUpdateController.checkForUpdates(manual = false, autoLaunchFlow = true)
         enableEdgeToEdge()
 
         setContent {
+            InAppUpdateHost(controller = inAppUpdateController) {
+
             val appThemeMode by viewModel.appThemeMode.collectAsStateWithLifecycle()
             val isDarkTheme = when (appThemeMode) {
                 AppThemeMode.SYSTEM -> androidx.compose.foundation.isSystemInDarkTheme()
@@ -62,7 +80,29 @@ class MainActivity : ComponentActivity() {
             KinshipTheme(darkTheme = isDarkTheme) {
                 KinshipAppScreen(viewModel = viewModel)
             }
+        
+            }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStart()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.resumeStalledUpdateIfNeeded()
+    }
+
+    override fun onStop() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStop()
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onDestroy()
+        super.onDestroy()
     }
 }
 

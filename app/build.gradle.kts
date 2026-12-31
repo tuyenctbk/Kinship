@@ -19,8 +19,8 @@ android {
     applicationId = "com.soloprono.kinship"
     minSdk = 24
     targetSdk = 36
-    versionCode = 8
-    versionName = "1.3.1"
+    versionCode = 9
+    versionName = "1.3.2"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -84,6 +84,8 @@ secrets {
 // Some unused dependencies are commented out below instead of being removed.
 // This makes it easy to add them back in the future if needed.
 dependencies {
+    implementation(libs.play.app.update)
+    implementation(libs.play.app.update.ktx)
   implementation(platform(libs.androidx.compose.bom))
   // Uncomment if enabling optional Firebase services later:
   // implementation(platform(libs.firebase.bom))
